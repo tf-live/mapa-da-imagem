@@ -1,4 +1,5 @@
-.netlify
-node_modules
-__pycache__
 .DS_Store
+.netlify
+__pycache__
+fontes/marca/.cache/
+node_modules

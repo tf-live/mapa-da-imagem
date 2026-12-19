@@ -6,6 +6,7 @@ Sistema próprio do Mapa da Imagem: o formulário que as clientes respondem, o p
 
 - **Formulário das clientes:** https://mapa-da-imagem-polly.netlify.app
 - **Painel da Polly:** https://mapa-da-imagem-polly.netlify.app/painel
+- **Kit da marca (logos para baixar):** https://mapa-da-imagem-polly.netlify.app/marca/
 
 ## Onde fica cada coisa
 
@@ -52,6 +53,16 @@ A chave nunca vai para o site nem para este repositório.
 - O painel exige login, e o banco só mostra os dados para quem está na tabela `equipe` (Row Level Security).
 - O endereço e a chave que aparecem em `publico/config.js` são públicos por natureza (chave *publishable* do Supabase). As chaves secretas ficam só no Supabase.
 
+## A marca
+
+O símbolo junta a rosa dos ventos com a figura vitruviana: o umbigo fica no centro da rosa, as mãos erguidas e os pés abertos tocam as quatro pontas diagonais, e a figura é meio dourada, meio só contorno, como as pontas da rosa original.
+
+- **Onde aparece:** espelho da capa do formulário, abertura de cada capítulo, tela final, marca d'água das perguntas, capas dos PDFs, cabeçalho do painel, ícone da aba e do celular, e a imagem que aparece quando o link é enviado no WhatsApp.
+- **Arquivos:** todos ficam em `fontes/marca/arquivos/` e vão para o site em `/marca/`. A página `/marca/` mostra cada um com botão de baixar.
+- **Trocar ou ajustar o logo no futuro:** mude `fontes/marca/geometria.py` (a figura) ou `fontes/marca/gerar.py` (cores, assinaturas, ícones), rode `python3 fontes/marca/gerar.py` e depois `python3 fontes/externo/montar.py`. Os nomes dos arquivos continuam os mesmos, então o site inteiro já usa o logo novo.
+- **Domínio próprio:** se o site ganhar um endereço novo, troque `siteUrl` em `fontes/externo/config.json` e rode o `montar.py`, para a prévia do link no WhatsApp apontar para o endereço certo.
+- **Painel como app no celular:** no navegador do celular, abra o painel e escolha "Adicionar à tela de início". Ele abre no navegador, para PDFs e downloads funcionarem normalmente.
+
 ## Custos
 
 Netlify e Supabase no plano gratuito. A IA é paga por uso na Anthropic. O plano gratuito do Supabase pausa depois de 7 dias sem uso; a função `manter-ativo` do Netlify dá um sinal de vida todo dia para isso não acontecer.
@@ -66,10 +77,11 @@ Netlify e Supabase no plano gratuito. A IA é paga por uso na Anthropic. O plano
 - `fontes/externo/metodo.js` · o método da Polly: estilos, regras, combinações, dificuldades e princípios
 - `fontes/externo/montar.py` · gera `publico/` e a função do Netlify
 - `fontes/src/schema.js` e `fontes/src/livro.js` · as perguntas do formulário e o estudo do livro
+- `fontes/marca/` · o logo: `geometria.py` (a figura), `gerar.py` (gera todos os arquivos), `kit.html` (a página do kit) e `arquivos/` (os arquivos prontos)
 - `fontes/src/` (demais arquivos) · a primeira versão, que rodava dentro do Claude
 
 ## Atualizar o site
 
 1. Altere os arquivos em `fontes/`.
-2. Rode `python3 fontes/externo/montar.py` (lê o endereço do Supabase e o WhatsApp da Polly de `fontes/externo/config.json`).
+2. Rode `python3 fontes/externo/montar.py` (lê o endereço do Supabase, o WhatsApp da Polly e o endereço do site de `fontes/externo/config.json`). Se mexeu no logo, rode antes `python3 fontes/marca/gerar.py`.
 3. Envie para este repositório. O Netlify publica sozinho em cerca de 1 minuto.
