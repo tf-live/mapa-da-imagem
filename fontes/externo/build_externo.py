@@ -124,7 +124,11 @@ for proibido in ('window.claude', 'db.collection', 'dl.save', 'claude-share', 'v
 (saida / 'publico' / 'config.js').write_text(f"window.MAPA_CONFIG = {{\n  supabaseUrl: '{URL}',\n  supabaseKey: '{CHAVE}',\n  whatsPolly: '{WHATS}'\n}};\n", encoding='utf-8')
 (saida / 'netlify' / 'functions').mkdir(parents=True, exist_ok=True)
 (saida / 'netlify' / 'functions' / 'manter-ativo.mjs').write_text(ler(raiz / 'netlify' / 'manter-ativo.mjs').replace('__SUPABASE_URL__', URL).replace('__SUPABASE_KEY__', CHAVE), encoding='utf-8')
-(saida / 'netlify.toml').write_text(ler(raiz / 'netlify.toml'), encoding='utf-8')
+toml = ler(raiz / 'netlify.toml')
+if not CHAVE.startswith('COLE_AQUI'):
+    # A chave publishable é pública por natureza: avisa o verificador de segredos do Netlify para não barrar a publicação.
+    toml += f'\n[build.environment]\n  SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES = "{CHAVE}"\n'
+(saida / 'netlify.toml').write_text(toml, encoding='utf-8')
 for pasta in ('publico', 'netlify'):
     for f in sorted((saida / pasta).rglob('*')):
         if f.is_file(): print(f.relative_to(saida), f.stat().st_size)

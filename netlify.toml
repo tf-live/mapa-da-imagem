@@ -21,3 +21,6 @@
   for = "/config.js"
   [headers.values]
     Cache-Control = "no-cache"
+
+[build.environment]
+  SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES = "sb_publishable_AnTq9280axVvV6NgTllKTQ_JEqbEvOT"
