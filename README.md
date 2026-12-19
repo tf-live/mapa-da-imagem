@@ -23,7 +23,11 @@ Só os e-mails da tabela `equipe` do Supabase (hoje: itacarambypolly@gmail.com, 
 - **Dar acesso a outra pessoa:** Supabase → Table Editor → `equipe` → Insert row → digite o e-mail em letras minúsculas. Depois a pessoa faz o Primeiro acesso.
 - **Esqueceu a senha:** Supabase → Authentication → Users → apagar o usuário. Depois a pessoa faz o Primeiro acesso de novo.
 
-## Ligar a IA
+## Estudo com IA
+
+**Pelo ChatGPT (sem custo extra):** na ficha da cliente, aba *Estudo com IA*, toque em *Copiar pedido do estudo*, cole numa conversa nova do ChatGPT e traga a resposta de volta em *Cole aqui a resposta do ChatGPT* → *Guardar no histórico*. Para perguntas, escreva a pergunta e use *Copiar para o ChatGPT*.
+
+**IA automática (opcional, paga por uso):** escreve o estudo dentro do painel. Para ligar:
 
 1. Crie uma chave em https://console.anthropic.com (é preciso ter créditos na conta).
 2. Cole a chave no Supabase → Edge Functions → Secrets, com o nome `ANTHROPIC_API_KEY`.

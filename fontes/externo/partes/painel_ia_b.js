@@ -1,7 +1,7 @@
 function msgIA(e) {
   const c = e && e.code;
   if (c === 'cancelled' || (e && e.name === 'AbortError')) return 'Estudo interrompido.';
-  if (c === 'sem_chave') return 'A IA ainda não está ligada: falta colar a chave da API da Anthropic no Supabase.';
+  if (c === 'sem_chave') return 'A IA automática ainda não está ligada. Use o ChatGPT logo acima, sem custo extra.';
   if (c === 'sem_acesso') return 'Sua sessão expirou ou esta conta não tem acesso. Saia e entre de novo.';
   if (c === 'api') {
     if (e.status === 401) return 'A chave da API foi recusada pela Anthropic. Confira a chave no Supabase.';
@@ -67,16 +67,18 @@ async function rodarIA(texto, opt) {
   } finally { iaOcupada = false; iaCtl = null; atualizarIA(); }
 }
 $('iaGerar').addEventListener('click', () => { const c = atual(); if (c) rodarIA(contextoCaso(c) + '\n\n' + TAREFA, { tipo: 'completa' }); });
-$('iaPerguntar').addEventListener('click', () => {
-  const c = atual(), q = $('iaPergunta').value.trim();
-  if (!c) return;
-  if (!q) { $('iaInfo').textContent = 'Escreva a sua pergunta primeiro.'; return; }
+function textoPergunta(c, q) {
   let texto = contextoCaso(c) + '\n\n' + CONVERSA;
   const estudo = anAtuais.find(a => a.tipo === 'completa');
   if (estudo) texto += '\n\nEstudo mais recente deste caso, para referência:\n' + estudo.texto;
   const hist = anAtuais.filter(a => a.tipo === 'pergunta').slice(0, 4).reverse();
   if (hist.length) texto += '\n\nPerguntas anteriores sobre este caso e as respostas dadas:\n' + hist.map(h => `Pergunta: ${h.pergunta}\nResposta: ${h.texto}`).join('\n\n');
-  texto += '\n\nNOVA PERGUNTA DA POLLY:\n' + q;
-  rodarIA(texto, { tipo: 'pergunta', pergunta: q });
+  return texto + '\n\nNOVA PERGUNTA DA POLLY:\n' + q;
+}
+$('iaPerguntar').addEventListener('click', () => {
+  const c = atual(), q = $('iaPergunta').value.trim();
+  if (!c) return;
+  if (!q) { $('iaInfo').textContent = 'Escreva a sua pergunta primeiro.'; return; }
+  rodarIA(textoPergunta(c, q), { tipo: 'pergunta', pergunta: q });
 });
 $('iaParar').addEventListener('click', () => iaCtl?.abort());

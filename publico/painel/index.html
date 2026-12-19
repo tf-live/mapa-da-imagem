@@ -83,6 +83,9 @@ input:focus,textarea:focus{border-color:var(--sel);outline:none;box-shadow:0 0 0
 .pontinhos{display:inline-flex;gap:3px}
 .pontinhos i{width:9px;height:9px;border-radius:50%}
 .topo:has(#navAbas[hidden]){padding-bottom:20px}
+.gpt{background:light-dark(#fffafb,#1d0e15);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:16px 0 22px}
+.gpt h3{margin-top:0}
+.gpt textarea{min-height:130px}
 .login{max-width:470px;margin:10px auto 0}
 .grande{width:100%;min-height:54px;margin-top:18px}
 .tag.nova{background:#e8cf9f;color:#2f0a1b}
@@ -250,13 +253,25 @@ details.card summary,.exemplo summary{cursor:pointer;font-weight:500;min-height:
       <div class="card">
         <h2>Estudo do caso</h2>
         <p class="mute">A IA lê as respostas, as frases marcadas, o gráfico e as suas anotações, e explica cada conclusão com base no livro: o que a cliente disse, o que a autora ensina e por que um leva ao outro.</p>
-        <div class="faixa" id="iaIndisp" hidden>A IA ainda não está ligada. Para ligar: crie uma chave em console.anthropic.com e cole no Supabase, em Edge Functions, Secrets, com o nome ANTHROPIC_API_KEY.</div>
+        <div class="gpt">
+          <h3>Pelo ChatGPT</h3>
+          <p class="mute">Usa o plano do ChatGPT que vocês já pagam, sem custo extra. O pedido leva o caso inteiro, o estudo do livro e o método.</p>
+          <div class="linha"><button type="button" class="btn pri" id="gptCopiar">1. Copiar pedido do estudo</button><a class="btn" id="gptAbrir" href="https://chatgpt.com/" target="_blank" rel="noopener">2. Abrir o ChatGPT</a></div>
+          <p class="mute" id="gptStatus" role="status"></p>
+          <textarea id="gptCaixa" hidden aria-label="Pedido para copiar"></textarea>
+          <label class="f" for="gptResposta"><span class="q">3. Cole aqui a resposta do ChatGPT</span><textarea id="gptResposta" placeholder="Cole o estudo que o ChatGPT escreveu…"></textarea></label>
+          <div class="linha"><button type="button" class="btn pri" id="gptGuardar">Guardar no histórico</button></div>
+        </div>
+        <h3>IA automática (opcional)</h3>
+        <p class="mute">Escreve o estudo aqui mesmo, sem copiar e colar. Precisa de uma chave de API, cobrada à parte, por uso.</p>
+        <div class="faixa" id="iaIndisp" hidden>A IA automática ainda não está ligada. Enquanto isso, use o ChatGPT logo acima.</div>
         <div class="linha"><button type="button" class="btn pri" id="iaGerar">Gerar estudo completo</button><button type="button" class="btn" id="iaParar" hidden>Parar</button></div>
         <p class="mute" id="iaInfo" role="status" style="margin:10px 0 0"></p>
         <div class="ia-texto" id="iaSaida" hidden></div>
         <h3>Perguntar sobre este caso</h3>
         <textarea id="iaPergunta" aria-label="Pergunta para a IA" placeholder="Ex.: O que nas respostas dela indica a ferida da injustiça? Que peças você sugere para começar?"></textarea>
-        <div class="linha"><button type="button" class="btn pri" id="iaPerguntar">Perguntar à IA</button></div>
+        <div class="linha"><button type="button" class="btn" id="gptCopiarPergunta">Copiar para o ChatGPT</button><button type="button" class="btn pri" id="iaPerguntar">Perguntar à IA automática</button></div>
+        <p class="mute" id="gptStatus2" role="status"></p>
       </div>
       <div class="card hist">
         <h2>Histórico de estudos</h2>
@@ -1178,7 +1193,7 @@ async function excluirAnalise(aid) {
 }
 function renderAnalises() {
   if (!anAtuais.length) { $('iaLista').innerHTML = '<p class="vazio">Nenhum estudo ainda. Gere o primeiro ao lado.</p>'; return; }
-  $('iaLista').innerHTML = anAtuais.map(a => `<details data-id="${esc(a.id)}"><summary><b>${a.tipo === 'completa' ? 'Estudo completo do caso' : 'Pergunta: ' + esc(String(a.pergunta || '').slice(0, 90))}</b><span>${a.criado ? quando(a.criado) : ''}</span></summary><div class="ia-texto"></div><div class="linha"><button type="button" class="btn mini" data-copiar="${esc(a.id)}">Copiar</button><button type="button" class="btn mini perigo" data-apagar="${esc(a.id)}">Excluir</button></div></details>`).join('');
+  $('iaLista').innerHTML = anAtuais.map(a => `<details data-id="${esc(a.id)}"><summary><b>${a.tipo === 'completa' ? 'Estudo completo do caso' : 'Pergunta: ' + esc(String(a.pergunta || '').slice(0, 90))}${a.modelo === 'ChatGPT' ? ' · ChatGPT' : ''}</b><span>${a.criado ? quando(a.criado) : ''}</span></summary><div class="ia-texto"></div><div class="linha"><button type="button" class="btn mini" data-copiar="${esc(a.id)}">Copiar</button><button type="button" class="btn mini perigo" data-apagar="${esc(a.id)}">Excluir</button></div></details>`).join('');
 }
 $('iaLista').addEventListener('toggle', e => {
   const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.open) return;
@@ -1274,7 +1289,7 @@ const CONVERSA = 'A Polly vai fazer perguntas sobre este caso. Responda de forma
 function msgIA(e) {
   const c = e && e.code;
   if (c === 'cancelled' || (e && e.name === 'AbortError')) return 'Estudo interrompido.';
-  if (c === 'sem_chave') return 'A IA ainda não está ligada: falta colar a chave da API da Anthropic no Supabase.';
+  if (c === 'sem_chave') return 'A IA automática ainda não está ligada. Use o ChatGPT logo acima, sem custo extra.';
   if (c === 'sem_acesso') return 'Sua sessão expirou ou esta conta não tem acesso. Saia e entre de novo.';
   if (c === 'api') {
     if (e.status === 401) return 'A chave da API foi recusada pela Anthropic. Confira a chave no Supabase.';
@@ -1340,19 +1355,50 @@ async function rodarIA(texto, opt) {
   } finally { iaOcupada = false; iaCtl = null; atualizarIA(); }
 }
 $('iaGerar').addEventListener('click', () => { const c = atual(); if (c) rodarIA(contextoCaso(c) + '\n\n' + TAREFA, { tipo: 'completa' }); });
-$('iaPerguntar').addEventListener('click', () => {
-  const c = atual(), q = $('iaPergunta').value.trim();
-  if (!c) return;
-  if (!q) { $('iaInfo').textContent = 'Escreva a sua pergunta primeiro.'; return; }
+function textoPergunta(c, q) {
   let texto = contextoCaso(c) + '\n\n' + CONVERSA;
   const estudo = anAtuais.find(a => a.tipo === 'completa');
   if (estudo) texto += '\n\nEstudo mais recente deste caso, para referência:\n' + estudo.texto;
   const hist = anAtuais.filter(a => a.tipo === 'pergunta').slice(0, 4).reverse();
   if (hist.length) texto += '\n\nPerguntas anteriores sobre este caso e as respostas dadas:\n' + hist.map(h => `Pergunta: ${h.pergunta}\nResposta: ${h.texto}`).join('\n\n');
-  texto += '\n\nNOVA PERGUNTA DA POLLY:\n' + q;
-  rodarIA(texto, { tipo: 'pergunta', pergunta: q });
+  return texto + '\n\nNOVA PERGUNTA DA POLLY:\n' + q;
+}
+$('iaPerguntar').addEventListener('click', () => {
+  const c = atual(), q = $('iaPergunta').value.trim();
+  if (!c) return;
+  if (!q) { $('iaInfo').textContent = 'Escreva a sua pergunta primeiro.'; return; }
+  rodarIA(textoPergunta(c, q), { tipo: 'pergunta', pergunta: q });
 });
 $('iaParar').addEventListener('click', () => iaCtl?.abort());
+// ---- Estudo pelo ChatGPT: usa o plano que a equipe já paga, copiando e colando.
+let gptModo = { tipo: 'completa', pergunta: '' };
+async function copiarParaGPT(texto, status, aviso) {
+  await copiar(texto, status, $('gptCaixa'));
+  if (status.textContent === 'Texto copiado.') status.textContent = aviso;
+}
+$('gptCopiar').addEventListener('click', () => {
+  const c = atual(); if (!c) return;
+  gptModo = { tipo: 'completa', pergunta: '' };
+  copiarParaGPT(contextoCaso(c) + '\n\n' + TAREFA, $('gptStatus'), 'Pedido copiado. Abra o ChatGPT, comece uma conversa nova e cole.');
+});
+$('gptCopiarPergunta').addEventListener('click', () => {
+  const c = atual(), q = $('iaPergunta').value.trim(); if (!c) return;
+  if (!q) { $('gptStatus2').textContent = 'Escreva a sua pergunta primeiro.'; return; }
+  gptModo = { tipo: 'pergunta', pergunta: q };
+  copiarParaGPT(textoPergunta(c, q), $('gptStatus2'), 'Pergunta copiada. Cole no ChatGPT e traga a resposta para o passo 3, lá em cima.');
+});
+$('gptGuardar').addEventListener('click', async () => {
+  const c = atual(), texto = $('gptResposta').value.trim(); if (!c) return;
+  if (!texto) { $('gptStatus').textContent = 'Cole primeiro a resposta do ChatGPT no campo acima.'; return; }
+  const b = $('gptGuardar'); b.disabled = true;
+  const ok = await salvarAnalise(c.id, { tipo: gptModo.tipo, pergunta: gptModo.pergunta, texto, nivel: 'ChatGPT' });
+  b.disabled = false;
+  if (!ok) { $('gptStatus').textContent = 'Não consegui guardar agora. Confira a internet e tente de novo.'; return; }
+  if (gptModo.tipo === 'pergunta') { $('iaPergunta').value = ''; $('gptStatus2').textContent = ''; }
+  $('gptResposta').value = ''; $('gptCaixa').hidden = true;
+  $('gptStatus').textContent = 'Guardado no histórico desta cliente.';
+  gptModo = { tipo: 'completa', pergunta: '' };
+});
 
 // ================= estudo do livro e regras =================
 function renderLivro() {

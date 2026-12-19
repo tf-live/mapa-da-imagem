@@ -52,7 +52,7 @@ p = troca(p, '<claude-share></claude-share>', '<button type="button" class="sair
 p = troca(p, '<nav class="abas" aria-label="Seções">', '<nav class="abas" id="navAbas" aria-label="Seções" hidden>')
 p = troca(p, '.abas a.on{background:var(--bg);color:var(--ink)}', '.abas a.on{background:var(--bg);color:var(--ink)}\n.sair{background:transparent;border:1px solid rgb(232 207 159 / .6);color:#f6dbe4;border-radius:999px;min-height:40px;padding:6px 16px;cursor:pointer;font:inherit}')
 p = troca(p, 'textarea,input[type=text],input[type=number],input[type=search]{', 'textarea,input[type=text],input[type=number],input[type=search],input[type=email],input[type=password]{')
-p = troca(p, '.tag{display:inline-block;', '.topo:has(#navAbas[hidden]){padding-bottom:20px}\n.login{max-width:470px;margin:10px auto 0}\n.grande{width:100%;min-height:54px;margin-top:18px}\n.tag.nova{background:#e8cf9f;color:#2f0a1b}\n.tag{display:inline-block;')
+p = troca(p, '.tag{display:inline-block;', '.topo:has(#navAbas[hidden]){padding-bottom:20px}\n.gpt{background:light-dark(#fffafb,#1d0e15);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:16px 0 22px}\n.gpt h3{margin-top:0}\n.gpt textarea{min-height:130px}\n.login{max-width:470px;margin:10px auto 0}\n.grande{width:100%;min-height:54px;margin-top:18px}\n.tag.nova{background:#e8cf9f;color:#2f0a1b}\n.tag{display:inline-block;')
 p = troca(p, '<main>\n<section id="v-inicio">', '''<main>
 <section id="v-login" hidden>
   <div class="card login">
@@ -74,7 +74,22 @@ p = troca(p, '<main>\n<section id="v-inicio">', '''<main>
 p = troca(p, "document.querySelector('.abas2').addEventListener('click'", "document.querySelector('#v-caso .abas2').addEventListener('click'")
 p = troca(p, '<div class="cab-lista"><h2>Clientes</h2><span class="mute" id="contagem"></span></div>', '<div class="cab-lista"><h2>Clientes</h2><span class="mute" id="contagem"></span><button type="button" class="btn mini" id="atualizar">Atualizar</button></div>')
 p = troca(p, '<div class="faixa" id="iaIndisp" hidden>A IA aparece quando o painel é aberto no Claude por uma conta com acesso (a do Tiago, ou a sua convidada como editora) e quando você permite o uso.</div>',
-             '<div class="faixa" id="iaIndisp" hidden>A IA ainda não está ligada. Para ligar: crie uma chave em console.anthropic.com e cole no Supabase, em Edge Functions, Secrets, com o nome ANTHROPIC_API_KEY.</div>')
+             '''<div class="gpt">
+          <h3>Pelo ChatGPT</h3>
+          <p class="mute">Usa o plano do ChatGPT que vocês já pagam, sem custo extra. O pedido leva o caso inteiro, o estudo do livro e o método.</p>
+          <div class="linha"><button type="button" class="btn pri" id="gptCopiar">1. Copiar pedido do estudo</button><a class="btn" id="gptAbrir" href="https://chatgpt.com/" target="_blank" rel="noopener">2. Abrir o ChatGPT</a></div>
+          <p class="mute" id="gptStatus" role="status"></p>
+          <textarea id="gptCaixa" hidden aria-label="Pedido para copiar"></textarea>
+          <label class="f" for="gptResposta"><span class="q">3. Cole aqui a resposta do ChatGPT</span><textarea id="gptResposta" placeholder="Cole o estudo que o ChatGPT escreveu…"></textarea></label>
+          <div class="linha"><button type="button" class="btn pri" id="gptGuardar">Guardar no histórico</button></div>
+        </div>
+        <h3>IA automática (opcional)</h3>
+        <p class="mute">Escreve o estudo aqui mesmo, sem copiar e colar. Precisa de uma chave de API, cobrada à parte, por uso.</p>
+        <div class="faixa" id="iaIndisp" hidden>A IA automática ainda não está ligada. Enquanto isso, use o ChatGPT logo acima.</div>''')
+p = troca(p, '<div class="linha"><button type="button" class="btn pri" id="iaPerguntar">Perguntar à IA</button></div>',
+             '<div class="linha"><button type="button" class="btn" id="gptCopiarPergunta">Copiar para o ChatGPT</button><button type="button" class="btn pri" id="iaPerguntar">Perguntar à IA automática</button></div>\n        <p class="mute" id="gptStatus2" role="status"></p>')
+p = troca(p, "${a.tipo === 'completa' ? 'Estudo completo do caso' : 'Pergunta: ' + esc(String(a.pergunta || '').slice(0, 90))}</b>",
+             "${a.tipo === 'completa' ? 'Estudo completo do caso' : 'Pergunta: ' + esc(String(a.pergunta || '').slice(0, 90))}${a.modelo === 'ChatGPT' ? ' · ChatGPT' : ''}</b>")
 p = troca(p, 'Cole aqui a mensagem que a cliente enviou pelo WhatsApp ao terminar o Mapa da Imagem.', 'As respostas do formulário chegam sozinhas na lista ao lado. Use esta área só para colar uma mensagem que veio pelo WhatsApp.')
 p = troca_bloco(p, '// ================= armazenamento =================', '// ================= estado e navegação =================', ler(partes / 'painel_armazenamento.js'))
 p = troca(p, "const dataBR = iso => { const [a, m, d] = String(iso || '').split('-'); return d ? `${d}/${m}/${a}` : ''; };",
@@ -107,8 +122,7 @@ p = troca_bloco(p, "$('bkRestaurar').addEventListener('click', () => {", '// ===
 
 ''')
 p = troca_bloco(p, 'let anAtuais = [], anExemplo = [], pararAn = null, iaCtl = null, iaOcupada = false;', 'function renderAnalises() {', ler(partes / 'painel_ia_a.js'))
-p = troca_bloco(p, 'function msgIA(e) {', "$('iaParar').addEventListener('click', () => iaCtl?.abort());", ler(partes / 'painel_ia_b.js').rstrip() + '\n', inclui_fim=False)
-p = troca(p, "$('iaParar').addEventListener('click', () => iaCtl?.abort());\n$('iaParar').addEventListener('click', () => iaCtl?.abort());", "$('iaParar').addEventListener('click', () => iaCtl?.abort());")
+p = troca_bloco(p, 'function msgIA(e) {', "$('iaParar').addEventListener('click', () => iaCtl?.abort());", ler(partes / 'painel_ia_b.js').rstrip() + '\n' + ler(partes / 'painel_chatgpt.js').rstrip(), inclui_fim=True)
 p = troca(p, '  if (!dl) return;\n', '')
 p = troca(p, "    await dl.save({ filename: nome, data: pdf.output('blob') });", "    baixarBlob(pdf.output('blob'), nome);")
 i = p.index('// ================= início ================='); j = p.index('}\n</script>', i)
