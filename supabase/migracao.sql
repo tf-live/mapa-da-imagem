@@ -13,15 +13,19 @@ insert into public.equipe (email) values
   ('abelezainteligente@gmail.com')
 on conflict do nothing;
 
-create or replace function public.eh_equipe() returns boolean
+-- A checagem "esta pessoa é da equipe?" fica num esquema privado, fora da API pública.
+create schema if not exists privado;
+revoke all on schema privado from public;
+grant usage on schema privado to authenticated, service_role;
+create or replace function privado.eh_equipe() returns boolean
 language sql stable security definer set search_path = public as $$
   select exists (select 1 from public.equipe where email = lower(coalesce(auth.jwt() ->> 'email', '')));
 $$;
-revoke all on function public.eh_equipe() from public;
-grant execute on function public.eh_equipe() to anon, authenticated;
+revoke all on function privado.eh_equipe() from public;
+grant execute on function privado.eh_equipe() to authenticated, service_role;
 
 drop policy if exists "equipe ve a equipe" on public.equipe;
-create policy "equipe ve a equipe" on public.equipe for select to authenticated using (public.eh_equipe());
+create policy "equipe ve a equipe" on public.equipe for select to authenticated using (privado.eh_equipe());
 
 -- Clientes (uma linha por cliente)
 create table if not exists public.clientes (
@@ -44,13 +48,13 @@ drop policy if exists "formulario envia respostas" on public.clientes;
 create policy "formulario envia respostas" on public.clientes for insert to anon
   with check (origem = 'formulario' and visto = false and perc is null and obs = '' and notas = '');
 drop policy if exists "equipe le clientes" on public.clientes;
-create policy "equipe le clientes" on public.clientes for select to authenticated using (public.eh_equipe());
+create policy "equipe le clientes" on public.clientes for select to authenticated using (privado.eh_equipe());
 drop policy if exists "equipe cria clientes" on public.clientes;
-create policy "equipe cria clientes" on public.clientes for insert to authenticated with check (public.eh_equipe());
+create policy "equipe cria clientes" on public.clientes for insert to authenticated with check (privado.eh_equipe());
 drop policy if exists "equipe edita clientes" on public.clientes;
-create policy "equipe edita clientes" on public.clientes for update to authenticated using (public.eh_equipe()) with check (public.eh_equipe());
+create policy "equipe edita clientes" on public.clientes for update to authenticated using (privado.eh_equipe()) with check (privado.eh_equipe());
 drop policy if exists "equipe exclui clientes" on public.clientes;
-create policy "equipe exclui clientes" on public.clientes for delete to authenticated using (public.eh_equipe());
+create policy "equipe exclui clientes" on public.clientes for delete to authenticated using (privado.eh_equipe());
 
 create or replace function public.tocar_atualizado() returns trigger language plpgsql set search_path = public as $$
 begin new.atualizado = now(); return new; end $$;
@@ -71,7 +75,7 @@ create table if not exists public.analises (
 );
 alter table public.analises enable row level security;
 drop policy if exists "equipe cuida das analises" on public.analises;
-create policy "equipe cuida das analises" on public.analises for all to authenticated using (public.eh_equipe()) with check (public.eh_equipe());
+create policy "equipe cuida das analises" on public.analises for all to authenticated using (privado.eh_equipe()) with check (privado.eh_equipe());
 create index if not exists analises_cliente on public.analises (cliente_id, criado desc);
 
 -- Sinal de vida diário (mantém o projeto gratuito ativo)
@@ -83,7 +87,7 @@ language sql volatile security definer set search_path = public as $$
   update public.saude set visto = now() where id = 1 returning visto;
 $$;
 revoke all on function public.ping() from public;
-grant execute on function public.ping() to anon, authenticated;
+grant execute on function public.ping() to anon;  -- só o sinal de vida diário usa
 
 -- Permissões de acesso pela API (a segurança fina fica nas políticas acima)
 revoke all on public.equipe, public.clientes, public.analises, public.saude from anon, authenticated;
