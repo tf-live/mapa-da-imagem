@@ -23,6 +23,17 @@ Só os e-mails da tabela `equipe` do Supabase (hoje: itacarambypolly@gmail.com, 
 - **Dar acesso a outra pessoa:** Supabase → Table Editor → `equipe` → Insert row → digite o e-mail em letras minúsculas. Depois a pessoa faz o Primeiro acesso.
 - **Esqueceu a senha:** Supabase → Authentication → Users → apagar o usuário. Depois a pessoa faz o Primeiro acesso de novo.
 
+## O relatório (Mapa da Imagem)
+
+Na ficha da cliente, aba **Mapa da Imagem**:
+
+1. **Parte 1 · O gráfico:** lance os cinco percentuais da análise corporal (soma 100%, aceitando 99% ou 101% por arredondamento). Entram na combinação os estilos com 15% ou mais; dá para incluir ou tirar um estilo à mão. O Psicopata, com 15% ou mais, entra como modificador na direção A ou B: o sistema sugere e a Polly confirma.
+2. **Montar o rascunho:** pelo método (textos da Polly, na hora) ou pelo ChatGPT (copiar o pedido, colar no ChatGPT e trazer a resposta).
+3. **Revisar:** todas as partes podem ser editadas. As dificuldades da Parte 3 podem ser marcadas ou desmarcadas.
+4. **Salvar versão e baixar o PDF.** As versões ficam em *Mapas anteriores*.
+
+As regras, os textos da Polly e os rascunhos para revisar estão na aba **Textos e regras**.
+
 ## Estudo com IA
 
 **Pelo ChatGPT (sem custo extra):** na ficha da cliente, aba *Estudo com IA*, toque em *Copiar pedido do estudo*, cole numa conversa nova do ChatGPT e traga a resposta de volta em *Cole aqui a resposta do ChatGPT* → *Guardar no histórico*. Para perguntas, escreva a pergunta e use *Copiar para o ChatGPT*.
@@ -51,11 +62,14 @@ Netlify e Supabase no plano gratuito. A IA é paga por uso na Anthropic. O plano
 - `netlify/functions/manter-ativo.mjs` · o sinal de vida diário (gerado)
 - `supabase/migracao.sql` · tabelas, regras de acesso e funções do banco
 - `supabase/functions/` · as funções `estudo` (IA) e `primeiro-acesso` (criar login)
-- `fontes/src/` · conteúdo do mapa, estudo do livro, perguntas e as versões do Claude
-- `fontes/externo/` · as partes do site externo e o script que gera `publico/`
+- `fontes/externo/formulario.html` e `fontes/externo/painel.html` · as duas páginas do site
+- `fontes/externo/metodo.js` · o método da Polly: estilos, regras, combinações, dificuldades e princípios
+- `fontes/externo/montar.py` · gera `publico/` e a função do Netlify
+- `fontes/src/schema.js` e `fontes/src/livro.js` · as perguntas do formulário e o estudo do livro
+- `fontes/src/` (demais arquivos) · a primeira versão, que rodava dentro do Claude
 
 ## Atualizar o site
 
 1. Altere os arquivos em `fontes/`.
-2. Rode `python3 fontes/externo/build_externo.py` (lê o endereço do Supabase e o WhatsApp da Polly de `fontes/externo/config.json`).
+2. Rode `python3 fontes/externo/montar.py` (lê o endereço do Supabase e o WhatsApp da Polly de `fontes/externo/config.json`).
 3. Envie para este repositório. O Netlify publica sozinho em cerca de 1 minuto.

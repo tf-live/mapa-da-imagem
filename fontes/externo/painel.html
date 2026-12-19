@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel da Polly</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0b0b;--card:#161312;--campo:#110f0e;--ink:#f0e8dc;--mute:#b2a493;--line:#2e2723;--vinho:#080707;--sel:#c9a96a;--selInk:#15110c;--ouro:#c9a96a;--erro:#ff9a8f;--serif:'Cormorant Garamond',Georgia,serif;--sans:Jost,'Helvetica Neue',Arial,system-ui,sans-serif}
+:root[data-theme]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+[hidden]{display:none!important}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.topo{background:var(--vinho);color:#f0e8dc;padding:20px max(5vw,16px) 0;border-bottom:1px solid #2a2219}
+.topo>*{max-width:1240px;margin-inline:auto}
+.tl{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.marca{margin:0;font:400 36px/1 'Pinyon Script',cursive;color:#e3c98f}
+.tr{display:flex;align-items:center;gap:12px}
+.modo{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#cdbfac}
+.modo i{width:9px;height:9px;border-radius:50%;background:#c9a96a}
+.modo.nuvem i{background:#8fd1a6}
+.topo h1{font-size:clamp(42px,7vw,62px);font-weight:500;color:#f6efe4;margin-top:14px;margin-bottom:16px}
+.abas{display:flex;gap:4px;flex-wrap:wrap}
+.abas a{color:#d9cbb8;text-decoration:none;font-weight:500;padding:12px 18px;border-radius:14px 14px 0 0;min-height:46px;display:inline-flex;align-items:center}
+.abas a.on{background:var(--bg);color:var(--ink)}
+.sair{background:transparent;border:1px solid rgb(232 207 159 / .6);color:#d9cbb8;border-radius:999px;min-height:40px;padding:6px 16px;cursor:pointer;font:inherit}
+</style>
+<header class="topo">
+  <div class="tl"><p class="marca">Polly Itacaramby</p><div class="tr"><span class="modo" id="modo"><i></i><span id="modoTxt">Conectando…</span></span><button type="button" class="sair" id="sair" hidden>Sair</button></div></div>
+  <h1>Mapa da Imagem</h1>
+  <nav class="abas" id="navAbas" aria-label="Seções" hidden><a href="#inicio" id="a-inicio" class="on">Clientes</a><a href="#livro" id="a-livro">Estudo do livro</a><a href="#regras" id="a-regras">Textos e regras</a></nav>
+</header>
+
+<style>
+main{padding:24px max(5vw,16px) 64px}
+main>section{max-width:1240px;margin:0 auto}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.card h2{font-size:clamp(30px,4.4vw,36px);margin-bottom:6px}
+.card h3{font-size:24px;margin:22px 0 8px}
+.mute{color:var(--mute)}
+.card>p{margin:0 0 14px}
+textarea,input[type=text],input[type=number],input[type=search],input[type=email],input[type=password]{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--campo);min-height:50px}
+textarea{min-height:120px;resize:vertical}
+#cola{min-height:180px}
+input:focus,textarea:focus{border-color:var(--sel);outline:none;box-shadow:0 0 0 3px #4a3d22}
+.btn{min-height:48px;padding:11px 20px;border-radius:999px;border:1.5px solid var(--sel);background:transparent;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;color:var(--ink);gap:8px}
+.btn.pri{background:var(--sel);color:var(--selInk)}
+.btn.mini{min-height:44px;padding:8px 16px;font-size:15px}
+.btn.perigo{border-color:var(--erro);color:var(--erro)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.linha{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.erro{color:var(--erro);font-weight:500;margin:12px 0 0}
+.erro:empty{display:none}
+.faixa{background:#2a2214;color:#f0d9a0;border-radius:14px;padding:12px 16px;margin:0 0 16px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+.f{display:block;margin:16px 0 0}
+.q{display:block;font-weight:500;margin-bottom:8px}
+.cab-lista{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#busca{margin:6px 0 10px}
+.letras{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 4px}
+.letras button{min-width:36px;min-height:36px;border:1px solid var(--line);background:transparent;border-radius:10px;cursor:pointer;font-weight:500;color:var(--ink)}
+.letra{font:600 28px/1 var(--serif);color:var(--ouro);margin:18px 0 2px}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:flex;gap:10px 14px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.lista .nm{font-weight:500;display:block;font-size:17px}
+.lista .cb{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.pontinhos{display:inline-flex;gap:3px}
+.pontinhos i{width:9px;height:9px;border-radius:50%}
+.topo:has(#navAbas[hidden]){padding-bottom:20px}
+.gpt{background:#141110;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:16px 0 22px}
+.gpt h3{margin-top:0}
+.gpt textarea{min-height:130px}
+.login{max-width:470px;margin:10px auto 0}
+.grande{width:100%;min-height:54px;margin-top:18px}
+.tag.nova{background:#e3c98f;color:#15110c}
+.tag{display:inline-block;font-size:13px;font-weight:500;border-radius:99px;padding:2px 10px;background:#2b241c;color:#e3c98f;margin-left:6px;vertical-align:middle}
+.vazio{color:var(--mute);padding:14px 0;margin:0}
+details.card summary,.exemplo summary{cursor:pointer;font-weight:500;min-height:32px}
+.exemplo{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.backup{margin-top:20px}
+</style>
+<main>
+<section id="v-login" hidden>
+  <div class="card login">
+    <h2>Entrar no painel</h2>
+    <p class="mute">Acesso restrito à equipe da Polly Itacaramby.</p>
+    <div class="abas2" role="tablist" aria-label="Tipo de acesso"><button type="button" role="tab" id="tl-entrar" aria-selected="true">Entrar</button><button type="button" role="tab" id="tl-primeiro" aria-selected="false">Primeiro acesso</button></div>
+    <form id="fLogin" novalidate>
+      <label class="f" for="lEmail"><span class="q">E-mail</span><input id="lEmail" type="email" autocomplete="username" inputmode="email"></label>
+      <label class="f" for="lSenha"><span class="q">Senha</span><input id="lSenha" type="password" autocomplete="current-password"></label>
+      <label class="f" for="lSenha2" id="wSenha2" hidden><span class="q">Repita a senha</span><input id="lSenha2" type="password" autocomplete="new-password"></label>
+      <button type="submit" class="btn pri grande" id="lEntrar">Entrar</button>
+      <p class="erro" id="lErro" role="alert"></p>
+      <p class="mute" id="lDica"></p>
+    </form>
+    <p class="erro" id="lAviso" role="alert"></p>
+  </div>
+</section>
+<section id="v-inicio">
+  <div class="faixa" id="faixa" hidden></div>
+  <div class="faixa" id="faixaMigrar" hidden><span id="txtMigrar"></span><button type="button" class="btn mini" id="migrar">Levar para o banco de dados</button></div>
+  <div class="grade">
+    <div class="card">
+      <h2>Nova cliente</h2>
+      <p class="mute">As respostas do formulário chegam sozinhas na lista ao lado. Use esta área só para colar uma mensagem que veio pelo WhatsApp.</p>
+      <textarea id="cola" aria-label="Mensagem com as respostas" placeholder="*Mapa da Imagem · Polly Itacaramby*&#10;*Nome:* …"></textarea>
+      <div class="linha">
+        <button type="button" class="btn pri" id="importar">Importar respostas</button>
+        <button type="button" class="btn" id="sem">Começar sem respostas</button>
+      </div>
+      <div id="semBox" hidden>
+        <label class="f" for="semNome"><span class="q">Nome da cliente</span><input id="semNome" type="text" autocomplete="off"></label>
+        <div class="linha"><button type="button" class="btn pri" id="criarSem">Criar ficha</button></div>
+      </div>
+      <div class="faixa" id="dupBox" hidden style="margin-top:14px"><span id="dupTxt"></span><button type="button" class="btn mini" id="dupAbrir">Abrir a ficha existente</button><button type="button" class="btn mini" id="dupNova">Criar outra ficha</button></div>
+      <p class="erro" id="erroCola" role="alert"></p>
+    </div>
+    <div class="card">
+      <div class="cab-lista"><h2>Clientes</h2><span class="mute" id="contagem"></span><button type="button" class="btn mini" id="atualizar">Atualizar</button></div>
+      <input type="search" id="busca" placeholder="Buscar pelo nome" aria-label="Buscar cliente pelo nome" autocomplete="off">
+      <div class="letras" id="letras"></div>
+      <div id="lista"><p class="vazio">Carregando clientes…</p></div>
+      <details class="exemplo"><summary>Cliente de exemplo para testar</summary><ul class="lista" id="exLista"></ul></details>
+    </div>
+  </div>
+  <details class="card backup">
+    <summary>Backup das clientes</summary>
+    <p class="mute">Uma cópia de segurança em texto. Guarde no WhatsApp ou no e-mail; para restaurar, cole aqui e toque em Restaurar.</p>
+    <textarea id="bkTexto" aria-label="Texto do backup"></textarea>
+    <div class="linha"><button type="button" class="btn" id="bkCopiar">Copiar backup</button><button type="button" class="btn" id="bkRestaurar">Restaurar</button></div>
+    <p class="mute" id="bkStatus" role="status"></p>
+  </details>
+</section>
+
+<style>
+.topo-caso{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.voltar{display:inline-flex;align-items:center;min-height:44px;font-weight:500;color:var(--ink);text-decoration:none}
+.salvo{color:var(--mute);font-size:14px}
+.aviso{background:#2a2214;color:#f0d9a0;border-radius:14px;padding:12px 16px;margin:0 0 16px;font-weight:500}
+.caso-cab{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;padding:6px 0 18px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.nomeIn{font:600 clamp(34px,6vw,50px)/1.1 var(--serif)!important;border:1.5px solid transparent!important;background:transparent!important;padding:2px 8px!important;margin-left:-8px;min-height:0!important;width:min(100%,640px)}
+.nomeIn:hover{border-color:var(--line)!important}
+#cMeta{margin:4px 0 0}
+.cCombo{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;background:var(--card)}
+.chip i{width:10px;height:10px;border-radius:50%}
+.abas2{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.abas2 button{min-height:46px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;color:var(--ink)}
+.abas2 button[aria-selected=true]{background:var(--sel);border-color:var(--sel);color:var(--selInk)}
+.barra{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:0 0 12px}
+.barra p{margin:0}
+.acoes{display:flex;gap:8px;flex-wrap:wrap}
+.status{margin:0 0 12px}
+.status:empty{display:none}
+.mapa-grade{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:980px){.mapa-grade{grid-template-columns:minmax(0,1fr)}}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.pl b{display:flex;align-items:center;gap:8px;font-weight:500}
+.pl span{color:var(--mute);font-size:14px}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.pr input[type=number]{text-align:center;font-weight:600;font-size:18px}
+.pr input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--c);height:30px;margin:0}
+.soma{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}
+.soma span{font-weight:600}
+.soma .alerta{color:var(--erro)}
+.eco{background:#1c1816;border-radius:16px;padding:14px 16px;margin:6px 0 0}
+.eco p{margin:0 0 8px}
+.ecob{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:6px 10px;align-items:center;font-size:14px}
+.ecob i{display:block;height:10px;border-radius:9px;background:var(--c)}
+.ecob em{font-style:normal;font-weight:600;text-align:right}
+.previa{border:1.5px dashed var(--line);border-radius:16px;padding:14px 16px;margin:16px 0 0}
+.previa p{margin:0}
+.pv-c{font:600 26px/1.15 var(--serif);margin:2px 0 6px!important}
+.ck2{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;cursor:pointer}
+.ck2 input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--sel)}
+.vazio-papel{border:1.5px dashed var(--line);border-radius:20px;padding:40px 24px;text-align:center;color:var(--mute)}
+.ia-texto{background:#141110;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:16px}
+.ia-texto h3{font:600 26px/1.15 var(--serif);color:#e3c98f;margin:20px 0 8px}
+.ia-texto h3:first-child{margin-top:0}
+.ia-texto h4{font-size:17px;font-weight:600;margin:16px 0 6px}
+.ia-texto p{margin:0 0 10px}
+.ia-texto ul,.ia-texto ol{margin:0 0 12px;padding-left:22px}
+.ia-texto li{margin:4px 0}
+.ia-texto blockquote{margin:10px 0;padding:10px 14px;background:#1c1816;border-radius:12px;font-style:italic}
+.pensando{color:var(--mute);font-style:italic}
+.hist details{border-top:1px solid var(--line);padding:12px 0}
+.hist summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:44px;list-style:none}
+.hist summary::-webkit-details-marker{display:none}
+.hist summary b{font-weight:500}
+.hist summary span{color:var(--mute);font-size:14px}
+.notas{min-height:340px;font-size:17px;line-height:1.6}
+.excluir{margin-top:26px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+</style>
+<section id="v-caso" hidden>
+  <div class="topo-caso"><a href="#inicio" class="voltar">← Clientes</a><span class="salvo" id="salvo" role="status"></span></div>
+  <p class="aviso" id="exBanner" hidden>Cliente fictícia de exemplo: nada do que você mudar aqui fica salvo.</p>
+  <div class="caso-cab">
+    <div><input id="cNome" class="nomeIn" type="text" aria-label="Nome da cliente" autocomplete="off"><p class="mute" id="cMeta"></p></div>
+    <div class="cCombo" id="cCombo"></div>
+  </div>
+  <div class="abas2" role="tablist" aria-label="Ficha da cliente">
+    <button type="button" role="tab" id="t-respostas" data-aba="respostas" aria-selected="true" aria-controls="aba-respostas">Respostas</button>
+    <button type="button" role="tab" id="t-mapa" data-aba="mapa" aria-selected="false" aria-controls="aba-mapa">Mapa da Imagem</button>
+    <button type="button" role="tab" id="t-ia" data-aba="ia" aria-selected="false" aria-controls="aba-ia">Estudo com IA</button>
+    <button type="button" role="tab" id="t-notas" data-aba="notas" aria-selected="false" aria-controls="aba-notas">Anotações</button>
+  </div>
+
+  <div class="aba" id="aba-respostas" role="tabpanel" aria-labelledby="t-respostas">
+    <div class="barra"><p class="mute">As respostas da cliente, com a identidade do Mapa da Imagem.</p><div class="acoes"><button type="button" class="btn" id="copiarResp">Copiar texto</button><button type="button" class="btn pri" id="pdfResp" hidden>Baixar PDF das respostas</button></div></div>
+    <p class="mute status" id="stResp" role="status"></p>
+    <article class="papel" id="papelResp"></article>
+  </div>
+
+  <div class="aba" id="aba-mapa" role="tabpanel" aria-labelledby="t-mapa" hidden>
+    <div class="mapa-grade">
+      <div class="card">
+        <p class="parte">Parte 1</p>
+        <h2>O gráfico</h2>
+        <p class="mute">Lance os percentuais da análise corporal. A soma precisa dar 100%.</p>
+        <div id="percs"></div>
+        <div class="soma"><span id="soma">Soma: 0%</span><button type="button" class="btn mini" id="ajustar" hidden>Ajustar para 100%</button></div>
+        <div id="participa"></div>
+        <div id="direcao"></div>
+        <div class="previa" id="previa"></div>
+      </div>
+      <div class="col-rel">
+        <div class="card"><div id="grafPrev"></div></div>
+        <div class="card">
+          <h2>Relatório</h2>
+          <p class="mute">Monte o rascunho pelo método ou pelo ChatGPT, revise os textos e salve uma versão.</p>
+          <p class="aviso" id="relDesat" hidden>O gráfico mudou depois que este relatório foi montado. Monte de novo para atualizar.</p>
+          <p class="mute" id="relAviso" role="status"></p>
+          <div class="linha"><button type="button" class="btn pri" id="montar">Montar pelo método</button></div>
+          <div class="gpt">
+            <h3>Rascunho pelo ChatGPT</h3>
+            <p class="mute">Usa o plano do ChatGPT de vocês. O pedido leva as regras do método, os textos da Polly e os percentuais desta cliente.</p>
+            <div class="linha"><button type="button" class="btn pri" id="gptRelCopiar">1. Copiar pedido do relatório</button><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener">2. Abrir o ChatGPT</a></div>
+            <p class="mute" id="gptRelStatus" role="status"></p>
+            <textarea id="gptRelCaixa" hidden aria-label="Pedido para copiar"></textarea>
+            <label class="f" for="gptRelResposta"><span class="q">3. Cole aqui a resposta do ChatGPT</span><textarea id="gptRelResposta" placeholder="Cole o relatório que o ChatGPT escreveu…"></textarea></label>
+            <div class="linha"><button type="button" class="btn pri" id="gptRelUsar">Usar no relatório</button></div>
+          </div>
+          <div class="linha"><button type="button" class="btn" id="relIA">Gerar com a IA automática</button><span class="mute">opcional, precisa de chave de API</span></div>
+          <p class="mute status" id="stRel" role="status"></p>
+          <div id="editor" hidden></div>
+          <div class="linha" id="relAcoes" hidden><button type="button" class="btn pri" id="salvarVersao">Salvar versão</button><button type="button" class="btn" id="pdfRel">Baixar PDF</button><button type="button" class="btn" id="copiarRel">Copiar texto</button><a class="btn" id="zapCli" href="https://wa.me/" target="_blank" rel="noopener" hidden>Conversa com a cliente</a></div>
+          <textarea id="copiaBox" aria-label="Texto para copiar" hidden></textarea>
+        </div>
+        <div class="card"><h2>Mapas anteriores</h2><p class="mute">Cada versão salva do relatório desta cliente.</p><div id="versoes"></div></div>
+        <h2 class="tit-previa">Prévia do relatório</h2>
+        <div class="vazio-papel" id="papelVazio">Monte o relatório para ver aqui como ele fica no PDF.</div>
+        <article class="papel" id="papel" hidden></article>
+      </div>
+    </div>
+  </div>
+
+  <div class="aba" id="aba-ia" role="tabpanel" aria-labelledby="t-ia" hidden>
+    <div class="grade">
+      <div class="card">
+        <h2>Estudo do caso</h2>
+        <p class="mute">A IA lê as respostas, as frases marcadas, o gráfico e as suas anotações, e explica cada conclusão com base no livro: o que a cliente disse, o que a autora ensina e por que um leva ao outro.</p>
+        <div class="gpt">
+          <h3>Pelo ChatGPT</h3>
+          <p class="mute">Usa o plano do ChatGPT que vocês já pagam, sem custo extra. O pedido leva o caso inteiro, o estudo do livro e o método.</p>
+          <div class="linha"><button type="button" class="btn pri" id="gptCopiar">1. Copiar pedido do estudo</button><a class="btn" id="gptAbrir" href="https://chatgpt.com/" target="_blank" rel="noopener">2. Abrir o ChatGPT</a></div>
+          <p class="mute" id="gptStatus" role="status"></p>
+          <textarea id="gptCaixa" hidden aria-label="Pedido para copiar"></textarea>
+          <label class="f" for="gptResposta"><span class="q">3. Cole aqui a resposta do ChatGPT</span><textarea id="gptResposta" placeholder="Cole o estudo que o ChatGPT escreveu…"></textarea></label>
+          <div class="linha"><button type="button" class="btn pri" id="gptGuardar">Guardar no histórico</button></div>
+        </div>
+        <h3>IA automática (opcional)</h3>
+        <p class="mute">Escreve o estudo aqui mesmo, sem copiar e colar. Precisa de uma chave de API, cobrada à parte, por uso.</p>
+        <div class="faixa" id="iaIndisp" hidden>A IA automática ainda não está ligada. Enquanto isso, use o ChatGPT logo acima.</div>
+        <div class="linha"><button type="button" class="btn pri" id="iaGerar">Gerar estudo completo</button><button type="button" class="btn" id="iaParar" hidden>Parar</button></div>
+        <p class="mute" id="iaInfo" role="status" style="margin:10px 0 0"></p>
+        <div class="ia-texto" id="iaSaida" hidden></div>
+        <h3>Perguntar sobre este caso</h3>
+        <textarea id="iaPergunta" aria-label="Pergunta para a IA" placeholder="Ex.: O que nas respostas dela indica a ferida da injustiça? Que peças você sugere para começar?"></textarea>
+        <div class="linha"><button type="button" class="btn" id="gptCopiarPergunta">Copiar para o ChatGPT</button><button type="button" class="btn pri" id="iaPerguntar">Perguntar à IA automática</button></div>
+        <p class="mute" id="gptStatus2" role="status"></p>
+      </div>
+      <div class="card hist">
+        <h2>Histórico de estudos</h2>
+        <p class="mute">Tudo o que a IA escreveu sobre esta cliente fica guardado aqui.</p>
+        <div id="iaLista"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="aba" id="aba-notas" role="tabpanel" aria-labelledby="t-notas" hidden>
+    <div class="card">
+      <h2>Anotações de estudo</h2>
+      <p class="mute">Suas observações sobre o caso, das sessões e da leitura corporal. Elas também vão para a IA como contexto.</p>
+      <textarea id="notas" class="notas" aria-label="Anotações de estudo"></textarea>
+    </div>
+  </div>
+
+  <div class="excluir">
+    <button type="button" class="btn perigo" id="excluir">Excluir cliente</button>
+    <span id="confExc" hidden>Excluir a ficha e o histórico de estudos de vez? <button type="button" class="btn perigo mini" id="simExc">Sim, excluir</button> <button type="button" class="btn mini" id="naoExc">Cancelar</button></span>
+  </div>
+</section>
+
+<style>
+.papel{--mc:#d6b878;background:#121010;color:#ece4d8;border:1px solid #2a2420;max-width:880px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgb(0 0 0 / .45);font:16px/1.6 Jost,'Helvetica Neue',Arial,sans-serif}
+.papel.pdf{width:820px;max-width:none;border-radius:0;box-shadow:none}
+.bl{padding:32px clamp(18px,4.5vw,52px);border-top:1px solid #2a2420}
+.bl.cont{border-top:0;padding-top:4px}
+.bl h3{font:600 38px/1.05 'Cormorant Garamond',Georgia,serif;color:var(--mc);margin:0 0 6px}
+.bl h4{font-size:17px;font-weight:600;margin:22px 0 8px;color:#ece4d8}
+.bl p{margin:0 0 10px}
+.lead{color:#b5a795;margin:0 0 18px!important;font:italic 500 21px/1.4 'Cormorant Garamond',Georgia,serif}
+.capa{background:#0b0a09;color:#f6efe4;border:0;position:relative;overflow:hidden}
+.orn-c{position:absolute;right:-60px;bottom:-70px;width:320px;height:320px;color:#e3c98f;opacity:.2}
+.capa .pm{font:400 44px/1 'Pinyon Script',cursive;color:#e3c98f;margin:0;position:relative}
+.capa .pp{color:#cdbfac;font-size:14px;margin:6px 0 0;position:relative}
+.capa .pt{font:500 clamp(48px,7vw,68px)/1 'Cormorant Garamond',Georgia,serif;margin:22px 0 10px;color:#f6efe4;position:relative}
+.capa .pn{font-size:22px;font-weight:500;margin:0;position:relative}
+.capa .pd{color:#cdbfac;margin:2px 0 22px;position:relative}
+.capa .pc{display:inline-block;background:linear-gradient(135deg,#f0dcae,#c9a96a);color:#15110c;font-weight:500;border-radius:999px;padding:9px 20px;margin:0;position:relative}
+.br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid #2a2420}
+.bt b{font-size:16px;font-weight:600}
+.bt span{color:#b5a795;font-size:14px}
+.bv{font:600 30px/1 'Cormorant Garamond',Georgia,serif;text-align:right;align-self:center}
+.bb{grid-column:1/-1;height:14px;background:#262120;border-radius:99px;overflow:hidden}
+.bb i{display:block;height:100%;border-radius:99px}
+.btag{grid-column:1/-1;font-size:13px;color:#b5a795;font-weight:500}
+.br.fora .bb i{opacity:.35}
+.br.fora .bv{color:#7d7064}
+.combo{font:600 clamp(32px,5vw,46px)/1.08 'Cormorant Garamond',Georgia,serif;margin:2px 0 18px!important}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.ce{background:var(--t);border-left:4px solid var(--c);border-radius:16px;padding:20px}
+.cp{font-size:14px;font-weight:600;color:#e3c98f;margin:0!important}
+.ce h4{font:600 32px/1.05 'Cormorant Garamond',Georgia,serif;margin:4px 0 4px;color:#f0e8dc}
+.cm{font-size:14px;color:#b5a795;margin:0 0 12px!important}
+.cs{font-weight:600;margin:14px 0 6px!important;font-size:15px}
+.papel ul{list-style:none;margin:0;padding:0}
+.papel li{position:relative;padding-left:18px;margin:6px 0}
+.papel li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--c,var(--mc))}
+.arm{margin-top:16px;border:1.5px solid #2e2723;border-radius:16px;padding:18px 20px}
+.arm p:last-child{margin:6px 0 0}
+.outros{color:#b5a795;margin:14px 0 0!important}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 30px}
+.dg h4{color:var(--c);margin-top:6px}
+.cita{background:#1a1614;border-radius:14px;padding:14px 18px;margin:12px 0!important}
+.papel .passos li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:0;margin:0 0 12px;align-items:start}
+.papel .passos li::before{display:none}
+.passos b{width:30px;height:30px;border-radius:50%;background:var(--mc);color:#15110c;display:flex;align-items:center;justify-content:center;font-size:15px}
+.obj{background:#1a1614;border-radius:14px;padding:14px 18px;margin:6px 0 0!important}
+.frases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.frases p{margin:0;background:var(--t);color:#f0e8dc;border-radius:14px;padding:18px 20px;font:italic 500 25px/1.25 'Cormorant Garamond',Georgia,serif}
+.cores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.cor{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;border:1px solid #2e2723;border-radius:18px;padding:16px}
+.cor i{width:72px;height:72px;border-radius:50%;box-shadow:inset 0 -8px 16px rgb(0 0 0 / .12),0 6px 14px rgb(0 0 0 / .08)}
+.cor b{display:block;font:600 26px/1.1 'Cormorant Garamond',Georgia,serif}
+.cor span{display:block;font-size:14px;color:#b5a795}
+.cor p{margin:6px 0 0!important;font-size:15px}
+.rodape{background:#0b0a09;color:#b5a795;font-size:14px;border:0}
+.rodape b{color:var(--mc)}
+.resp dl{margin:0;display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px 22px}
+.resp dt{color:#b5a795;font-size:14px;padding-top:2px}
+.resp dd{margin:0}
+@media (max-width:600px){.resp dl{grid-template-columns:minmax(0,1fr);gap:2px}.resp dd{margin-bottom:10px}}
+.cap-t{display:flex;align-items:center;gap:12px}
+.cap-t i{width:14px;height:14px;border-radius:50%;flex:none}
+.pp-l{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:10px 0;border-bottom:1px solid #2a2420}
+.dots{display:inline-flex;gap:4px}
+.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--c)}
+.dots i.on{background:var(--c)}
+.papel table{border-collapse:collapse;width:100%;font-size:15px}
+.papel th,.papel td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid #2e2723;vertical-align:top}
+.papel th{font-size:14px;color:#b5a795;font-weight:500}
+.parb{padding:16px 0;border-top:1px solid #2a2420}
+.parb h4{margin:0 0 8px}
+.parb p{margin:0 0 6px}
+.sec-links{display:flex;gap:6px 16px;padding:14px clamp(18px,4.5vw,52px);border-top:1px solid #2a2420;white-space:nowrap}
+.sec-links a{flex:none;color:var(--mc);font-weight:500;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.conceitos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.conceitos div{background:#1a1614;border-radius:14px;padding:16px 18px}
+.conceitos b{display:block;font:600 24px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--mc);margin-bottom:4px}
+.fer{border-top:1px solid #2a2420;padding-top:18px;margin-top:22px}
+.fer h4{font:600 30px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--c);margin:0 0 2px}
+.fer .meta{color:#b5a795;font-size:14px;margin:0 0 10px!important}
+.parte{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro);margin:0 0 4px!important;font-weight:500}
+.col-rel>*+*{margin-top:20px}
+.pt-l{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.pt-l input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--sel)}
+.pt-l .dot{margin-top:7px}
+#participa h3,#direcao h3{font-size:22px;margin:20px 0 4px}
+.dir-off{margin:14px 0 0}
+.graf{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;align-items:center}
+@media (max-width:560px){.graf{grid-template-columns:minmax(0,1fr)}.rosca{width:min(100%,220px);margin:0 auto}}
+.rosca{position:relative}
+.rosca svg{display:block;width:100%;height:auto}
+.rosca-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+.rosca-c b{font:600 30px/1 'Cormorant Garamond',Georgia,serif;color:#f0e8dc}
+.rosca-c span{font-size:13px;color:#b5a795;max-width:96px;margin-top:4px}
+.bt{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.difs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.dif{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;min-height:40px}
+.dif input{accent-color:var(--sel);width:18px;height:18px}
+.ed{min-height:160px}
+.ed.curta{min-height:80px}
+#editor h3{font-size:26px;margin:28px 0 2px;color:var(--ouro)}
+.vers{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
+.vers b{display:block;font-weight:500}
+.vers span{color:var(--mute);font-size:14px}
+.tit-previa{font-size:30px;margin:30px 0 12px}
+.papel .txt p{margin:0 0 10px}
+.papel .txt ul,.papel .txt ol{margin:0 0 12px}
+.papel .txt strong{color:#f6efe4;font-weight:600}
+.papel .txt h3,.papel .txt h4{font:600 22px/1.2 'Cormorant Garamond',Georgia,serif;color:#e3c98f;margin:16px 0 6px}
+.frase-final{text-align:center;padding:46px clamp(18px,6vw,70px)!important;background:#0b0a09}
+.frase-final p{font:italic 500 clamp(26px,4vw,34px)/1.3 'Cormorant Garamond',Georgia,serif;color:#e3c98f;margin:0 0 14px!important}
+.frase-final span{font:400 32px/1 'Pinyon Script',cursive;color:#c9a96a}
+.tag.rasc{background:#2b241c;color:#e3c98f;font-size:12px}
+.frase-e{font:italic 500 24px/1.3 'Cormorant Garamond',Georgia,serif;color:#e3c98f;margin:6px 0 12px!important}
+.rasc-b{border-top:1px dashed #3a3129;margin-top:16px;padding-top:8px}
+.papel .bl h4{color:#e3c98f}
+</style>
+<section id="v-livro" hidden><article class="papel" id="livro"></article></section>
+<section id="v-regras" hidden><article class="papel" id="regras"></article></section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="/config.js"></script>
+<script>
+{
+const S = __SCHEMA__;
+__CONTEUDO__
+__LIVRO__
+const ORDEM = ['R', 'A', 'T', 'H', 'I'];
+const PAPEL = { predominante: 'Estilo predominante', secundario: 'Estilo secundário', modificador: 'Participa como modificador', fora: 'Não entra na combinação' };
+const ROSA = '<svg class="orn-c" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="70" stroke-dasharray="2 5"/><path d="M141.2 58.8 L112.3 100 L141.2 141.2 L100 112.3 L58.8 141.2 L87.7 100 L58.8 58.8 L100 87.7 Z"/><path d="M100 6 L114 86 L194 100 L114 114 L100 194 L86 114 L6 100 L86 86 Z"/></g><g fill="currentColor"><path d="M100 6 L86 86 L100 100 Z M194 100 L114 86 L100 100 Z M100 194 L114 114 L100 100 Z M6 100 L86 114 L100 100 Z"/><circle cx="100" cy="100" r="4"/></g></svg>';
+const CAPS = Object.fromEntries(S.capitulos.map(c => [c.t, { ...c, escuro: '#d6b878', acento: '#c9a96a' }]));
+const CAPITULOS = [
+  { t: 'Você', ks: ['nome', 'nascimento', 'whats', 'email', 'insta', 'cidade', 'profissao'] },
+  { t: 'Sua rotina', ks: ['rotina', 'ambientes', 'tempo'] },
+  { t: 'Sua imagem', ks: ['satisfacao', 'armario', 'dificuldade', 'percebida', 'estilo'] },
+  { t: 'Seu guarda-roupa', ks: ['coresUsa', 'coresEvita', 'pecasAma', 'pecasNao', 'valorizar', 'disfarcar', 'compras', 'influencia'] },
+  { t: 'Suas percepções', ks: ['percepcoes'] },
+  { t: 'Seus desejos', ks: ['objetivo', 'momento', 'extra'] }
+];
+const EXEMPLO = { id: 'exemplo', ex: true, nome: 'Ana Ribeiro', criado: '2026-12-18', obs: '', inc: true, notas: 'Primeira conversa: falou rápido, riu de nervoso ao falar do corpo. Usou preto da cabeça aos pés.',
+  perc: { R: 24, A: 28, T: 16, H: 12, I: 20 },
+  resp: { nome: 'Ana Ribeiro', nascimento: '12/03/1988', profissao: 'Analista financeira', cidade: 'Diadema',
+    rotina: ['Trabalho fora, ambiente formal'], ambientes: ['Reuniões e escritório', 'Eventos e festas'], tempo: 'De 10 a 30 minutos',
+    satisfacao: 'Insatisfeita', armario: ['Tenho muita coisa, mas uso pouco', 'Repito sempre os mesmos looks'],
+    dificuldade: 'Sinto que nada fica bom em mim e acabo sempre de preto, mesmo querendo usar cor.',
+    percebida: ['Elegante', 'Confiante', 'Acessível'], estilo: 'básico, discreto, prático',
+    coresUsa: 'preto, cinza e bege', coresEvita: 'vermelho e amarelo', pecasAma: 'calça preta de alfaiataria e cardigã', pecasNao: 'vestido justo e estampas grandes',
+    valorizar: 'olhos e cabelo', disfarcar: 'barriga', compras: ['Por impulso, quando bate vontade'], influencia: ['Amigas'],
+    percepcoes: { R1: 4, H1: 2, A1: 5, I1: 3, T1: 2, A2: 5, R2: 4, T2: 3, I2: 3, H2: 3, I3: 2, T3: 4, H3: 2, R3: 5, A3: 4 },
+    objetivo: 'Quero me sentir bonita sem parecer outra pessoa.', momento: 'Assumi uma coordenação no trabalho', lgpd: true } };
+
+const KEY = 'mapa-polly-clientes-v1', KEY_AN = 'mapa-polly-analises-v1', KEY_ATUAL = 'mapa-polly-atual-v1';
+const CAMPOS = S.etapas.flatMap(e => e.campos);
+const campoDe = k => CAMPOS.find(c => c.k === k);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+const fmt = n => (Math.round((+n || 0) * 10) / 10).toLocaleString('pt-BR') + '%';
+const li = arr => arr.map(x => `<li>${esc(x)}</li>`).join('');
+const listaBR = arr => arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' e ' + arr[arr.length - 1];
+const hojeISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const dataBR = v => { if (!v) return ''; const m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/); const dt = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(v); return isNaN(dt) ? '' : dt.toLocaleDateString('pt-BR'); };
+const hojeExtenso = () => new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+const quando = ms => new Date(ms).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const novoId = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const copia = o => JSON.parse(JSON.stringify(o ?? {}));
+const letra = nome => { const l = norm(nome).charAt(0).toUpperCase(); return /[A-Z]/.test(l) ? l : '#'; };
+function idade(nasc) {
+  const m = String(nasc || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); if (!m) return null;
+  const h = new Date(); let i = h.getFullYear() - +m[3];
+  if (h.getMonth() + 1 < +m[2] || (h.getMonth() + 1 === +m[2] && h.getDate() < +m[1])) i--;
+  return i > 0 && i < 120 ? i : null;
+}
+
+// ================= lógica do mapa =================
+const BASE = ['R', 'A', 'H', 'I'];
+const parKey = (x, y) => [x, y].sort((a, b) => ORDEM.indexOf(a) - ORDEM.indexOf(b)).join('');
+function analisar(p, regras) {
+  const g = regras || {}, inc = g.inc || {};
+  const vals = Object.fromEntries(ORDEM.map(k => [k, Math.max(0, +p?.[k] || 0)]));
+  const soma = ORDEM.reduce((s, k) => s + vals[k], 0);
+  const ordenar = arr => [...arr].sort((a, b) => vals[b] - vals[a] || ORDEM.indexOf(a) - ORDEM.indexOf(b));
+  const auto = Object.fromEntries(BASE.map(k => [k, vals[k] >= 15]));
+  let part = BASE.filter(k => inc[k] === true || (inc[k] !== false && auto[k])), semBase = false;
+  if (!part.length && soma) { part = [ordenar(BASE)[0]]; semBase = true; }
+  part = ordenar(part);
+  const pred = part[0] || null, secs = part.slice(1);
+  const tAtiva = vals.T >= 15, lados = (vals.R + vals.A) - (vals.H + vals.I);
+  const sugestao = tAtiva && Math.abs(lados) > 5 ? (lados > 0 ? 'A' : 'B') : null;
+  const dirManual = tAtiva && (g.dir === 'A' || g.dir === 'B');
+  const dir = tAtiva ? (dirManual ? g.dir : sugestao) : null;
+  const papel = {};
+  for (const k of ORDEM) papel[k] = k === 'T' ? (tAtiva ? 'modificador' : 'fora') : k === pred ? 'predominante' : secs.includes(k) ? 'secundario' : 'fora';
+  return { v: vals, soma, ok: Math.abs(soma - 100) <= 1.0001, part, pred, secs, tAtiva, dir, sugestao, dirManual, precisaDir: tAtiva && !dir, papel, auto, inc, semBase,
+    proximos: part.length > 1 && vals[part[0]] - vals[part[part.length - 1]] <= 6 };
+}
+function arred(obj) {
+  const soma = ORDEM.reduce((s, k) => s + (obj[k] || 0), 0);
+  if (!soma) return null;
+  const base = ORDEM.map(k => { const x = (obj[k] || 0) * 100 / soma; return { k, n: Math.floor(x), r: x - Math.floor(x) }; });
+  let falta = 100 - base.reduce((s, b) => s + b.n, 0);
+  [...base].sort((a, b) => b.r - a.r || ORDEM.indexOf(a.k) - ORDEM.indexOf(b.k)).forEach(b => { if (falta > 0) { b.n++; falta--; } });
+  return Object.fromEntries(base.map(b => [b.k, b.n]));
+}
+function importar(txt) {
+  const porLabel = Object.fromEntries(CAMPOS.map(c => [norm(c.label), c]));
+  const r = {}; let achou = 0;
+  for (let ln of String(txt || '').split(/\r?\n/)) {
+    ln = ln.replace(/^\[[^\]]*\]\s*[^:]{1,80}:\s(?=\*)/, '').trim();
+    const m = ln.match(/^\*?\s*([^*:]{2,60}?)\s*:\s*\*?\s*(.*)$/); if (!m) continue;
+    const c = porLabel[norm(m[1])]; if (!c) continue;
+    const val = m[2].trim(); achou++;
+    if (c.tipo === 'multi') r[c.k] = val.split(';').map(s => s.trim()).filter(Boolean);
+    else if (c.tipo === 'escala') { const d = val.match(/[1-5-]/g) || []; const o = {}; S.frases.forEach((f, i) => { const n = +d[i]; if (n >= 1 && n <= 5) o[f.k] = n; }); r.percepcoes = o; }
+    else if (c.tipo === 'check') r[c.k] = /^sim/i.test(val);
+    else r[c.k] = val;
+  }
+  return achou ? r : null;
+}
+const nomeCombo = a => a.part.map(k => E[k].estilo).join(' + ');
+const linhaArmadura = a => !a.tAtiva ? `A Mulher Armadura (${fmt(a.v.T)}) não entra: o traço Psicopata participa a partir de 15%.` : a.dir ? `A Mulher Armadura (${fmt(a.v.T)}) participa como modificador: ${DIRECOES[a.dir].titulo}.` : `A Mulher Armadura (${fmt(a.v.T)}) participa como modificador. Falta escolher a direção A ou B.`;
+function waCliente(c) {
+  let d = String(c?.resp?.whats || '').replace(/\D/g, '');
+  if (d.length === 10 || d.length === 11) d = '55' + d;
+  return d.length >= 12 ? 'https://wa.me/' + d : '';
+}
+function valorResp(c, k) {
+  const campo = campoDe(k), v = (c.resp || {})[k];
+  if (campo?.tipo === 'check') return v ? 'Sim' : '';
+  return Array.isArray(v) ? v.join('; ') : String(v ?? '').trim();
+}
+
+// ================= armazenamento (Supabase) =================
+const CFG = window.MAPA_CONFIG || {};
+const Store = { modo: 'local', clientes: [] };
+let sb = null, sessao = null, conectando = true, canal = null;
+const sujo = new Set(), fila = {};
+const configurado = !!(CFG.supabaseUrl && CFG.supabaseKey && !/COLE_AQUI/.test(CFG.supabaseUrl + CFG.supabaseKey));
+try { if (configurado && window.supabase) sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true } }); } catch (e) { sb = null; }
+function modoVisual(txt, nuvem) { $('modoTxt').textContent = txt; $('modo').classList.toggle('nuvem', !!nuvem); }
+function faixa(txt) { $('faixa').hidden = !txt; $('faixa').textContent = txt || ''; }
+function marcaSalvo(txt) { $('salvo').textContent = txt; }
+const normalizar = r => ({ id: r.id, nome: r.nome || '', criado: r.criado, atualizado: r.atualizado, origem: r.origem, visto: r.visto !== false, resp: r.resp || {}, perc: r.perc || null, obs: r.obs || '', inc: r.inc !== false, notas: r.notas || '', regras: r.regras || {}, relatorio: r.relatorio || null });
+const corpo = c => ({ nome: String(c.nome || '').trim() || 'Sem nome', perc: c.perc || null, obs: c.obs || '', inc: c.inc !== false, notas: c.notas || '', visto: c.visto !== false, regras: c.regras || {}, relatorio: c.relatorio || null });
+
+async function carregarClientes() {
+  conectando = true; modoVisual('Carregando…', false);
+  const { data, error } = await sb.from('clientes').select('*').order('nome', { ascending: true });
+  conectando = false;
+  if (error) { modoVisual('Sem conexão', false); faixa('Não consegui carregar as clientes agora. Confira a internet e toque em Atualizar.'); aoMudarClientes(); return; }
+  const locais = new Map(Store.clientes.filter(c => sujo.has(c.id)).map(c => [c.id, c]));
+  Store.clientes = data.map(r => locais.get(r.id) || normalizar(r)); Store.modo = 'nuvem';
+  modoVisual('Conectado ao banco de dados', true); faixa('');
+  aoMudarClientes();
+  if (!canal) {
+    canal = sb.channel('clientes-mudancas').on('postgres_changes', { event: '*', schema: 'public', table: 'clientes' }, p => {
+      if (p.eventType === 'DELETE') Store.clientes = Store.clientes.filter(c => c.id !== p.old?.id);
+      else if (p.new?.id) {
+        const n = normalizar(p.new), i = Store.clientes.findIndex(c => c.id === n.id);
+        if (i < 0) Store.clientes.push(n); else if (!sujo.has(n.id)) Store.clientes[i] = n;
+      }
+      aoMudarClientes();
+    }).subscribe();
+  }
+}
+function salvarCliente(c, imediato) {
+  if (!c || c.ex) return;
+  sujo.add(c.id);
+  const f = fila[c.id] ||= {};
+  clearTimeout(f.t); marcaSalvo('Salvando…');
+  f.t = setTimeout(() => escrever(c.id), imediato ? 0 : 700);
+}
+async function escrever(id) {
+  const f = fila[id] ||= {};
+  if (f.voo) { f.pend = true; return; }
+  const c = Store.clientes.find(x => x.id === id);
+  if (!c) { sujo.delete(id); return; }
+  f.voo = true;
+  let error = null;
+  try { ({ error } = await sb.from('clientes').update(corpo(c)).eq('id', id)); } catch (e) { error = e; }
+  marcaSalvo(error ? 'Não consegui salvar agora; tento de novo na próxima alteração.' : 'Salvo no banco de dados');
+  f.voo = false;
+  if (f.pend) { f.pend = false; escrever(id); } else sujo.delete(id);
+}
+async function excluirCliente(id) {
+  const { error } = await sb.from('clientes').delete().eq('id', id);
+  if (error) { faixa('Não consegui excluir agora. Tente de novo.'); return; }
+  Store.clientes = Store.clientes.filter(c => c.id !== id);
+}
+function marcarVisto(c) { if (c && !c.ex && c.visto === false) { c.visto = true; salvarCliente(c, true); } }
+async function inserirCliente(dados) {
+  const { data, error } = await sb.from('clientes').insert(dados).select().single();
+  if (error) throw error;
+  const n = normalizar(data);
+  if (!Store.clientes.some(c => c.id === n.id)) Store.clientes.push(n);
+  return n;
+}
+async function carregarVersoes(cid) {
+  const { data, error } = await sb.from('relatorios').select('id,criado,titulo,origem,dados').eq('cliente_id', cid).order('criado', { ascending: false });
+  if (error) throw error;
+  return data;
+}
+async function inserirVersao(c, dados, titulo, origem) {
+  if (c.ex) return { id: novoId(), criado: new Date().toISOString(), titulo, origem, dados };
+  const { data, error } = await sb.from('relatorios').insert({ cliente_id: c.id, titulo, origem, dados }).select('id,criado,titulo,origem,dados').single();
+  if (error) throw error;
+  return data;
+}
+async function apagarVersao(c, id) {
+  if (c.ex) return;
+  const { error } = await sb.from('relatorios').delete().eq('id', id);
+  if (error) throw error;
+}
+function baixarBlob(blob, nome) {
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = nome; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+// ---- login
+let modoLogin = 'entrar';
+function mostrarLogin() { for (const v of ['inicio', 'caso', 'livro', 'regras']) $('v-' + v).hidden = true; $('v-login').hidden = false; $('navAbas').hidden = true; $('sair').hidden = true; }
+function esconderLogin() { $('v-login').hidden = true; $('navAbas').hidden = false; $('sair').hidden = false; }
+function trocarModoLogin(m) {
+  modoLogin = m;
+  $('tl-entrar').setAttribute('aria-selected', m === 'entrar'); $('tl-primeiro').setAttribute('aria-selected', m === 'primeiro');
+  $('wSenha2').hidden = m !== 'primeiro';
+  $('lSenha').autocomplete = m === 'primeiro' ? 'new-password' : 'current-password';
+  $('lEntrar').textContent = m === 'primeiro' ? 'Criar meu acesso' : 'Entrar';
+  $('lDica').textContent = m === 'primeiro' ? 'Só os e-mails da equipe podem criar acesso. Escolha uma senha com pelo menos 8 caracteres.' : '';
+  $('lErro').textContent = '';
+}
+$('tl-entrar').addEventListener('click', () => trocarModoLogin('entrar'));
+$('tl-primeiro').addEventListener('click', () => trocarModoLogin('primeiro'));
+$('fLogin').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!sb) return;
+  const email = $('lEmail').value.trim().toLowerCase(), senha = $('lSenha').value;
+  $('lErro').textContent = '';
+  if (!email || !senha) { $('lErro').textContent = 'Preencha o e-mail e a senha.'; return; }
+  if (modoLogin === 'primeiro' && senha !== $('lSenha2').value) { $('lErro').textContent = 'As duas senhas não estão iguais.'; return; }
+  const b = $('lEntrar'); b.disabled = true;
+  try {
+    if (modoLogin === 'primeiro') {
+      const h = { 'Content-Type': 'application/json', apikey: CFG.supabaseKey };
+      if (/^eyJ/.test(CFG.supabaseKey)) h.Authorization = 'Bearer ' + CFG.supabaseKey;
+      const r = await fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/functions/v1/primeiro-acesso', { method: 'POST', headers: h, body: JSON.stringify({ email, senha }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) { $('lErro').textContent = ({ nao_autorizado: 'Este e-mail não está na lista da equipe.', ja_existe: 'Este e-mail já tem acesso. Use a aba Entrar.', senha_curta: 'A senha precisa ter pelo menos 8 caracteres.', email: 'Confira o e-mail.' })[j.erro] || 'Não consegui criar o acesso agora.'; return; }
+    }
+    const { error } = await sb.auth.signInWithPassword({ email, password: senha });
+    if (error) $('lErro').textContent = /invalid/i.test(error.message || '') ? 'E-mail ou senha incorretos.' : 'Não consegui entrar agora. Tente de novo.';
+    else { $('lSenha').value = ''; $('lSenha2').value = ''; trocarModoLogin('entrar'); }
+  } catch (err) { $('lErro').textContent = 'Sem conexão com o servidor. Confira a internet.'; }
+  finally { b.disabled = false; }
+});
+$('sair').addEventListener('click', async () => { try { await sb?.auth.signOut(); } catch (e) {} });
+
+// ================= estado e navegação =================
+let st = { atual: null, aba: 'respostas', ex: null };
+try { st.atual = localStorage.getItem(KEY_ATUAL) || null; } catch (e) {}
+function atual() {
+  if (st.atual === 'exemplo') { if (!st.ex) st.ex = copia(EXEMPLO); return st.ex; }
+  return Store.clientes.find(c => c.id === st.atual) || null;
+}
+function ir(v) { if (location.hash === '#' + v) rota(); else location.hash = v; }
+function abrirCaso(id, aba) {
+  st.atual = id; st.aba = aba || 'respostas';
+  if (id === 'exemplo') { st.ex = null; anExemplo = []; versExemplo = []; }
+  try { localStorage.setItem(KEY_ATUAL, id); } catch (e) {}
+  ir('caso');
+}
+function aoMudarClientes() {
+  const v = location.hash.slice(1) || 'inicio';
+  if (v === 'inicio') renderLista();
+  if (v === 'caso') { if (!atual()) { if (Store.modo === 'nuvem') ir('inicio'); } else renderCabecalho(); }
+}
+function rota() {
+  if (!sessao) { mostrarLogin(); return; }
+  let h = location.hash.slice(1) || 'inicio';
+  if (!['inicio', 'caso', 'livro', 'regras'].includes(h)) h = 'inicio';
+  if (h === 'caso' && !atual()) h = 'inicio';
+  for (const v of ['inicio', 'caso', 'livro', 'regras']) $('v-' + v).hidden = v !== h;
+  $('a-inicio').classList.toggle('on', h === 'inicio' || h === 'caso');
+  $('a-livro').classList.toggle('on', h === 'livro');
+  $('a-regras').classList.toggle('on', h === 'regras');
+  if (h !== 'caso') pararOuvirAnalises();
+  if (h === 'inicio') renderLista();
+  if (h === 'caso') renderCaso();
+  if (h === 'livro') renderLivro();
+  if (h === 'regras') renderRegras();
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', rota);
+
+// ================= lista de clientes =================
+function comboCurto(c) {
+  const a = c.perc ? analisarCliente(c) : null;
+  if (!a || !a.ok) return 'Sem gráfico ainda';
+  return a.part.map(k => E[k].curto).join(' + ') + (a.tAtiva ? ' · Armadura' : '');
+}
+function item(c) {
+  const a = c.perc ? analisarCliente(c) : null, ok = a && a.ok;
+  const pts = ok ? `<span class="pontinhos">${a.part.map(k => `<i style="background:${E[k].cor}"></i>`).join('')}</span>` : '';
+  return `<li><div><span class="nm">${esc(c.nome || 'Sem nome')}${c.ex ? '<span class="tag">Exemplo</span>' : ''}${c.visto === false ? '<span class="tag nova">Nova</span>' : ''}</span><span class="cb">${pts}<span>${esc(comboCurto(c))}</span>${c.criado ? `<span>· ${dataBR(c.criado)}</span>` : ''}</span></div><div class="linha" style="margin:0"><button type="button" class="btn mini" data-abrir="${esc(c.id)}">Abrir ficha</button>${ok ? `<button type="button" class="btn mini pri" data-mapa="${esc(c.id)}">Mapa</button>` : ''}</div></li>`;
+}
+function renderLista() {
+  const q = norm($('busca').value);
+  const todos = Store.clientes.filter(c => !c.ex);
+  const lista = todos.filter(c => !q || norm(c.nome).includes(q)).sort((a, b) => String(a.nome || '').localeCompare(String(b.nome || ''), 'pt-BR', { sensitivity: 'base' }));
+  $('contagem').textContent = todos.length ? `${todos.length} cliente${todos.length > 1 ? 's' : ''}` : '';
+  const grupos = new Map();
+  for (const c of lista) { const l = letra(c.nome); if (!grupos.has(l)) grupos.set(l, []); grupos.get(l).push(c); }
+  $('letras').innerHTML = grupos.size > 1 ? [...grupos.keys()].map(l => `<button type="button" data-letra="${l}" aria-label="Ir para a letra ${l}">${l}</button>`).join('') : '';
+  if (!todos.length) $('lista').innerHTML = `<p class="vazio">${conectando ? 'Carregando clientes…' : 'Nenhuma cliente ainda. Importe as primeiras respostas ao lado, ou abra o exemplo abaixo para ver como fica.'}</p>`;
+  else if (!lista.length) $('lista').innerHTML = '<p class="vazio">Nenhuma cliente com esse nome.</p>';
+  else $('lista').innerHTML = [...grupos].map(([l, cs]) => `<div id="g-${l}"><h3 class="letra">${l}</h3><ul class="lista">${cs.map(item).join('')}</ul></div>`).join('');
+  $('exLista').innerHTML = item(EXEMPLO);
+}
+$('busca').addEventListener('input', renderLista);
+$('letras').addEventListener('click', e => { const b = e.target.closest('[data-letra]'); if (b) $('g-' + b.dataset.letra)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+function cliqueLista(e) {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.abrir) abrirCaso(b.dataset.abrir, 'respostas');
+  if (b.dataset.mapa) abrirCaso(b.dataset.mapa, 'mapa');
+}
+$('lista').addEventListener('click', cliqueLista);
+$('exLista').addEventListener('click', cliqueLista);
+
+let pendenteNova = null;
+function tentarCriar(nome, resp) {
+  const dup = Store.clientes.find(c => norm(c.nome) === norm(nome));
+  if (dup) { pendenteNova = { nome, resp, dup: dup.id }; $('dupTxt').textContent = `Já existe uma ficha de ${dup.nome}.`; $('dupBox').hidden = false; return; }
+  criarCliente(nome, resp);
+}
+async function criarCliente(nome, resp) {
+  try {
+    const c = await inserirCliente({ nome, resp: resp || {}, origem: 'painel', visto: true });
+    $('cola').value = ''; $('dupBox').hidden = true; pendenteNova = null; $('erroCola').textContent = '';
+    abrirCaso(c.id, 'respostas');
+  } catch (e) { $('erroCola').textContent = 'Não consegui criar a ficha agora. Confira a internet e tente de novo.'; }
+}
+$('importar').addEventListener('click', () => {
+  const r = importar($('cola').value);
+  if (!r) { $('erroCola').textContent = 'Não encontrei as respostas nesse texto. Cole a mensagem inteira, do jeito que chegou no WhatsApp.'; return; }
+  if (!r.nome) { $('erroCola').textContent = 'Encontrei respostas, mas não o nome da cliente. Confira se a mensagem foi colada inteira.'; return; }
+  $('erroCola').textContent = ''; tentarCriar(r.nome, r);
+});
+$('sem').addEventListener('click', () => { $('semBox').hidden = false; $('semNome').focus(); });
+$('criarSem').addEventListener('click', () => {
+  const n = $('semNome').value.trim();
+  if (!n) { $('erroCola').textContent = 'Escreva o nome da cliente.'; return; }
+  $('erroCola').textContent = ''; $('semNome').value = ''; $('semBox').hidden = true; tentarCriar(n, { nome: n });
+});
+$('dupAbrir').addEventListener('click', () => { const id = pendenteNova?.dup; $('dupBox').hidden = true; pendenteNova = null; if (id) abrirCaso(id, 'respostas'); });
+$('dupNova').addEventListener('click', () => { if (pendenteNova) criarCliente(pendenteNova.nome, pendenteNova.resp); });
+
+$('bkCopiar').addEventListener('click', async () => {
+  const t = JSON.stringify({ app: 'mapa-da-imagem', v: 2, clientes: Store.clientes.filter(c => !c.ex) });
+  $('bkTexto').value = t;
+  try { await navigator.clipboard.writeText(t); $('bkStatus').textContent = 'Backup copiado.'; }
+  catch (e) { $('bkTexto').select(); $('bkStatus').textContent = 'O backup está no campo acima, selecionado: é só copiar.'; }
+});
+$('bkRestaurar').addEventListener('click', async () => {
+  let lista;
+  try { const d = JSON.parse($('bkTexto').value); lista = Array.isArray(d) ? d : d.clientes; if (!Array.isArray(lista)) throw 0; }
+  catch (e) { $('bkStatus').textContent = 'Esse texto não parece um backup do Mapa da Imagem.'; return; }
+  let n = 0, pulou = 0;
+  for (const c of lista) {
+    if (!c || !c.nome) continue;
+    if (Store.clientes.some(x => norm(x.nome) === norm(c.nome) && JSON.stringify(x.resp || {}) === JSON.stringify(c.resp || {}))) { pulou++; continue; }
+    const dados = { nome: c.nome, resp: c.resp || {}, perc: c.perc || null, obs: c.obs || '', inc: c.inc !== false, notas: c.notas || '', regras: c.regras || {}, relatorio: c.relatorio || null, origem: 'importado', visto: true };
+    if (c.criado) { const d = new Date(String(c.criado).length === 10 ? c.criado + 'T12:00:00' : c.criado); if (!isNaN(d)) dados.criado = d.toISOString(); }
+    try { await inserirCliente(dados); n++; } catch (e) {}
+  }
+  renderLista(); $('bkStatus').textContent = `${n} cliente(s) trazida(s) para o banco.${pulou ? ` ${pulou} já estava(m) aqui.` : ''}`;
+});
+
+// ================= ficha do caso =================
+function renderCabecalho() {
+  const c = atual(); if (!c) return;
+  const R = c.resp || {}, id = idade(R.nascimento);
+  $('cMeta').textContent = [id ? `${id} anos` : '', R.profissao, R.cidade, c.criado ? `ficha criada em ${dataBR(c.criado)}` : ''].filter(Boolean).join(' · ');
+  const a = c.perc ? analisarCliente(c) : null;
+  $('cCombo').innerHTML = a && a.ok ? [...a.part.map(k => `<span class="chip"><i style="background:${E[k].cor}"></i>${E[k].estilo} · ${fmt(a.v[k])}</span>`), a.tAtiva ? `<span class="chip"><i style="background:${E.T.cor}"></i>Armadura · ${a.dir ? DIRECOES[a.dir].curto : 'escolher direção'}</span>` : ''].join('') : '<span class="chip">Gráfico ainda não lançado</span>';
+}
+function renderCaso() {
+  const c = atual(); if (!c) return;
+  marcarVisto(c);
+  $('exBanner').hidden = !c.ex; $('excluir').hidden = !!c.ex; $('confExc').hidden = true;
+  $('cNome').value = c.nome || ''; marcaSalvo('');
+  renderCabecalho(); mostrarAba(st.aba || 'respostas');
+}
+function mostrarAba(aba) {
+  st.aba = aba;
+  for (const a of ['respostas', 'mapa', 'ia', 'notas']) { $('aba-' + a).hidden = a !== aba; $('t-' + a).setAttribute('aria-selected', a === aba); }
+  const c = atual(); if (!c) return;
+  if (aba === 'respostas') { $('papelResp').innerHTML = respostasHTML(c); $('stResp').textContent = ''; }
+  if (aba === 'mapa') renderAbaMapa(c);
+  if (aba === 'ia') { ouvirAnalises(c.id); atualizarIA(); }
+  if (aba === 'notas') $('notas').value = c.notas || '';
+}
+document.querySelector('#v-caso .abas2').addEventListener('click', e => { const b = e.target.closest('[data-aba]'); if (b) mostrarAba(b.dataset.aba); });
+$('cNome').addEventListener('input', () => { const c = atual(); c.nome = $('cNome').value; salvarCliente(c); });
+$('notas').addEventListener('input', () => { const c = atual(); c.notas = $('notas').value; salvarCliente(c); });
+$('excluir').addEventListener('click', () => { $('confExc').hidden = false; });
+$('naoExc').addEventListener('click', () => { $('confExc').hidden = true; });
+$('simExc').addEventListener('click', async () => { const id = st.atual; st.atual = null; await excluirCliente(id); ir('inicio'); });
+
+// ---- respostas (papel e texto)
+function respostasHTML(c) {
+  const R = c.resp || {};
+  const temAlgo = CAMPOS.some(f => f.k !== 'nome' && f.k !== 'lgpd' && valorResp(c, f.k)) || Object.keys(R.percepcoes || {}).length;
+  const capa = `<section class="bl capa">${ROSA}<p class="pm">Polly Itacaramby</p><p class="pp">Terapeuta da Beleza</p><h2 class="pt">Mapa da Imagem</h2><p class="pn">${esc(c.nome || 'Cliente')}</p><p class="pd">Respostas${c.criado ? ` recebidas em ${dataBR(c.criado)}` : ''}</p></section>`;
+  if (!temAlgo) return capa + '<section class="bl"><p class="lead">Esta ficha foi criada sem respostas. Quando a cliente enviar a mensagem, crie uma nova ficha importando o texto.</p></section>';
+  const secoes = CAPITULOS.map(cap => {
+    const C = CAPS[cap.t];
+    if (cap.ks[0] === 'percepcoes') {
+      const p = R.percepcoes || {}; if (!Object.keys(p).length) return '';
+      return `<section class="bl resp" style="--c:${C.escuro}"><h3 class="cap-t" style="color:${C.escuro}"><i style="background:${C.acento}"></i>${cap.t}</h3><p class="lead">Quanto cada frase tem a ver com ela, de 1 (nada a ver) a 5 (totalmente).</p>${S.frases.map(f => `<div class="pp-l"><span>${esc(f.t)}</span><span class="dots" aria-label="${p[f.k] || 0} de 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= (p[f.k] || 0) ? 'on' : ''}"></i>`).join('')}</span></div>`).join('')}</section>`;
+    }
+    const linhas = cap.ks.map(k => { const v = valorResp(c, k); return v ? `<dt>${esc(campoDe(k)?.label || k)}</dt><dd>${esc(v)}</dd>` : ''; }).join('');
+    return linhas ? `<section class="bl resp"><h3 class="cap-t" style="color:${C.escuro}"><i style="background:${C.acento}"></i>${cap.t}</h3><dl>${linhas}</dl></section>` : '';
+  }).join('');
+  const rod = `<section class="bl rodape"><p><b>Polly Itacaramby</b> · Terapeuta da Beleza</p><p style="margin:0">${R.lgpd ? 'A cliente autorizou o uso destas respostas para o seu Mapa da Imagem, conforme a LGPD.' : 'Respostas confidenciais.'}</p></section>`;
+  return capa + secoes + rod;
+}
+function respostasTexto(c) {
+  const R = c.resp || {}, t = ['*MAPA DA IMAGEM · RESPOSTAS*', `*${c.nome || 'Cliente'}*`, ''];
+  for (const cap of CAPITULOS) {
+    if (cap.ks[0] === 'percepcoes') { const p = R.percepcoes || {}; if (Object.keys(p).length) { t.push(`*${cap.t}*`, ...S.frases.map(f => `• ${f.t} ${p[f.k] || '-'}/5`), ''); } continue; }
+    const linhas = cap.ks.map(k => { const v = valorResp(c, k); return v ? `${campoDe(k)?.label}: ${v}` : ''; }).filter(Boolean);
+    if (linhas.length) t.push(`*${cap.t}*`, ...linhas, '');
+  }
+  return t.join('\n').trim();
+}
+$('copiarResp').addEventListener('click', () => copiar(respostasTexto(atual()), $('stResp')));
+$('pdfResp').addEventListener('click', () => baixarPDF($('papelResp'), `Respostas do Mapa da Imagem - ${limparNome(atual().nome)}.pdf`, $('pdfResp'), $('stResp')));
+
+// ---- Mapa da Imagem: gráfico, regras da combinação e relatório em 4 partes
+const ROTULOS_P4 = [['conflito', '1. O principal conflito da combinação'], ['observar', '2. O que precisa ser observado'], ['equilibrar', '3. Como equilibrar os estilos'], ['praticas', '4. Orientações práticas para as escolhas de roupas'], ['exercicios', '5. Exercícios de autoconhecimento'], ['perguntas', '6. Perguntas para reflexão'], ['sintese', '7. Síntese final']];
+const ORIGEM = { metodo: 'montado pelo método', chatgpt: 'rascunho do ChatGPT', ia: 'IA automática', editado: 'revisado pela Polly' };
+const minus = s => s ? s.charAt(0).toLowerCase() + s.slice(1) : '';
+const semAspas = s => String(s || '').trim().replace(/^[“"']+|[”"']+$/g, '').trim();
+const analisarCliente = c => analisar(c?.perc || {}, c?.regras);
+let versAtuais = [], versExemplo = [], previaT = null;
+
+// ---- gráfico: rosca + barras (cores da colorterapia, testadas para leitura no fundo escuro)
+function graficoHTML(perc, part, tAtiva, dir, grande) {
+  const v = Object.fromEntries(ORDEM.map(k => [k, Math.max(0, +perc?.[k] || 0)]));
+  const soma = ORDEM.reduce((s, k) => s + v[k], 0) || 1;
+  const entra = k => k === 'T' ? !!tAtiva : part.includes(k);
+  const r = 70, C = 2 * Math.PI * r; let acc = 0;
+  const segs = ORDEM.filter(k => v[k] > 0).map(k => {
+    const len = C * v[k] / soma, gap = Math.min(2.4, len / 3);
+    const s = `<circle r="${r}" cx="90" cy="90" fill="none" stroke="${E[k].cor}" stroke-width="28" stroke-dasharray="${Math.max(0, len - gap).toFixed(2)} ${(C - len + gap).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}" opacity="${entra(k) ? 1 : 0.32}"><title>${E[k].estilo}: ${fmt(v[k])}</title></circle>`;
+    acc += len; return s;
+  }).join('');
+  const pred = part[0];
+  const rosca = `<div class="rosca"><svg viewBox="0 0 180 180" role="img" aria-label="Gráfico em rosca com os cinco traços"><g transform="rotate(-90 90 90)">${segs}</g></svg><div class="rosca-c">${pred ? `<b>${fmt(v[pred])}</b><span>${E[pred].curto}</span>` : ''}</div></div>`;
+  const max = Math.max(...ORDEM.map(k => v[k]), 1);
+  const papel = k => k === 'T' ? (tAtiva ? `Modificador${dir ? ' · ' + DIRECOES[dir].curto : ''}` : 'Não entra · abaixo de 15%') : k === pred ? 'Predominante' : part.includes(k) ? 'Secundário' : 'Não entra';
+  const barras = `<div class="barras">${ORDEM.map(k => `<div class="br${entra(k) ? '' : ' fora'}"><div class="bt"><i class="dot" style="background:${E[k].cor}"></i><b>${E[k].estilo}</b><span>${E[k].traco} · ${E[k].rotulo}</span></div><div class="bv">${fmt(v[k])}</div><div class="bb"><i style="width:${(v[k] / max * 100).toFixed(1)}%;background:${E[k].cor}"></i></div><div class="btag">${papel(k)}</div></div>`).join('')}</div>`;
+  return `<div class="graf${grande ? ' grande' : ''}">${rosca}${barras}</div>`;
+}
+
+// ---- estilos que entram e direção da Mulher Armadura
+function participacaoHTML(a) {
+  if (!a.soma) return '';
+  const manual = k => a.inc[k] === true || a.inc[k] === false;
+  const linhas = BASE.map(k => `<label class="pt-l"><input type="checkbox" data-part="${k}" ${a.part.includes(k) ? 'checked' : ''}><i class="dot" style="background:${E[k].cor}"></i><span><b>${E[k].estilo}</b> <span class="mute">${fmt(a.v[k])} · ${manual(k) ? 'ajuste manual' : a.auto[k] ? '15% ou mais' : 'abaixo de 15%'}</span></span></label>`).join('');
+  return `<h3>Estilos na combinação</h3><p class="mute">Entram os estilos com 15% ou mais. Marque ou desmarque para ajustar.</p>${linhas}${BASE.some(manual) ? '<button type="button" class="btn mini" id="partAuto">Voltar à regra dos 15%</button>' : ''}${a.semBase ? '<p class="mute">Nenhum estilo chegou a 15%: o maior entrou sozinho como base.</p>' : ''}`;
+}
+function direcaoHTML(a) {
+  if (!a.soma) return '';
+  if (!a.tAtiva) return `<p class="mute dir-off">Mulher Armadura (${fmt(a.v.T)}): não entra. O traço Psicopata participa a partir de 15%.</p>`;
+  const lados = `Rejeitado + Abandonado = ${fmt(a.v.R + a.v.A)}; Humilhado + Injustiçado = ${fmt(a.v.H + a.v.I)}`;
+  const sug = a.sugestao ? `Sugestão do sistema: ${DIRECOES[a.sugestao].titulo} (${lados}).` : `Os dois lados estão próximos (${lados}): escolha a direção.`;
+  const estado = a.dirManual ? `Direção confirmada pela Polly${a.sugestao && a.sugestao !== a.dir ? ', diferente da sugestão' : ''}.` : a.dir ? 'Usando a sugestão. Toque numa opção para confirmar ou trocar.' : '';
+  return `<h3>Direção da Mulher Armadura</h3><p class="mute">O Psicopata (${fmt(a.v.T)}) participa como modificador, nunca como sexto estilo nem como predominante. ${sug}</p>${['A', 'B'].map(d => `<label class="pt-l"><input type="radio" name="dirT" value="${d}" ${a.dir === d ? 'checked' : ''}><span><b>${DIRECOES[d].titulo}</b><br><span class="mute">${DIRECOES[d].texto}</span></span></label>`).join('')}${estado ? `<p class="mute">${estado}</p>` : ''}`;
+}
+
+// ---- montagem pelo método (sem IA)
+function escolherDifs(a) {
+  const peso = k => (a.part.includes(k) || (k === 'T' && a.tAtiva)) ? a.v[k] : 0;
+  const n = a.part.length <= 1 ? 3 : a.part.length === 2 ? 4 : 5;
+  const lista = DIFS.map(d => { const ks = d.estilos.filter(k => peso(k) > 0); return { d, ks, s: ks.reduce((s, k) => s + peso(k), 0) + 8 * Math.max(0, ks.length - 1) }; })
+    .filter(x => x.s > 0).sort((x, y) => y.s - x.s);
+  const escolha = lista.slice(0, n);
+  const ativos = [...a.part, ...(a.tAtiva ? ['T'] : [])].sort((x, y) => a.v[y] - a.v[x]);
+  for (const k of ativos) if (!escolha.some(x => x.ks.includes(k))) { const extra = lista.find(x => x.ks.includes(k) && !escolha.includes(x)); if (extra) escolha.push(extra); }
+  return escolha.map(x => x.d.id);
+}
+function textoDifs(ids) {
+  const itens = ids.map(id => DIFS.find(d => d.id === id)).filter(Boolean);
+  return ['Estas são possibilidades para observar, e não certezas. Elas aparecem pela forma como os seus estilos se combinam:', '', ...itens.map(d => '- ' + d.texto)].join('\n');
+}
+function montarRelatorio(c, a) {
+  const P = E[a.pred], S = a.secs.map(k => E[k]), todos = a.part.map(k => E[k]);
+  const T = a.tAtiva ? E.T : null, D = a.tAtiva && a.dir ? DIRECOES[a.dir] : null;
+  const pct = k => fmt(a.v[k]), qtd = ['', 'um', 'dois', 'três', 'quatro'][todos.length];
+  const p2 = [];
+  if (!S.length) p2.push(`A sua imagem é conduzida principalmente pela ${P.estilo} (${pct(P.k)}). Os outros estilos aparecem com menos força no seu gráfico e, por isso, não entram na combinação.`);
+  else if (a.proximos) p2.push(`O seu gráfico mostra uma combinação de ${qtd} estilos com percentuais próximos: ${listaBR(todos.map(e => `${e.estilo} (${pct(e.k)})`))}. Por isso, nenhum deles sozinho explica a sua relação com a roupa: eles atuam juntos e podem modificar a expressão um do outro.`);
+  else p2.push(`O seu gráfico mostra a ${P.estilo} como estilo predominante (${pct(P.k)}), combinada com ${listaBR(S.map(e => `a ${e.estilo} (${pct(e.k)})`))}. O estilo predominante dá o tom, mas não determina sozinho a sua relação com a roupa: os estilos secundários também participam e modificam a sua expressão.`);
+  for (const e of todos) p2.push('', `**${e.estilo} · ${pct(e.k)} · ${e === P ? 'predominante' : 'secundário'}**`, `${e.visao} O que pode acrescentar à sua imagem: ${e.acrescenta}.`);
+  const pares = [];
+  for (let i = 0; i < todos.length; i++) for (let j = i + 1; j < todos.length; j++) pares.push([todos[i], todos[j]]);
+  if (pares.length) p2.push('', '**Como os estilos interagem**', ...pares.map(([x, y]) => `- ${x.estilo} + ${y.estilo}: ${PARES[parKey(x.k, y.k)].texto}`));
+  if (T) {
+    p2.push('', `**Mulher Armadura · ${pct('T')} · participa como modificador**`, `O traço Psicopata participa da sua combinação, mas não como um estilo a mais nem como predominante. ${D ? D.texto : 'A direção ainda precisa ser definida pela Polly.'}`);
+    if (D) p2.push(...D.grupo.filter(k => a.part.includes(k)).map(k => `- Mulher Armadura + ${E[k].estilo}: ${PARES[parKey('T', k)].texto}`));
+  }
+  p2.push('', '**A dinâmica principal**', S.length
+    ? `A dinâmica principal da sua combinação pode ser o encontro entre a necessidade de ${P.necessidade} (${P.estilo}) e a de ${S[0].necessidade} (${S[0].estilo})${S[1] ? `, com a influência da necessidade de ${S[1].necessidade} (${S[1].estilo})` : ''}.${a.proximos ? ' Como os percentuais são próximos, essas necessidades podem se alternar conforme o momento e o ambiente.' : ''}`
+    : `A dinâmica principal da sua imagem pode estar ligada à necessidade de ${P.necessidade}.`);
+  const difs = escolherDifs(a);
+  const ativos = [...todos, ...(T ? [T] : [])];
+  const p4 = {
+    conflito: S.length
+      ? `O principal conflito da sua combinação pode estar entre a ${P.estilo} e a ${S[0].estilo}. ${PARES[parKey(P.k, S[0].k)].texto}${D ? ` A Mulher Armadura pode intensificar esse movimento, porque ${minus(D.texto)}` : ''}`
+      : `O principal ponto de atenção da ${P.estilo} pode ser: ${minus(P.dificuldade)}${D ? ` A Mulher Armadura pode intensificar esse movimento, porque ${minus(D.texto)}` : ''}`,
+    observar: ['Uma situação que merece atenção em cada estilo da sua combinação:', '', ...ativos.map(e => `- ${e.estilo}: ${minus(e.dificuldade)}`)].join('\n'),
+    equilibrar: ['A proposta não é eliminar características nem mudar quem você é, e sim ampliar as suas possibilidades de expressão. Para equilibrar os seus estilos, pode ajudar:', '', ...ativos.map(e => `- ${e.foco}`)].join('\n'),
+    praticas: [...todos.flatMap((e, i) => e.praticas.slice(0, i === 0 ? 3 : 2)), ...(T ? [T.praticas[0]] : [])].map(x => '- ' + x)
+      .concat(['', 'Cores de equilíbrio (colorterapia):', ...ativos.slice(0, 3).map(e => `- ${e.corEq.nome}: ${e.corEq.sentido}. ${e.corEq.uso}`)]).join('\n'),
+    exercicios: [...todos.flatMap((e, i) => i === 0 ? e.exercicios : [e.exercicios[0]]), ...(T ? [T.exercicios[0]] : [])].slice(0, 5).map(x => '- ' + x).join('\n'),
+    perguntas: [METODO.pergunta, ...ativos.map(e => e.pergunta)].map(q => `- ${q}`).join('\n'),
+    sintese: `A sua combinação reúne ${listaBR(todos.map(e => 'a ' + e.estilo))}${T ? ', com a Mulher Armadura como modificador' : ''}. Cada estilo traz algo valioso para a sua imagem (${listaBR(ativos.map(e => e.acrescenta))}) e também uma necessidade que pode guiar as suas escolhas sem que você perceba. O caminho não é deixar de ser quem você é, e sim escolher com mais consciência, para que a roupa deixe de ser só proteção e possa ser também expressão. Um bom começo: ${minus(P.foco)}`
+  };
+  return { v: 2, origem: 'metodo', editado: false, gerado: new Date().toISOString(), perc: { ...a.v }, part: [...a.part], dir: a.dir, tAtiva: a.tAtiva, difs, p2: p2.join('\n'), p3: textoDifs(difs), p4, frase: `Que você possa ${listaBR(ativos.map(e => e.liberdade))}.` };
+}
+const relDesatualizado = (r, a) => JSON.stringify([ORDEM.map(k => +r.perc?.[k] || 0), r.part, r.tAtiva ? r.dir : null]) !== JSON.stringify([ORDEM.map(k => a.v[k]), a.part, a.tAtiva ? a.dir : null]);
+
+// ---- pedido para o ChatGPT (ou para a IA automática) e leitura da resposta
+function pedidoRelatorio(c, a) {
+  const t = [`Você vai escrever o rascunho do relatório MAPA DA IMAGEM, método autoral de Polly Itacaramby que une consultoria de imagem, autoconhecimento, comportamento e reflexão sobre a relação entre características emocionais e a maneira como uma mulher se veste. O relatório é para a cliente ${String(c.nome || '').split(' ')[0] || 'cliente'}. Escreva em português do Brasil, falando diretamente com ela (você), com linguagem acolhedora, elegante e sem julgamentos. A Polly vai revisar e editar antes de entregar.`,
+    '', 'CONCEITO CENTRAL', METODO.conceito, 'Uma mulher pode usar as roupas como: ' + METODO.funcoes.join('; ') + '.', `Pergunta central do método: “${METODO.pergunta}”`,
+    '', 'PRINCÍPIOS OBRIGATÓRIOS', ...METODO.principios.map((p, i) => `${i + 1}. ${p}`), `Use expressões como: ${METODO.linguagem.map(x => `“${x}”`).join(', ')}. Não invente percentuais, não altere os dados recebidos e não faça diagnósticos psicológicos.`,
+    '', 'OS CINCO ESTILOS DO MÉTODO (referências interpretativas, não diagnósticos)'];
+  for (const k of ORDEM) { const e = E[k]; t.push(`${e.estilo} · ferida ${e.ferida.toLowerCase()} · traço ${e.traco}`, `Visão central: ${e.visao}`, `Frase que representa o estilo: “${e.frase}”`, `Possíveis expressões no vestir: ${e.expressoes.join(' ')}`, `Principal dificuldade: ${e.dificuldade}`, `Pergunta central: “${e.pergunta}”`, `Caminho de equilíbrio: ${e.foco}`, ''); }
+  t.push('REGRAS DE INTERPRETAÇÃO', ...REGRAS.slice(1, 5).map(r => '- ' + r), '- Observe o estilo predominante, os secundários, a proximidade entre os percentuais, como os estilos se complementam, como podem entrar em conflito e como um pode modificar a expressão do outro. Duas mulheres com percentuais parecidos podem ter relações diferentes com o vestir.',
+    '', 'REFERÊNCIAS DE COMBINAÇÃO (interprete a combinação desta cliente a partir delas, sem copiar)', ...Object.entries(PARES).map(([kk, p]) => `- ${E[kk[0]].estilo} + ${E[kk[1]].estilo}: ${p.texto}`), ...Object.values(DIRECOES).map(d => `- Psicopata na ${d.titulo}: ${d.texto}`),
+    '', 'DIFICULDADES POSSÍVEIS (escolha só as que combinam com esta combinação real; não atribua todas as de um estilo)', ...DIFS.map(d => `- ${d.nome} (ligada a: ${d.estilos.map(k => E[k].estilo).join(', ')})`),
+    '', 'DADOS DA CLIENTE (vêm da análise corporal; não altere nem recalcule)', ...ORDEM.map(k => `- ${E[k].traco} (${E[k].rotulo}) · ${E[k].estilo}: ${fmt(a.v[k])}`),
+    `Estilos que participam da combinação (definidos pela Polly): predominante ${E[a.pred].estilo} (${fmt(a.v[a.pred])})${a.secs.length ? '; secundários: ' + a.secs.map(k => `${E[k].estilo} (${fmt(a.v[k])})`).join(', ') : '; sem estilos secundários'}.`,
+    a.tAtiva ? `Psicopata: ${fmt(a.v.T)}. Participa como modificador, nunca como estilo predominante. Direção confirmada pela Polly: ${DIRECOES[a.dir].titulo}.` : `Psicopata: ${fmt(a.v.T)}, abaixo de 15%: não participa da combinação.`);
+  const fora = BASE.filter(k => !a.part.includes(k));
+  if (fora.length) t.push(`Não participam da combinação: ${fora.map(k => `${E[k].estilo} (${fmt(a.v[k])})`).join(', ')}.`);
+  t.push('', 'TAREFA', 'Escreva as partes 2, 3 e 4 e a frase final usando exatamente estes títulos. Não escreva a Parte 1: o gráfico é montado pelo sistema.',
+    '## Parte 2 — Combinação de estilos', '(estilo predominante, estilos secundários, características de cada estilo presente, como interagem, o que cada um acrescenta à imagem e a dinâmica principal, considerando os percentuais reais e a proximidade entre eles)',
+    '## Parte 3 — Dificuldades', '(só as dificuldades que esta combinação pode enfrentar na hora de vestir)',
+    '## Parte 4 — Aplicando o equilíbrio', ...ROTULOS_P4.map(([, r]) => '### ' + r), '## Frase final', '(uma frase curta e personalizada para encerrar)',
+    '', 'Use listas com "-" quando ajudar e não use tabelas. Seja completa e objetiva: entre 900 e 1.400 palavras.');
+  return t.join('\n');
+}
+function lerRelatorioIA(texto) {
+  const chave = h => {
+    const n = norm(h).replace(/[*_]/g, '');
+    if (/conflito/.test(n)) return 'conflito';
+    if (/observ/.test(n)) return 'observar';
+    if (/como equilibrar/.test(n)) return 'equilibrar';
+    if (/pratic|orientac/.test(n)) return 'praticas';
+    if (/exercic/.test(n)) return 'exercicios';
+    if (/pergunta|reflex/.test(n)) return 'perguntas';
+    if (/sintese/.test(n)) return 'sintese';
+    if (/frase/.test(n)) return 'frase';
+    if (/parte\s*2|combinac/.test(n)) return 'p2';
+    if (/parte\s*3|dificuldade/.test(n)) return 'p3';
+    if (/parte\s*4|aplicando/.test(n)) return 'p4';
+    if (/parte\s*1|grafico/.test(n)) return 'p1';
+    return null;
+  };
+  const buf = {}; let atualK = null;
+  for (const ln of String(texto || '').split(/\r?\n/)) {
+    const m = ln.match(/^\s*#{1,4}\s*(.+?)\s*#*\s*$/) || ln.match(/^\s*\*\*\s*((?:\d\.|parte|frase final).+?)\s*\*\*\s*:?\s*$/i);
+    const k = m ? chave(m[1]) : null;
+    if (k) { atualK = k; buf[k] = buf[k] || []; continue; }
+    if (atualK) buf[atualK].push(ln);
+  }
+  return Object.fromEntries(Object.entries(buf).map(([k, l]) => [k, l.join('\n').trim()]).filter(([k, v]) => v && !['p1', 'p4'].includes(k)));
+}
+function aplicarRespostaIA(c, a, texto, origem) {
+  const campos = lerRelatorioIA(texto);
+  const r = c.relatorio && !relDesatualizado(c.relatorio, a) ? copia(c.relatorio) : montarRelatorio(c, a);
+  let n = 0;
+  if (campos.p2) { r.p2 = campos.p2; n++; }
+  if (campos.p3) { r.p3 = campos.p3; n++; }
+  for (const [k] of ROTULOS_P4) if (campos[k]) { r.p4[k] = campos[k]; n++; }
+  if (campos.frase) { r.frase = semAspas(campos.frase.replace(/^[*_\s]+|[*_\s]+$/g, '')); n++; }
+  if (!n) return 0;
+  Object.assign(r, { origem, editado: false, gerado: new Date().toISOString(), perc: { ...a.v }, part: [...a.part], dir: a.dir, tAtiva: a.tAtiva });
+  c.relatorio = r; salvarCliente(c, true);
+  renderEditor(c); renderPrevia(c); atualizarMapa();
+  return n;
+}
+
+// ---- o papel do relatório (prévia e PDF)
+function mdHTML(texto) { const d = document.createElement('div'); md(texto || '', d); return d.innerHTML; }
+function relatorioHTML(c, r) {
+  const nome = r.nome || c.nome || 'Cliente';
+  const data = r.gerado ? new Date(r.gerado).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }) : hojeExtenso();
+  const combo = (r.part || []).map(k => E[k].estilo).join(' + ');
+  const capa = `<section class="bl capa">${ROSA}<p class="pm">Polly Itacaramby</p><p class="pp">Método autoral de imagem e autoconhecimento</p><h2 class="pt">Mapa da Imagem</h2><p class="pn">${esc(nome)}</p><p class="pd">${data}</p><p class="pc">${esc(combo)}${r.tAtiva && r.dir ? ' · Armadura na ' + DIRECOES[r.dir].curto.toLowerCase() : ''}</p></section>`;
+  const p1 = `<section class="bl"><p class="parte">Parte 1</p><h3>O gráfico</h3><p class="lead">Os percentuais da sua análise e os estilos que participam da combinação.</p>${graficoHTML(r.perc, r.part || [], r.tAtiva, r.dir, true)}</section>`;
+  const p2 = `<section class="bl"><p class="parte">Parte 2</p><h3>Combinação de estilos</h3><div class="txt">${mdHTML(r.p2)}</div></section>`;
+  const p3 = `<section class="bl"><p class="parte">Parte 3</p><h3>Dificuldades</h3><div class="txt">${mdHTML(r.p3)}</div></section>`;
+  const p4 = ROTULOS_P4.map(([k, rot], i) => `<section class="bl${i ? ' cont' : ''}">${i ? '' : '<p class="parte">Parte 4</p><h3>Aplicando o equilíbrio</h3><p class="lead">Como a sua combinação funciona e o que fazer para sair da principal dificuldade na hora de se vestir, sem deixar de ser quem você é.</p>'}<h4>${rot}</h4><div class="txt">${mdHTML(r.p4?.[k])}</div></section>`).join('');
+  const frase = r.frase ? `<section class="bl frase-final"><p>“${esc(semAspas(r.frase))}”</p><span>Polly Itacaramby</span></section>` : '';
+  const rod = `<section class="bl rodape"><p><b>Polly Itacaramby</b> · Mapa da Imagem</p><p style="margin:0">O Mapa da Imagem é uma ferramenta de autoconhecimento e estilo. As leituras são possibilidades de reflexão, e não diagnósticos psicológicos ou clínicos. A ferida não determina a imagem: ela pode influenciar a função que a imagem assume.</p></section>`;
+  return capa + p1 + p2 + p3 + p4 + frase + rod;
+}
+function relatorioTexto(c, r) {
+  const zap = s => String(s || '').replace(/\*\*([^*]+)\*\*/g, '*$1*');
+  const t = ['*MAPA DA IMAGEM*', `*${r.nome || c.nome || 'Cliente'}*`, '_Polly Itacaramby_', '', '*Parte 1 · O gráfico*'];
+  for (const k of ORDEM) { const ent = k === 'T' ? r.tAtiva : r.part.includes(k); t.push(`• ${E[k].estilo} (${E[k].traco}): ${fmt(r.perc?.[k])}${ent ? '' : ' · não entra'}`); }
+  t.push(`Combinação: ${r.part.map(k => E[k].estilo).join(' + ')}${r.tAtiva && r.dir ? ` · Mulher Armadura na ${DIRECOES[r.dir].titulo}` : ''}`);
+  t.push('', '*Parte 2 · Combinação de estilos*', zap(r.p2), '', '*Parte 3 · Dificuldades*', zap(r.p3), '', '*Parte 4 · Aplicando o equilíbrio*');
+  for (const [k, rot] of ROTULOS_P4) t.push('', `_${rot}_`, zap(r.p4?.[k]));
+  if (r.frase) t.push('', `“${semAspas(r.frase)}”`);
+  return t.join('\n');
+}
+
+// ---- aba Mapa da Imagem
+function renderAbaMapa(c) {
+  c.regras = c.regras || {};
+  $('percs').innerHTML = ORDEM.map(k => {
+    const e = E[k], v = c.perc?.[k], val = v === undefined || v === null || v === '' ? '' : v;
+    return `<div class="pr" style="--c:${e.cor}"><label class="pl" for="p-${k}"><b><i class="dot"></i>${e.traco} · ${e.rotulo}</b><span>${e.estilo}</span></label><input type="number" id="p-${k}" data-k="${k}" min="0" max="100" step="1" inputmode="decimal" value="${val}" placeholder="0"><input type="range" id="r-${k}" data-k="${k}" min="0" max="100" step="1" value="${val || 0}" aria-label="${e.traco}"></div>`;
+  }).join('');
+  if (!$('editor').dataset.ok) montarEditor();
+  atualizarMapa(); renderEditor(c); renderPrevia(c); carregarVersoesUI(c);
+}
+function atualizarMapa() {
+  const c = atual(); if (!c) return;
+  const a = analisarCliente(c);
+  $('soma').textContent = `Soma: ${fmt(a.soma)}${a.ok && Math.abs(a.soma - 100) > 0.05 ? ' · diferença de arredondamento aceita' : ''}`; $('soma').className = a.soma && !a.ok ? 'alerta' : '';
+  $('ajustar').hidden = !a.soma || a.ok;
+  $('participa').innerHTML = participacaoHTML(a);
+  $('direcao').innerHTML = direcaoHTML(a);
+  $('grafPrev').innerHTML = a.soma ? graficoHTML(a.v, a.part, a.tAtiva, a.dir) : '<p class="mute">Lance as porcentagens para ver o gráfico.</p>';
+  $('previa').innerHTML = a.soma ? `<p class="mute">Combinação</p><p class="pv-c">${esc(nomeCombo(a))}</p><p class="mute">${esc(linhaArmadura(a))}</p>` : '';
+  const pronto = a.ok && a.part.length && !a.precisaDir;
+  $('montar').disabled = !pronto; $('gptRelCopiar').disabled = !pronto; $('relIA').disabled = !pronto || iaOcupada;
+  $('relAviso').textContent = !a.soma ? 'Lance os cinco percentuais para começar.' : !a.ok ? `A soma está em ${fmt(a.soma)}: ajuste para 100% para montar o relatório.` : a.precisaDir ? 'Escolha a direção da Mulher Armadura para montar o relatório.' : '';
+  const r = c.relatorio;
+  $('relDesat').hidden = !(r && pronto && relDesatualizado(r, a));
+  $('relAcoes').hidden = !r;
+  const w = waCliente(c); $('zapCli').hidden = !w; if (w) $('zapCli').href = w;
+  renderCabecalho();
+}
+function montarEditor() {
+  const campo = (id, rot, cls) => `<label class="f" for="ed-${id}"><span class="q">${rot}</span><textarea id="ed-${id}" data-campo="${id}" class="ed${cls ? ' ' + cls : ''}"></textarea></label>`;
+  $('editor').innerHTML = `<h3>Parte 2 · Combinação de estilos</h3>${campo('p2', 'Texto da combinação')}
+    <h3>Parte 3 · Dificuldades</h3><p class="mute">O sistema marcou as dificuldades pelo peso dos estilos. Ajuste e toque em Refazer.</p><div class="difs" id="difsBox"></div>
+    <div class="linha"><button type="button" class="btn mini" id="refazerP3">Refazer a Parte 3 com as marcadas</button></div>${campo('p3', 'Texto das dificuldades')}
+    <h3>Parte 4 · Aplicando o equilíbrio</h3>${ROTULOS_P4.map(([k, rot]) => campo('p4.' + k, rot)).join('')}
+    <h3>Frase final</h3>${campo('frase', 'Frase personalizada', 'curta')}`;
+  $('editor').dataset.ok = '1';
+}
+function renderEditor(c) {
+  const r = c?.relatorio;
+  $('editor').hidden = !r;
+  if (!r) return;
+  for (const el of $('editor').querySelectorAll('[data-campo]')) {
+    const [a, b] = el.dataset.campo.split('.');
+    el.value = (b ? r[a]?.[b] : r[a]) || '';
+  }
+  $('difsBox').innerHTML = DIFS.map(d => `<label class="dif"><input type="checkbox" value="${d.id}" ${(r.difs || []).includes(d.id) ? 'checked' : ''}><span>${esc(d.nome)}</span></label>`).join('');
+}
+function renderPrevia(c) {
+  const r = c?.relatorio;
+  $('papelVazio').hidden = !!r;
+  $('papel').hidden = !r;
+  if (r) $('papel').innerHTML = relatorioHTML(c, r);
+}
+function agendarPrevia() { clearTimeout(previaT); previaT = setTimeout(() => renderPrevia(atual()), 400); }
+
+$('percs').addEventListener('input', e => {
+  const el = e.target, k = el.dataset.k; if (!k) return;
+  const c = atual();
+  const n = el.value === '' ? '' : Math.min(100, Math.max(0, parseFloat(String(el.value).replace(',', '.')) || 0));
+  c.perc = c.perc || {}; c.perc[k] = n === '' ? 0 : n;
+  if (el.type === 'range') $('p-' + k).value = n; else $('r-' + k).value = n || 0;
+  salvarCliente(c); atualizarMapa();
+});
+$('ajustar').addEventListener('click', () => {
+  const c = atual(), r = arred(c.perc || {}); if (!r) return;
+  c.perc = r; for (const k of ORDEM) { $('p-' + k).value = r[k]; $('r-' + k).value = r[k]; }
+  salvarCliente(c); atualizarMapa();
+});
+$('participa').addEventListener('change', e => {
+  const k = e.target.dataset.part; if (!k) return;
+  const c = atual(), a = analisarCliente(c), inc = { ...(c.regras?.inc || {}) };
+  if (e.target.checked === a.auto[k]) delete inc[k]; else inc[k] = e.target.checked;
+  const teste = analisar(c.perc || {}, { ...c.regras, inc });
+  if (!e.target.checked && !teste.part.includes(k) && BASE.filter(x => teste.part.includes(x)).length === 0) { e.target.checked = true; return; }
+  c.regras = { ...c.regras, inc }; salvarCliente(c); atualizarMapa();
+});
+$('participa').addEventListener('click', e => { if (e.target.id === 'partAuto') { const c = atual(); c.regras = { ...c.regras, inc: {} }; salvarCliente(c); atualizarMapa(); } });
+$('direcao').addEventListener('change', e => { if (e.target.name === 'dirT') { const c = atual(); c.regras = { ...c.regras, dir: e.target.value }; salvarCliente(c); atualizarMapa(); } });
+function confirmarTroca(btn, texto, padrao) {
+  const c = atual();
+  if (!(c.relatorio && c.relatorio.editado) || btn.dataset.conf) { delete btn.dataset.conf; btn.textContent = padrao; return true; }
+  btn.dataset.conf = '1'; btn.textContent = texto;
+  setTimeout(() => { delete btn.dataset.conf; btn.textContent = padrao; }, 6000);
+  return false;
+}
+$('montar').addEventListener('click', () => {
+  if (!confirmarTroca($('montar'), 'Confirmar: substituir o rascunho revisado', 'Montar pelo método')) return;
+  const c = atual(), a = analisarCliente(c);
+  c.relatorio = montarRelatorio(c, a); salvarCliente(c, true);
+  renderEditor(c); renderPrevia(c); atualizarMapa();
+  $('stRel').textContent = 'Relatório montado pelo método. Revise os textos e salve uma versão.';
+});
+$('editor').addEventListener('input', e => {
+  const el = e.target, campo = el.dataset.campo; if (!campo) return;
+  const c = atual(), r = c.relatorio; if (!r) return;
+  const [a, b] = campo.split('.');
+  if (b) { r[a] = r[a] || {}; r[a][b] = el.value; } else r[a] = el.value;
+  r.editado = true; salvarCliente(c); agendarPrevia();
+});
+$('editor').addEventListener('click', e => {
+  if (e.target.id !== 'refazerP3') return;
+  const c = atual(), r = c.relatorio; if (!r) return;
+  r.difs = [...$('difsBox').querySelectorAll('input:checked')].map(i => i.value);
+  r.p3 = textoDifs(r.difs); r.editado = true; $('ed-p3').value = r.p3;
+  salvarCliente(c); renderPrevia(c);
+});
+$('gptRelCopiar').addEventListener('click', async () => {
+  const c = atual(), a = analisarCliente(c);
+  await copiar(pedidoRelatorio(c, a), $('gptRelStatus'), $('gptRelCaixa'));
+  if ($('gptRelStatus').textContent === 'Texto copiado.') $('gptRelStatus').textContent = 'Pedido copiado. Abra o ChatGPT, comece uma conversa nova e cole.';
+});
+$('gptRelUsar').addEventListener('click', () => {
+  const c = atual(), a = analisarCliente(c), txt = $('gptRelResposta').value.trim();
+  if (!txt) { $('gptRelStatus').textContent = 'Cole primeiro a resposta do ChatGPT no campo acima.'; return; }
+  if (!(a.ok && a.part.length && !a.precisaDir)) { $('gptRelStatus').textContent = 'Confira o gráfico (soma 100% e direção da Armadura) antes de usar a resposta.'; return; }
+  const n = aplicarRespostaIA(c, a, txt, 'chatgpt');
+  $('gptRelStatus').textContent = n ? `Preenchi ${n} de 10 partes do relatório. Revise os textos e salve uma versão.` : 'Não encontrei os títulos do relatório nessa resposta. Confira se colou a resposta inteira.';
+  if (n) { $('gptRelResposta').value = ''; $('gptRelCaixa').hidden = true; }
+});
+$('relIA').addEventListener('click', async () => {
+  const c = atual(), a = analisarCliente(c); if (!c || iaOcupada || !sessao) return;
+  iaOcupada = true; iaCtl = new AbortController(); atualizarIA(); $('relIA').disabled = true;
+  $('stRel').textContent = 'A IA está escrevendo o rascunho. Costuma levar de 1 a 2 minutos.';
+  try {
+    const r = await chamarIA(pedidoRelatorio(c, a), 'completo', iaCtl.signal, t => { $('stRel').textContent = `A IA está escrevendo… ${t.length.toLocaleString('pt-BR')} caracteres até agora.`; });
+    const n = aplicarRespostaIA(c, a, r.text, 'ia');
+    $('stRel').textContent = n ? `Pronto: a IA preencheu ${n} de 10 partes. Revise os textos e salve uma versão.` : 'A IA respondeu fora do formato esperado. Tente de novo ou use o ChatGPT.';
+  } catch (e) { if (e && e.code === 'sem_chave') iaPronta = false; $('stRel').textContent = msgIA(e); }
+  finally { iaOcupada = false; iaCtl = null; atualizarIA(); atualizarMapa(); }
+});
+$('pdfRel').addEventListener('click', () => { const c = atual(); if (c?.relatorio) baixarPDF($('papel'), `Mapa da Imagem - ${limparNome(c.nome)}.pdf`, $('pdfRel'), $('stRel')); });
+$('copiarRel').addEventListener('click', () => { const c = atual(); if (c?.relatorio) copiar(relatorioTexto(c, c.relatorio), $('stRel'), $('copiaBox')); });
+$('salvarVersao').addEventListener('click', async () => {
+  const c = atual(), r = c?.relatorio; if (!r) return;
+  const b = $('salvarVersao'); b.disabled = true;
+  try {
+    const v = await inserirVersao(c, { ...copia(r), nome: c.nome }, r.part.map(k => E[k].estilo).join(' + '), r.editado ? 'editado' : r.origem);
+    versAtuais.unshift(v); if (c.ex) versExemplo = versAtuais;
+    renderVersoes(); $('stRel').textContent = 'Versão salva em Mapas anteriores.';
+  } catch (e) { $('stRel').textContent = 'Não consegui salvar a versão agora. Confira a internet e tente de novo.'; }
+  finally { b.disabled = false; }
+});
+
+// ---- mapas anteriores
+async function carregarVersoesUI(c) {
+  $('versoes').innerHTML = '<p class="vazio">Carregando…</p>';
+  try { versAtuais = c.ex ? versExemplo : await carregarVersoes(c.id); }
+  catch (e) { $('versoes').innerHTML = '<p class="vazio">Não consegui carregar os mapas anteriores agora.</p>'; return; }
+  if (st.atual !== c.id) return;
+  renderVersoes();
+}
+function renderVersoes() {
+  $('versoes').innerHTML = versAtuais.length ? versAtuais.map(v => `<div class="vers"><div><b>${esc(v.titulo || 'Mapa da Imagem')}</b><span>${quando(Date.parse(v.criado))}${ORIGEM[v.origem] ? ' · ' + ORIGEM[v.origem] : ''}</span></div><div class="acoes"><button type="button" class="btn mini" data-vpdf="${esc(v.id)}">PDF</button><button type="button" class="btn mini" data-vusar="${esc(v.id)}">Usar como rascunho</button><button type="button" class="btn mini perigo" data-vapagar="${esc(v.id)}">Excluir</button></div></div>`).join('')
+    : '<p class="vazio">Nenhum mapa salvo ainda. Monte o relatório, revise e toque em Salvar versão.</p>';
+}
+$('versoes').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const c = atual(), id = b.dataset.vpdf || b.dataset.vusar || b.dataset.vapagar, v = versAtuais.find(x => x.id === id); if (!v) return;
+  if (b.dataset.vpdf) {
+    const papel = document.createElement('article'); papel.className = 'papel'; papel.style.cssText = 'position:fixed;left:-10000px;top:0';
+    papel.innerHTML = relatorioHTML(c, v.dados); document.body.append(papel);
+    await baixarPDF(papel, `Mapa da Imagem - ${limparNome(v.dados?.nome || c.nome)} - ${dataBR(v.criado)}.pdf`.replace(/\//g, '-'), b, $('stRel'));
+    papel.remove();
+  }
+  if (b.dataset.vusar) {
+    if (!confirmarTroca(b, 'Confirmar: substituir o rascunho', 'Usar como rascunho')) return;
+    const r = copia(v.dados); delete r.nome; r.editado = false;
+    c.relatorio = r; salvarCliente(c, true); renderEditor(c); renderPrevia(c); atualizarMapa();
+    $('stRel').textContent = 'A versão salva virou o rascunho atual.';
+  }
+  if (b.dataset.vapagar) {
+    if (!b.dataset.conf) { b.dataset.conf = '1'; b.textContent = 'Confirmar exclusão'; return; }
+    try { await apagarVersao(c, id); versAtuais = versAtuais.filter(x => x.id !== id); if (c.ex) versExemplo = versAtuais; renderVersoes(); }
+    catch (er) { $('stRel').textContent = 'Não consegui excluir agora.'; }
+  }
+});
+
+// ---- estudo com IA
+let anAtuais = [], anExemplo = [], iaCtl = null, iaOcupada = false, iaPronta = true;
+function pararOuvirAnalises() {}
+async function ouvirAnalises(cid) {
+  if (cid === 'exemplo') { anAtuais = anExemplo; renderAnalises(); return; }
+  anAtuais = []; renderAnalises();
+  const { data, error } = await sb.from('analises').select('*').eq('cliente_id', cid).order('criado', { ascending: false });
+  if (st.atual !== cid) return;
+  if (error) { $('iaInfo').textContent = 'Não consegui carregar o histórico agora.'; return; }
+  anAtuais = data.map(a => ({ ...a, criado: Date.parse(a.criado) })); renderAnalises();
+}
+async function salvarAnalise(cid, a) {
+  if (cid === 'exemplo') { a.id = novoId(); a.criado = Date.now(); anExemplo.unshift(a); if (st.atual === 'exemplo') { anAtuais = anExemplo; renderAnalises(); } return true; }
+  const { data, error } = await sb.from('analises').insert({ cliente_id: cid, tipo: a.tipo, pergunta: a.pergunta || '', texto: a.texto, modelo: a.nivel || null }).select().single();
+  if (error) return false;
+  if (st.atual === cid) { anAtuais = [{ ...data, criado: Date.parse(data.criado) }, ...anAtuais]; renderAnalises(); }
+  return true;
+}
+async function excluirAnalise(aid) {
+  const cid = st.atual;
+  if (cid === 'exemplo') { anExemplo = anExemplo.filter(a => a.id !== aid); anAtuais = anExemplo; renderAnalises(); return; }
+  const { error } = await sb.from('analises').delete().eq('id', aid);
+  if (error) { $('iaInfo').textContent = 'Não consegui excluir agora.'; return; }
+  anAtuais = anAtuais.filter(a => a.id !== aid); renderAnalises();
+}
+function renderAnalises() {
+  if (!anAtuais.length) { $('iaLista').innerHTML = '<p class="vazio">Nenhum estudo ainda. Gere o primeiro ao lado.</p>'; return; }
+  $('iaLista').innerHTML = anAtuais.map(a => `<details data-id="${esc(a.id)}"><summary><b>${a.tipo === 'completa' ? 'Estudo completo do caso' : 'Pergunta: ' + esc(String(a.pergunta || '').slice(0, 90))}${a.modelo === 'ChatGPT' ? ' · ChatGPT' : ''}</b><span>${a.criado ? quando(a.criado) : ''}</span></summary><div class="ia-texto"></div><div class="linha"><button type="button" class="btn mini" data-copiar="${esc(a.id)}">Copiar</button><button type="button" class="btn mini perigo" data-apagar="${esc(a.id)}">Excluir</button></div></details>`).join('');
+}
+$('iaLista').addEventListener('toggle', e => {
+  const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.open) return;
+  const a = anAtuais.find(x => x.id === d.dataset.id), alvo = d.querySelector('.ia-texto');
+  if (a && alvo && !alvo.childNodes.length) md(a.texto, alvo);
+}, true);
+$('iaLista').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.copiar) { const a = anAtuais.find(x => x.id === b.dataset.copiar); if (a) copiar(a.texto, $('iaInfo')); }
+  if (b.dataset.apagar) { if (b.dataset.conf) excluirAnalise(b.dataset.apagar); else { b.dataset.conf = '1'; b.textContent = 'Confirmar exclusão'; } }
+});
+function md(texto, alvo) {
+  alvo.replaceChildren();
+  let lista = null, tipo = '';
+  const inline = (el, s) => {
+    for (const p of String(s).split(/(\*\*[^*]+\*\*)/g)) {
+      if (!p) continue;
+      if (/^\*\*[^*]+\*\*$/.test(p)) { const b = document.createElement('strong'); b.textContent = p.slice(2, -2); el.append(b); }
+      else el.append(p.replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, '$1$2'));
+    }
+  };
+  const novo = (tag, s) => { const el = document.createElement(tag); inline(el, s); alvo.append(el); return el; };
+  for (const bruta of String(texto || '').split('\n')) {
+    const l = bruta.trimEnd(); let m;
+    if (!l.trim() || /^\s*(-{3,}|\*{3,})\s*$/.test(l)) { lista = null; continue; }
+    if ((m = l.match(/^(#{1,6})\s+(.*)$/))) { lista = null; novo(m[1].length <= 2 ? 'h3' : 'h4', m[2].replace(/\*\*/g, '')); continue; }
+    if ((m = l.match(/^\s*[-*•]\s+(.*)$/))) { if (!lista || tipo !== 'ul') { lista = document.createElement('ul'); tipo = 'ul'; alvo.append(lista); } const it = document.createElement('li'); inline(it, m[1]); lista.append(it); continue; }
+    if ((m = l.match(/^\s*(\d+)[.)]\s+(.*)$/))) { if (!lista || tipo !== 'ol') { lista = document.createElement('ol'); tipo = 'ol'; alvo.append(lista); } const it = document.createElement('li'); inline(it, m[2]); lista.append(it); continue; }
+    if ((m = l.match(/^>\s?(.*)$/))) { lista = null; novo('blockquote', m[1]); continue; }
+    lista = null; novo('p', l);
+  }
+}
+function livroTexto() {
+  const t = [`Livro: ${LIVRO.titulo}, de ${LIVRO.autora}.`, ...LIVRO.intro, '', 'Conceitos:', ...LIVRO.conceitos.map(c => `- ${c.t}: ${c.d}`), '', 'Origem: ' + LIVRO.origem, ''];
+  for (const k of ORDEM) {
+    const f = LIVRO.feridas[k], e = E[k];
+    t.push(`FERIDA ${e.art.toUpperCase()} ${e.ferida.toUpperCase()} (máscara: ${f.mascara}; traço de caráter: ${e.traco}; estilo da Polly: ${e.estilo})`,
+      `Quando surge: ${f.quando} Com quem: ${f.comQuem}`, `Como é vivida: ${f.vive}`, `Comportamentos típicos: ${f.comportamentos.join('; ')}.`,
+      `Corpo, segundo a autora: ${f.corpo}`, `Maior medo: ${f.medo}`, `O que reabre a ferida: ${f.reabre.join('; ')}.`, `Sinais de cura: ${f.cura.join('; ')}.`, `Na imagem: ${f.imagem}`, '');
+  }
+  t.push('Combinações:', ...LIVRO.combinacoes, '', 'Caminho de cura:', ...LIVRO.cura, '', 'Leitura crítica: ' + LIVRO.critica);
+  return t.join('\n');
+}
+function metodoTexto() {
+  const t = [`Conceito central: ${METODO.conceito}`, `Pergunta do método: ${METODO.pergunta}`, '', 'Os cinco estilos (referências interpretativas da Polly, não diagnósticos):'];
+  for (const k of ORDEM) { const e = E[k]; t.push(`- ${e.estilo} (${e.rotulo}, ${e.traco}): ${e.visao} Frase: “${e.frase}”. No vestir: ${e.expressoes.join(' ')} Principal dificuldade: ${e.dificuldade} Pergunta central: “${e.pergunta}” Equilíbrio: ${e.foco} Cor de equilíbrio (colorterapia): ${e.corEq.nome}, ${e.corEq.sentido}.`); }
+  t.push('', 'Regras do Mapa da Imagem:', ...REGRAS.map(r => '- ' + r), '', 'Combinações de referência:', ...Object.entries(PARES).map(([kk, p]) => `- ${E[kk[0]].estilo} + ${E[kk[1]].estilo}: ${p.texto}`), ...Object.values(DIRECOES).map(d => `- Psicopata na ${d.titulo}: ${d.texto}`), '', 'Princípios:', ...METODO.principios.map(p => '- ' + p));
+  return t.join('\n');
+}
+function contextoCaso(c) {
+  const R = c.resp || {}, a = c.perc ? analisarCliente(c) : null, id = idade(R.nascimento), t = [];
+  t.push('Você é a assistente de estudo de casos da Polly Itacaramby, terapeuta da beleza e consultora de imagem. O método dela une o livro As cinco feridas emocionais, de Lise Bourbeau, à leitura dos traços de caráter da bioenergética (esquizoide, oral, psicopata, masoquista e rígido), a cinco estilos de imagem criados por ela e à colorterapia.',
+    '', 'REGRAS',
+    '- Escreva em português do Brasil, para a Polly (não para a cliente), com clareza, profundidade e acolhimento.',
+    '- Isto é autoconhecimento e estilo, não diagnóstico psicológico ou clínico. Não rotule a cliente: apresente as leituras como possibilidades de reflexão.',
+    '- Nunca invente nem altere percentuais: o gráfico vem da análise corporal da Polly.',
+    '- Mostre sempre o caminho de cada conclusão: (1) o que a cliente disse ou marcou, citando as palavras dela entre aspas; (2) o conceito do livro, da leitura de caráter ou do método que se relaciona com isso; (3) por que você ligou um ao outro.',
+    '- Use os conceitos da base de conhecimento e o que é amplamente conhecido sobre o livro. Não invente citações literais da autora nem números de página.',
+    '- Repare nos detalhes: palavras escolhidas, contradições, respostas em branco e o que ela evita dizer.',
+    '- Quando algo não estiver claro nas respostas, diga e sugira como investigar na conversa.',
+    '- Se aparecerem sinais de sofrimento intenso, sugira com delicadeza que a Polly indique acompanhamento psicológico.',
+    '', 'BASE DE CONHECIMENTO: O LIVRO', livroTexto(), '', 'BASE DE CONHECIMENTO: O MÉTODO DA POLLY', metodoTexto(), '', 'DADOS DA CLIENTE',
+    `Nome: ${c.nome || 'sem nome'}${id ? ` · ${id} anos` : ''}${R.profissao ? ` · ${R.profissao}` : ''}${R.cidade ? ` · ${R.cidade}` : ''}`);
+  if (a && a.ok) {
+    t.push('Gráfico dos traços de caráter (leitura feita pela Polly):', ...ORDEM.map(k => `- ${E[k].rotulo} / ${E[k].traco} / ${E[k].estilo}: ${fmt(a.v[k])} (${PAPEL[a.papel[k]]})`));
+    t.push(`Combinação calculada: ${nomeCombo(a)}. ${linhaArmadura(a)}`);
+  } else t.push('Gráfico dos traços de caráter: ainda não lançado.');
+  t.push('', 'Respostas:');
+  for (const cap of CAPITULOS) {
+    if (cap.ks[0] === 'percepcoes') { const p = R.percepcoes || {}; if (Object.keys(p).length) t.push(`[${cap.t}] (1 = nada a ver comigo, 5 = totalmente eu)`, ...S.frases.map(f => `- "${f.t}" (${E[f.f].ferida}): ${p[f.k] || 'sem resposta'}`)); continue; }
+    t.push(`[${cap.t}]`, ...cap.ks.filter(k => k !== 'lgpd').map(k => `- ${campoDe(k)?.label}: ${valorResp(c, k) || '(em branco)'}`));
+  }
+  if (c.notas && c.notas.trim()) t.push('', 'Anotações de estudo da Polly:', c.notas.trim());
+  if (c.obs && c.obs.trim()) t.push('', 'Observações da Polly para o mapa:', c.obs.trim());
+  return t.join('\n');
+}
+const TAREFA = ['TAREFA', 'Escreva o estudo completo deste caso para a Polly, usando exatamente estes títulos (com ##):',
+  '## Visão geral do caso',
+  '## Leitura das feridas',
+  'Para cada ferida relevante, da mais forte para a mais fraca, use ### com o nome da ferida e os trechos **O que aparece nas respostas:**, **O que o livro diz:** e **Como cheguei nisso:**.',
+  '## Gráfico e respostas: onde concordam e onde divergem',
+  '(Se o gráfico ainda não foi lançado, compare as frases marcadas entre si e diga o que o gráfico ajudará a confirmar.)',
+  '## Detalhes que merecem atenção',
+  '## Caminho de equilíbrio na imagem',
+  '(Ligue os sinais de cura do livro a escolhas concretas de roupa e inclua as cores de equilíbrio da colorterapia.)',
+  '## Perguntas para a próxima conversa',
+  '## Conceitos do livro usados neste estudo',
+  'Seja completa e objetiva: entre 900 e 1.500 palavras. Use listas com "-" quando ajudar.'].join('\n');
+const CONVERSA = 'A Polly vai fazer perguntas sobre este caso. Responda de forma direta, sempre mostrando o caminho: o que a cliente disse ou marcou, o conceito do livro e por que você ligou um ao outro. Se a pergunta pedir algo que as respostas não mostram, diga o que faltaria saber e como perguntar.';
+function msgIA(e) {
+  const c = e && e.code;
+  if (c === 'cancelled' || (e && e.name === 'AbortError')) return 'Estudo interrompido.';
+  if (c === 'sem_chave') return 'A IA automática ainda não está ligada. Use o ChatGPT logo acima, sem custo extra.';
+  if (c === 'sem_acesso') return 'Sua sessão expirou ou esta conta não tem acesso. Saia e entre de novo.';
+  if (c === 'api') {
+    if (e.status === 401) return 'A chave da API foi recusada pela Anthropic. Confira a chave no Supabase.';
+    if (e.status === 429) return 'Limite de uso da API atingido. Espere um pouco e tente de novo.';
+    if (e.status === 529 || e.status === 503) return 'A IA está sobrecarregada agora. Tente de novo em alguns minutos.';
+    if (/credit|balance/i.test(e.detalhe || '')) return 'Os créditos da API acabaram. Adicione créditos no console da Anthropic.';
+    return 'A IA recusou o pedido (código ' + (e.status || 'desconhecido') + ').';
+  }
+  if (c === 'vazio') return 'A IA não escreveu nada desta vez. Tente de novo.';
+  return 'A conexão com a IA falhou. Tente de novo.';
+}
+function atualizarIA() {
+  $('iaIndisp').hidden = iaPronta;
+  $('iaGerar').disabled = iaOcupada; $('iaPerguntar').disabled = iaOcupada;
+  $('iaParar').hidden = !iaOcupada;
+}
+async function chamarIA(texto, modo, sinal, aoEscrever) {
+  const r = await fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/functions/v1/estudo', {
+    method: 'POST', signal: sinal,
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + sessao.access_token, apikey: CFG.supabaseKey },
+    body: JSON.stringify({ modo, system: 'Você é a assistente de estudo de casos da Polly Itacaramby. Responda sempre em português do Brasil e siga as regras do pedido.', mensagens: [{ role: 'user', content: texto }] })
+  });
+  if (!r.ok) { const j = await r.json().catch(() => ({})); throw { code: j.erro || 'http', status: j.status || r.status, detalhe: j.detalhe || '' }; }
+  const modelo = r.headers.get('x-modelo') || '';
+  const leitor = r.body.getReader(), dec = new TextDecoder();
+  let buf = '', out = '', cortado = false;
+  for (;;) {
+    const { value, done } = await leitor.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i;
+    while ((i = buf.indexOf('\n\n')) >= 0) {
+      const bloco = buf.slice(0, i); buf = buf.slice(i + 2);
+      for (const ln of bloco.split('\n')) {
+        if (!ln.startsWith('data:')) continue;
+        let ev; try { ev = JSON.parse(ln.slice(5).trim()); } catch (er) { continue; }
+        if (ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta') { out += ev.delta.text; aoEscrever(out); }
+        else if (ev.type === 'message_delta' && ev.delta && ev.delta.stop_reason === 'max_tokens') cortado = true;
+        else if (ev.type === 'error') throw { code: 'api', status: ev.error && ev.error.type === 'overloaded_error' ? 529 : 500, detalhe: (ev.error && ev.error.message) || '', text: out };
+      }
+    }
+  }
+  if (!out.trim()) throw { code: 'vazio' };
+  return { text: out, truncated: cortado, modelo };
+}
+async function rodarIA(texto, opt) {
+  const c = atual(); if (!c || iaOcupada || !sessao) return;
+  const cid = c.id;
+  iaOcupada = true; iaCtl = new AbortController(); atualizarIA();
+  const saida = $('iaSaida'); saida.hidden = false;
+  saida.replaceChildren(Object.assign(document.createElement('p'), { className: 'pensando', textContent: opt.tipo === 'completa' ? 'Lendo o caso com o livro em mãos… a primeira parte costuma aparecer em até um minuto.' : 'Pensando na sua pergunta…' }));
+  $('iaInfo').textContent = '';
+  try {
+    const r = await chamarIA(texto, opt.tipo === 'completa' ? 'completo' : 'conversa', iaCtl.signal, t => md(t, saida));
+    md(r.text, saida); iaPronta = true;
+    const salvo = await salvarAnalise(cid, { tipo: opt.tipo, pergunta: opt.pergunta || '', texto: r.text, nivel: r.modelo });
+    if (opt.tipo === 'pergunta') $('iaPergunta').value = '';
+    $('iaInfo').textContent = (r.truncated ? 'O texto foi cortado no limite de tamanho. ' : '') + (salvo ? 'Guardado no histórico.' : 'Não consegui guardar no histórico: copie o texto para não perder.');
+  } catch (e) {
+    if (e && e.text) md(e.text, saida); else if (!(e && (e.code === 'cancelled' || e.name === 'AbortError'))) saida.hidden = true;
+    if (e && e.code === 'sem_chave') iaPronta = false;
+    $('iaInfo').textContent = msgIA(e);
+  } finally { iaOcupada = false; iaCtl = null; atualizarIA(); }
+}
+$('iaGerar').addEventListener('click', () => { const c = atual(); if (c) rodarIA(contextoCaso(c) + '\n\n' + TAREFA, { tipo: 'completa' }); });
+function textoPergunta(c, q) {
+  let texto = contextoCaso(c) + '\n\n' + CONVERSA;
+  const estudo = anAtuais.find(a => a.tipo === 'completa');
+  if (estudo) texto += '\n\nEstudo mais recente deste caso, para referência:\n' + estudo.texto;
+  const hist = anAtuais.filter(a => a.tipo === 'pergunta').slice(0, 4).reverse();
+  if (hist.length) texto += '\n\nPerguntas anteriores sobre este caso e as respostas dadas:\n' + hist.map(h => `Pergunta: ${h.pergunta}\nResposta: ${h.texto}`).join('\n\n');
+  return texto + '\n\nNOVA PERGUNTA DA POLLY:\n' + q;
+}
+$('iaPerguntar').addEventListener('click', () => {
+  const c = atual(), q = $('iaPergunta').value.trim();
+  if (!c) return;
+  if (!q) { $('iaInfo').textContent = 'Escreva a sua pergunta primeiro.'; return; }
+  rodarIA(textoPergunta(c, q), { tipo: 'pergunta', pergunta: q });
+});
+$('iaParar').addEventListener('click', () => iaCtl?.abort());
+// ---- Estudo pelo ChatGPT: usa o plano que a equipe já paga, copiando e colando.
+let gptModo = { tipo: 'completa', pergunta: '' };
+async function copiarParaGPT(texto, status, aviso) {
+  await copiar(texto, status, $('gptCaixa'));
+  if (status.textContent === 'Texto copiado.') status.textContent = aviso;
+}
+$('gptCopiar').addEventListener('click', () => {
+  const c = atual(); if (!c) return;
+  gptModo = { tipo: 'completa', pergunta: '' };
+  copiarParaGPT(contextoCaso(c) + '\n\n' + TAREFA, $('gptStatus'), 'Pedido copiado. Abra o ChatGPT, comece uma conversa nova e cole.');
+});
+$('gptCopiarPergunta').addEventListener('click', () => {
+  const c = atual(), q = $('iaPergunta').value.trim(); if (!c) return;
+  if (!q) { $('gptStatus2').textContent = 'Escreva a sua pergunta primeiro.'; return; }
+  gptModo = { tipo: 'pergunta', pergunta: q };
+  copiarParaGPT(textoPergunta(c, q), $('gptStatus2'), 'Pergunta copiada. Cole no ChatGPT e traga a resposta para o passo 3, lá em cima.');
+});
+$('gptGuardar').addEventListener('click', async () => {
+  const c = atual(), texto = $('gptResposta').value.trim(); if (!c) return;
+  if (!texto) { $('gptStatus').textContent = 'Cole primeiro a resposta do ChatGPT no campo acima.'; return; }
+  const b = $('gptGuardar'); b.disabled = true;
+  const ok = await salvarAnalise(c.id, { tipo: gptModo.tipo, pergunta: gptModo.pergunta, texto, nivel: 'ChatGPT' });
+  b.disabled = false;
+  if (!ok) { $('gptStatus').textContent = 'Não consegui guardar agora. Confira a internet e tente de novo.'; return; }
+  if (gptModo.tipo === 'pergunta') { $('iaPergunta').value = ''; $('gptStatus2').textContent = ''; }
+  $('gptResposta').value = ''; $('gptCaixa').hidden = true;
+  $('gptStatus').textContent = 'Guardado no histórico desta cliente.';
+  gptModo = { tipo: 'completa', pergunta: '' };
+});
+
+// ================= estudo do livro e regras =================
+function renderLivro() {
+  if ($('livro').dataset.ok) return;
+  const L = LIVRO;
+  const secs = [['l-proposta', 'A proposta'], ['l-conceitos', 'Conceitos'], ['l-origem', 'Origem'], ['l-feridas', 'As cinco feridas'], ['l-tabela', 'Resumo'], ['l-comb', 'Combinações'], ['l-cura', 'O caminho de cura'], ['l-critica', 'Leitura crítica'], ['l-mapa', 'No Mapa da Imagem']];
+  const ferida = k => { const f = L.feridas[k], e = E[k]; return `<div class="fer" style="--c:${e.cor}"><h4>Ferida ${e.art} ${e.ferida.toLowerCase()}</h4><p class="meta">Máscara: ${esc(f.mascara)} · Traço de caráter: ${e.traco} · Estilo no Mapa: ${e.estilo}</p><p><b>Quando surge:</b> ${esc(f.quando)} <b>Com quem:</b> ${esc(f.comQuem)}</p><p>${esc(f.vive)}</p><div class="dg"><div><h4 style="font:600 16px var(--sans,inherit);color:#2b1420">Comportamentos da máscara</h4><ul>${li(f.comportamentos)}</ul></div><div><h4 style="font:600 16px var(--sans,inherit);color:#2b1420">Sinais de cura</h4><ul>${li(f.cura)}</ul></div></div><p><b>O corpo, segundo a autora:</b> ${esc(f.corpo)}</p><p><b>Maior medo:</b> ${esc(f.medo)} <b>O que reabre a ferida:</b> ${esc(f.reabre.join('; '))}.</p><p><b>Na imagem:</b> ${esc(f.imagem)}</p></div>`; };
+  $('livro').innerHTML = `<section class="bl capa">${ROSA}<p class="pm">Polly Itacaramby</p><p class="pp">Estudo para a consultoria de imagem</p><h2 class="pt">${L.titulo}</h2><p class="pd" style="margin:0">Uma análise do livro de ${L.autora}, escrita para apoiar o Mapa da Imagem e os estudos de caso. Os conceitos estão resumidos com palavras próprias; o livro continua sendo a referência.</p></section>
+  <nav class="sec-links scroll" aria-label="Seções do estudo">${secs.map(([id, t]) => `<a href="#livro" data-ir="${id}">${t}</a>`).join('')}</nav>
+  <section class="bl" id="l-proposta"><h3>A proposta do livro</h3>${L.intro.map(p => `<p>${esc(p)}</p>`).join('')}</section>
+  <section class="bl" id="l-conceitos"><h3>Conceitos centrais</h3><div class="conceitos">${L.conceitos.map(c => `<div><b>${esc(c.t)}</b>${esc(c.d)}</div>`).join('')}</div></section>
+  <section class="bl" id="l-origem"><h3>De onde vem o método</h3><p>${esc(L.origem)}</p></section>
+  <section class="bl" id="l-feridas"><h3>As cinco feridas</h3><p class="lead">Na ordem em que costumam aparecer na vida, com a máscara, os comportamentos, o corpo segundo a autora, o medo e os sinais de cura.</p>${ORDEM.map(ferida).join('')}</section>
+  <section class="bl" id="l-tabela"><h3>Resumo em uma tabela</h3><div class="scroll"><table class="stack"><thead><tr><th>Ferida</th><th>Máscara</th><th>Traço</th><th>Estilo</th><th>Maior medo</th><th>Cor de equilíbrio</th></tr></thead><tbody>${ORDEM.map(k => `<tr><td>${E[k].ferida}</td><td>${esc(L.feridas[k].mascara.split(' (')[0])}</td><td>${E[k].traco}</td><td>${E[k].estilo}</td><td>${esc(L.feridas[k].medo.split(':')[0].replace(/\.$/, ''))}</td><td>${E[k].corEq.nome}</td></tr>`).join('')}</tbody></table></div></section>
+  <section class="bl" id="l-comb"><h3>Como as feridas se combinam</h3>${L.combinacoes.map(p => `<p>${esc(p)}</p>`).join('')}</section>
+  <section class="bl" id="l-cura"><h3>O caminho de cura</h3><ol class="passos">${L.cura.map((p, i) => `<li><b>${i + 1}</b><span>${esc(p)}</span></li>`).join('')}</ol></section>
+  <section class="bl" id="l-critica"><h3>Leitura crítica</h3><p>${esc(L.critica)}</p></section>
+  <section class="bl" id="l-mapa"><h3>Como isso vira o Mapa da Imagem</h3>${L.aplicacao.map(p => `<p>${esc(p)}</p>`).join('')}</section>
+  <section class="bl rodape"><p style="margin:0">Base: Lise Bourbeau, As cinco feridas emocionais (edição brasileira da Sextante, em que a máscara da rejeição se chama Escapista).</p></section>`;
+  $('livro').dataset.ok = '1';
+}
+$('livro').addEventListener('click', e => { const a = e.target.closest('[data-ir]'); if (a) { e.preventDefault(); $(a.dataset.ir)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+function renderRegras() {
+  if ($('regras').dataset.ok) return;
+  const rasc = '<span class="tag rasc">rascunho para revisar</span>';
+  const estilo = e => `<section class="bl"><div class="ce" style="--c:${e.cor};--t:${e.tinta}"><p class="cp">${e.traco} · ferida ${e.art} ${e.ferida.toLowerCase()} · ${e.rotulo}</p><h4>${e.estilo}</h4><p class="frase-e">“${esc(e.frase)}”</p><p><b>Visão central.</b> ${esc(e.visao)}</p><p class="cs">Possíveis expressões no vestir</p><ul>${li(e.expressoes)}</ul><p><b>Principal dificuldade.</b> ${esc(e.dificuldade)}</p><p><b>Pergunta central.</b> “${esc(e.pergunta)}”</p>
+    <div class="rasc-b"><p class="cs">Textos de apoio ${rasc}</p><p><b>Caminho de equilíbrio:</b> ${esc(e.foco)}</p><p><b>O que pode acrescentar:</b> ${esc(e.acrescenta)}</p><p><b>Orientações práticas:</b></p><ul>${li(e.praticas)}</ul><p><b>Exercícios:</b></p><ul>${li(e.exercicios)}</ul><p><b>Para a frase final:</b> que você possa ${esc(e.liberdade)}.</p><p><b>Cor de equilíbrio:</b> ${e.corEq.nome}, ${esc(e.corEq.sentido)}. ${esc(e.corEq.uso)}</p></div></div></section>`;
+  $('regras').innerHTML = `<section class="bl capa">${ROSA}<p class="pm">Polly Itacaramby</p><p class="pp">Base do Mapa da Imagem</p><h2 class="pt">Textos e regras</h2><p class="pd" style="margin:0">Tudo o que o painel usa para montar os relatórios. Os textos do briefing da Polly aparecem como estão; o resto está marcado como rascunho para revisar.</p></section>
+  <section class="bl"><h3>O método</h3><p class="lead">${esc(METODO.conceito)}</p><p>${esc(METODO.objetivo)} Público principal: ${esc(METODO.publico.toLowerCase())}</p><p class="cs">Uma mulher pode usar as roupas como:</p><ul>${li(METODO.funcoes)}</ul><p class="cita">“${esc(METODO.pergunta)}”</p></section>
+  <section class="bl"><h3>Princípios que a IA respeita</h3><ol class="passos">${METODO.principios.map((r, i) => `<li><b>${i + 1}</b><span>${esc(r)}</span></li>`).join('')}</ol></section>
+  <section class="bl"><h3>Como o sistema monta o relatório</h3><ol class="passos">${REGRAS.map((r, i) => `<li><b>${i + 1}</b><span>${esc(r)}</span></li>`).join('')}</ol></section>
+  ${ORDEM.map(k => estilo(E[k])).join('')}
+  <section class="bl"><h3>Como os estilos interagem</h3><p class="lead">Usado na Parte 2. As duplas sem marca são textos da Polly.</p>${Object.entries(PARES).map(([kk, p]) => `<div class="parb"><h4>${E[kk[0]].estilo} + ${E[kk[1]].estilo} ${p.polly ? '' : rasc}</h4><p>${esc(p.texto)}</p></div>`).join('')}</section>
+  <section class="bl"><h3>Direção da Mulher Armadura</h3><p class="lead">Quando o traço Psicopata atinge 15% ou mais.</p>${Object.values(DIRECOES).map(d => `<div class="parb"><h4>${d.titulo}</h4><p>${esc(d.texto)}</p></div>`).join('')}</section>
+  <section class="bl"><h3>Dificuldades da Parte 3</h3><p class="lead">Os exemplos do briefing e os estilos a que cada um se liga ${rasc}</p><div class="scroll"><table class="stack"><thead><tr><th>Dificuldade</th><th>Estilos</th><th>Como aparece no relatório</th></tr></thead><tbody>${DIFS.map(d => `<tr><td>${esc(d.nome)}</td><td>${d.estilos.map(k => E[k].curto).join(', ')}</td><td>${esc(d.texto)}</td></tr>`).join('')}</tbody></table></div></section>
+  <section class="bl"><h3>Cores</h3><p class="lead">A colorterapia aparece nas cores do gráfico e nas cores de equilíbrio do relatório. No gráfico, cada cor foi ajustada para leitura no fundo escuro e para quem tem daltonismo.</p><div class="cores">${ORDEM.map(k => `<div class="cor"><i style="background:${E[k].corEq.hex}"></i><div><b>${E[k].corEq.nome}</b><span>${E[k].estilo}</span><p>${esc(E[k].corEq.sentido)}</p></div></div>`).join('')}</div></section>`;
+  $('regras').dataset.ok = '1';
+}
+
+// ================= cópia e PDF =================
+async function copiar(texto, status, caixa) {
+  try { await navigator.clipboard.writeText(texto); status.textContent = 'Texto copiado.'; if (caixa) caixa.hidden = true; }
+  catch (e) {
+    if (caixa) { caixa.hidden = false; caixa.value = texto; caixa.select(); status.textContent = 'O texto está no campo abaixo, selecionado: é só copiar.'; }
+    else status.textContent = 'Não consegui copiar automaticamente neste aparelho.';
+  }
+}
+const limparNome = n => String(n || 'Cliente').replace(/[^\p{L}\p{N} ._-]/gu, '').trim() || 'Cliente';
+const carregar = src => new Promise((ok, erro) => {
+  if (document.querySelector(`script[src="${src}"]`)) { ok(); return; }
+  const s = document.createElement('script'); s.src = src; s.onload = () => ok(); s.onerror = () => erro(new Error('lib')); document.head.appendChild(s);
+});
+async function baixarPDF(papel, nome, btn, status) {
+  btn.disabled = true; status.textContent = 'Gerando o PDF…';
+  try {
+    await carregar('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    await carregar('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    if (document.fonts?.ready) await document.fonts.ready;
+    papel.classList.add('pdf');
+    const pdf = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+    const W = pdf.internal.pageSize.getWidth(), H = pdf.internal.pageSize.getHeight(), M = 24, LW = W - 2 * M;
+    const fundo = () => { pdf.setFillColor(18, 16, 16); pdf.rect(0, 0, W, H, 'F'); }; fundo();
+    let y = M;
+    for (const b of papel.querySelectorAll('.bl')) {
+      const cv = await window.html2canvas(b, { scale: 2, backgroundColor: '#121010', logging: false, windowWidth: 1100 });
+      const k = LW / cv.width, h = cv.height * k;
+      if (h <= H - 2 * M) {
+        if (y + h > H - M) { pdf.addPage(); fundo(); y = M; }
+        pdf.addImage(cv.toDataURL('image/jpeg', 0.92), 'JPEG', M, y, LW, h); y += h;
+      } else {
+        let sy = 0;
+        while (sy < cv.height) {
+          if (H - M - y < 120) { pdf.addPage(); fundo(); y = M; }
+          const sh = Math.min(cv.height - sy, Math.floor((H - M - y) / k));
+          const t = document.createElement('canvas'); t.width = cv.width; t.height = sh;
+          t.getContext('2d').drawImage(cv, 0, sy, cv.width, sh, 0, 0, cv.width, sh);
+          pdf.addImage(t.toDataURL('image/jpeg', 0.92), 'JPEG', M, y, LW, sh * k);
+          sy += sh; y += sh * k;
+        }
+      }
+    }
+    papel.classList.remove('pdf');
+    baixarBlob(pdf.output('blob'), nome);
+    status.textContent = 'PDF pronto.';
+  } catch (e) {
+    papel.classList.remove('pdf');
+    const c = e && e.code;
+    status.textContent = c === 'declined' ? 'Download cancelado.' : c === 'host_unavailable' ? 'Este aplicativo não salva arquivos. Abra o painel no navegador ou no computador para baixar o PDF.' : 'Não foi possível gerar o PDF agora. Use Copiar texto.';
+  } finally { btn.disabled = false; }
+}
+
+// ================= início =================
+$('pdfResp').hidden = false;
+$('atualizar').addEventListener('click', () => { if (sessao) carregarClientes(); });
+async function aplicarSessao(s) {
+  const antes = !!sessao; sessao = s;
+  if (!sessao) { Store.clientes = []; Store.modo = 'local'; mostrarLogin(); modoVisual('Desconectado', false); return; }
+  esconderLogin();
+  if (!antes || Store.modo !== 'nuvem') await carregarClientes();
+  rota();
+}
+if (!sb) {
+  mostrarLogin(); $('fLogin').hidden = true;
+  $('lAviso').textContent = configurado ? 'Não consegui carregar a biblioteca do banco de dados. Confira a internet e recarregue a página.' : 'O painel ainda não foi ligado ao banco de dados.';
+  modoVisual('Sem banco de dados', false);
+} else {
+  mostrarLogin(); modoVisual('Conectando…', false);
+  sb.auth.onAuthStateChange((evento, s) => {
+    if (evento === 'INITIAL_SESSION' || evento === 'SIGNED_IN' || evento === 'SIGNED_OUT') setTimeout(() => aplicarSessao(s), 0);
+    else sessao = s;
+  });
+}
+}
+</script>
+</body>
+</html>
