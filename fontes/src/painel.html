@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel da Polly</title>
+<meta name="claude:search" content="Plataforma de uma terapeuta da beleza para estudar cada cliente do Mapa da Imagem. Clientes em ordem alfabética com busca, banco de dados, ficha do caso com respostas em PDF, gráfico de traços de caráter, mapa personalizado pela colorterapia, estudo do caso com inteligência artificial explicado pelo livro As cinco feridas emocionais, perguntas à IA e anotações. Inclui um estudo completo do livro. Visual em bordô, rosé e dourado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf0f2,#160a10);--card:light-dark(#fff,#221119);--campo:light-dark(#fff,#1a0c13);--ink:light-dark(#2b1420,#f8e9ef);--mute:light-dark(#76586a,#c6a5b3);--line:light-dark(#ecd2da,#3d2431);--vinho:light-dark(#4a1530,#33091c);--sel:light-dark(#4a1530,#e8cf9f);--selInk:light-dark(#fff,#2f0a1b);--ouro:light-dark(#a07c46,#d7b47c);--erro:light-dark(#b3261e,#ffb4ab);--serif:'Cormorant Garamond',Georgia,serif;--sans:Jost,'Helvetica Neue',Arial,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+[hidden]{display:none!important}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.topo{background:var(--vinho);color:#fbe9ef;padding:20px max(5vw,16px) 0}
+.topo>*{max-width:1240px;margin-inline:auto}
+.tl{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.marca{margin:0;font:400 36px/1 'Pinyon Script',cursive;color:#e8cf9f}
+.tr{display:flex;align-items:center;gap:12px}
+.modo{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#f1d6de}
+.modo i{width:9px;height:9px;border-radius:50%;background:#c9a46a}
+.modo.nuvem i{background:#9fd8b4}
+.topo h1{font-size:clamp(42px,7vw,62px);font-weight:500;color:#fff;margin-top:14px;margin-bottom:16px}
+.abas{display:flex;gap:4px;flex-wrap:wrap}
+.abas a{color:#f6dbe4;text-decoration:none;font-weight:500;padding:12px 18px;border-radius:14px 14px 0 0;min-height:46px;display:inline-flex;align-items:center}
+.abas a.on{background:var(--bg);color:var(--ink)}
+</style>
+<header class="topo">
+  <div class="tl"><p class="marca">Polly Itacaramby</p><div class="tr"><span class="modo" id="modo"><i></i><span id="modoTxt">Conectando…</span></span><claude-share></claude-share></div></div>
+  <h1>Mapa da Imagem</h1>
+  <nav class="abas" aria-label="Seções"><a href="#inicio" id="a-inicio" class="on">Clientes</a><a href="#livro" id="a-livro">Estudo do livro</a><a href="#regras" id="a-regras">Textos e regras</a></nav>
+</header>
+
+<style>
+main{padding:24px max(5vw,16px) 64px}
+main>section{max-width:1240px;margin:0 auto}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.card h2{font-size:clamp(30px,4.4vw,36px);margin-bottom:6px}
+.card h3{font-size:24px;margin:22px 0 8px}
+.mute{color:var(--mute)}
+.card>p{margin:0 0 14px}
+textarea,input[type=text],input[type=number],input[type=search]{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--campo);min-height:50px}
+textarea{min-height:120px;resize:vertical}
+#cola{min-height:180px}
+input:focus,textarea:focus{border-color:var(--sel);outline:none;box-shadow:0 0 0 3px light-dark(#f3c3d1,#5c1a34)}
+.btn{min-height:48px;padding:11px 20px;border-radius:999px;border:1.5px solid var(--sel);background:transparent;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;color:var(--ink);gap:8px}
+.btn.pri{background:var(--sel);color:var(--selInk)}
+.btn.mini{min-height:44px;padding:8px 16px;font-size:15px}
+.btn.perigo{border-color:var(--erro);color:var(--erro)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.linha{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.erro{color:var(--erro);font-weight:500;margin:12px 0 0}
+.erro:empty{display:none}
+.faixa{background:light-dark(#fdf3d9,#3a2c10);color:light-dark(#5e4710,#f6dfa2);border-radius:14px;padding:12px 16px;margin:0 0 16px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+.f{display:block;margin:16px 0 0}
+.q{display:block;font-weight:500;margin-bottom:8px}
+.cab-lista{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#busca{margin:6px 0 10px}
+.letras{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 4px}
+.letras button{min-width:36px;min-height:36px;border:1px solid var(--line);background:transparent;border-radius:10px;cursor:pointer;font-weight:500;color:var(--ink)}
+.letra{font:600 28px/1 var(--serif);color:var(--ouro);margin:18px 0 2px}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:flex;gap:10px 14px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.lista .nm{font-weight:500;display:block;font-size:17px}
+.lista .cb{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.pontinhos{display:inline-flex;gap:3px}
+.pontinhos i{width:9px;height:9px;border-radius:50%}
+.tag{display:inline-block;font-size:13px;font-weight:500;border-radius:99px;padding:2px 10px;background:light-dark(#f8dbe3,#4a2232);color:light-dark(#4a1530,#f8dbe3);margin-left:6px;vertical-align:middle}
+.vazio{color:var(--mute);padding:14px 0;margin:0}
+details.card summary,.exemplo summary{cursor:pointer;font-weight:500;min-height:32px}
+.exemplo{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.backup{margin-top:20px}
+</style>
+<main>
+<section id="v-inicio">
+  <div class="faixa" id="faixa" hidden></div>
+  <div class="faixa" id="faixaMigrar" hidden><span id="txtMigrar"></span><button type="button" class="btn mini" id="migrar">Levar para o banco de dados</button></div>
+  <div class="grade">
+    <div class="card">
+      <h2>Nova cliente</h2>
+      <p class="mute">Cole aqui a mensagem que a cliente enviou pelo WhatsApp ao terminar o Mapa da Imagem.</p>
+      <textarea id="cola" aria-label="Mensagem com as respostas" placeholder="*Mapa da Imagem · Polly Itacaramby*&#10;*Nome:* …"></textarea>
+      <div class="linha">
+        <button type="button" class="btn pri" id="importar">Importar respostas</button>
+        <button type="button" class="btn" id="sem">Começar sem respostas</button>
+      </div>
+      <div id="semBox" hidden>
+        <label class="f" for="semNome"><span class="q">Nome da cliente</span><input id="semNome" type="text" autocomplete="off"></label>
+        <div class="linha"><button type="button" class="btn pri" id="criarSem">Criar ficha</button></div>
+      </div>
+      <div class="faixa" id="dupBox" hidden style="margin-top:14px"><span id="dupTxt"></span><button type="button" class="btn mini" id="dupAbrir">Abrir a ficha existente</button><button type="button" class="btn mini" id="dupNova">Criar outra ficha</button></div>
+      <p class="erro" id="erroCola" role="alert"></p>
+    </div>
+    <div class="card">
+      <div class="cab-lista"><h2>Clientes</h2><span class="mute" id="contagem"></span></div>
+      <input type="search" id="busca" placeholder="Buscar pelo nome" aria-label="Buscar cliente pelo nome" autocomplete="off">
+      <div class="letras" id="letras"></div>
+      <div id="lista"><p class="vazio">Carregando clientes…</p></div>
+      <details class="exemplo"><summary>Cliente de exemplo para testar</summary><ul class="lista" id="exLista"></ul></details>
+    </div>
+  </div>
+  <details class="card backup">
+    <summary>Backup das clientes</summary>
+    <p class="mute">Uma cópia de segurança em texto. Guarde no WhatsApp ou no e-mail; para restaurar, cole aqui e toque em Restaurar.</p>
+    <textarea id="bkTexto" aria-label="Texto do backup"></textarea>
+    <div class="linha"><button type="button" class="btn" id="bkCopiar">Copiar backup</button><button type="button" class="btn" id="bkRestaurar">Restaurar</button></div>
+    <p class="mute" id="bkStatus" role="status"></p>
+  </details>
+</section>
+
+<style>
+.topo-caso{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.voltar{display:inline-flex;align-items:center;min-height:44px;font-weight:500;color:var(--ink);text-decoration:none}
+.salvo{color:var(--mute);font-size:14px}
+.aviso{background:light-dark(#fdf3d9,#3a2c10);color:light-dark(#5e4710,#f6dfa2);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-weight:500}
+.caso-cab{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;padding:6px 0 18px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.nomeIn{font:600 clamp(34px,6vw,50px)/1.1 var(--serif)!important;border:1.5px solid transparent!important;background:transparent!important;padding:2px 8px!important;margin-left:-8px;min-height:0!important;width:min(100%,640px)}
+.nomeIn:hover{border-color:var(--line)!important}
+#cMeta{margin:4px 0 0}
+.cCombo{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;background:var(--card)}
+.chip i{width:10px;height:10px;border-radius:50%}
+.abas2{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.abas2 button{min-height:46px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;color:var(--ink)}
+.abas2 button[aria-selected=true]{background:var(--sel);border-color:var(--sel);color:var(--selInk)}
+.barra{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:0 0 12px}
+.barra p{margin:0}
+.acoes{display:flex;gap:8px;flex-wrap:wrap}
+.status{margin:0 0 12px}
+.status:empty{display:none}
+.mapa-grade{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:980px){.mapa-grade{grid-template-columns:minmax(0,1fr)}}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.pl b{display:flex;align-items:center;gap:8px;font-weight:500}
+.pl span{color:var(--mute);font-size:14px}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.pr input[type=number]{text-align:center;font-weight:600;font-size:18px}
+.pr input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--c);height:30px;margin:0}
+.soma{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}
+.soma span{font-weight:600}
+.soma .alerta{color:var(--erro)}
+.eco{background:light-dark(#fbeef1,#2c1520);border-radius:16px;padding:14px 16px;margin:6px 0 0}
+.eco p{margin:0 0 8px}
+.ecob{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:6px 10px;align-items:center;font-size:14px}
+.ecob i{display:block;height:10px;border-radius:9px;background:var(--c)}
+.ecob em{font-style:normal;font-weight:600;text-align:right}
+.previa{border:1.5px dashed var(--line);border-radius:16px;padding:14px 16px;margin:16px 0 0}
+.previa p{margin:0}
+.pv-c{font:600 26px/1.15 var(--serif);margin:2px 0 6px!important}
+.ck2{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;cursor:pointer}
+.ck2 input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--sel)}
+.vazio-papel{border:1.5px dashed var(--line);border-radius:20px;padding:40px 24px;text-align:center;color:var(--mute)}
+.ia-texto{background:light-dark(#fffafb,#1d0e15);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:16px}
+.ia-texto h3{font:600 26px/1.15 var(--serif);color:light-dark(#4a1530,#e8cf9f);margin:20px 0 8px}
+.ia-texto h3:first-child{margin-top:0}
+.ia-texto h4{font-size:17px;font-weight:600;margin:16px 0 6px}
+.ia-texto p{margin:0 0 10px}
+.ia-texto ul,.ia-texto ol{margin:0 0 12px;padding-left:22px}
+.ia-texto li{margin:4px 0}
+.ia-texto blockquote{margin:10px 0;padding:10px 14px;background:light-dark(#fbeef1,#2c1520);border-radius:12px;font-style:italic}
+.pensando{color:var(--mute);font-style:italic}
+.hist details{border-top:1px solid var(--line);padding:12px 0}
+.hist summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:44px;list-style:none}
+.hist summary::-webkit-details-marker{display:none}
+.hist summary b{font-weight:500}
+.hist summary span{color:var(--mute);font-size:14px}
+.notas{min-height:340px;font-size:17px;line-height:1.6}
+.excluir{margin-top:26px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+</style>
+<section id="v-caso" hidden>
+  <div class="topo-caso"><a href="#inicio" class="voltar">← Clientes</a><span class="salvo" id="salvo" role="status"></span></div>
+  <p class="aviso" id="exBanner" hidden>Cliente fictícia de exemplo: nada do que você mudar aqui fica salvo.</p>
+  <div class="caso-cab">
+    <div><input id="cNome" class="nomeIn" type="text" aria-label="Nome da cliente" autocomplete="off"><p class="mute" id="cMeta"></p></div>
+    <div class="cCombo" id="cCombo"></div>
+  </div>
+  <div class="abas2" role="tablist" aria-label="Ficha da cliente">
+    <button type="button" role="tab" id="t-respostas" data-aba="respostas" aria-selected="true" aria-controls="aba-respostas">Respostas</button>
+    <button type="button" role="tab" id="t-mapa" data-aba="mapa" aria-selected="false" aria-controls="aba-mapa">Gráfico e mapa</button>
+    <button type="button" role="tab" id="t-ia" data-aba="ia" aria-selected="false" aria-controls="aba-ia">Estudo com IA</button>
+    <button type="button" role="tab" id="t-notas" data-aba="notas" aria-selected="false" aria-controls="aba-notas">Anotações</button>
+  </div>
+
+  <div class="aba" id="aba-respostas" role="tabpanel" aria-labelledby="t-respostas">
+    <div class="barra"><p class="mute">As respostas da cliente, com a identidade do Mapa da Imagem.</p><div class="acoes"><button type="button" class="btn" id="copiarResp">Copiar texto</button><button type="button" class="btn pri" id="pdfResp" hidden>Baixar PDF das respostas</button></div></div>
+    <p class="mute status" id="stResp" role="status"></p>
+    <article class="papel" id="papelResp"></article>
+  </div>
+
+  <div class="aba" id="aba-mapa" role="tabpanel" aria-labelledby="t-mapa" hidden>
+    <div class="mapa-grade">
+      <div class="card">
+        <h2>Gráfico</h2>
+        <p class="mute">Lance as porcentagens dos traços de caráter. A soma precisa dar 100%.</p>
+        <div id="percs"></div>
+        <div class="soma"><span id="soma">Soma: 0%</span><button type="button" class="btn mini" id="ajustar" hidden>Ajustar para 100%</button></div>
+        <div id="eco"></div>
+        <div class="previa" id="previa"></div>
+        <label class="f" for="obs"><span class="q">Observações da Polly <span class="mute">(aparecem no mapa)</span></span><textarea id="obs"></textarea></label>
+        <label class="ck2" for="incAnam"><input type="checkbox" id="incAnam" checked><span>Levar para o mapa a maior dificuldade e como a cliente quer ser percebida</span></label>
+      </div>
+      <div>
+        <div class="barra"><p class="mute">O mapa se monta sozinho quando a soma chega a 100%.</p><div class="acoes"><button type="button" class="btn" id="copiarMapa">Copiar texto</button><a class="btn" id="zapCli" href="https://wa.me/" target="_blank" rel="noopener" hidden>Conversa com a cliente</a><button type="button" class="btn pri" id="pdfMapa" hidden>Baixar PDF do mapa</button></div></div>
+        <p class="mute status" id="stMapa" role="status"></p>
+        <textarea id="copiaBox" aria-label="Texto para copiar" hidden></textarea>
+        <article class="papel" id="papel"></article>
+      </div>
+    </div>
+  </div>
+
+  <div class="aba" id="aba-ia" role="tabpanel" aria-labelledby="t-ia" hidden>
+    <div class="grade">
+      <div class="card">
+        <h2>Estudo do caso</h2>
+        <p class="mute">A IA lê as respostas, as frases marcadas, o gráfico e as suas anotações, e explica cada conclusão com base no livro: o que a cliente disse, o que a autora ensina e por que um leva ao outro.</p>
+        <div class="faixa" id="iaIndisp" hidden>A IA aparece quando o painel é aberto no Claude por uma conta com acesso (a do Tiago, ou a sua convidada como editora) e quando você permite o uso.</div>
+        <div class="linha"><button type="button" class="btn pri" id="iaGerar">Gerar estudo completo</button><button type="button" class="btn" id="iaParar" hidden>Parar</button></div>
+        <p class="mute" id="iaInfo" role="status" style="margin:10px 0 0"></p>
+        <div class="ia-texto" id="iaSaida" hidden></div>
+        <h3>Perguntar sobre este caso</h3>
+        <textarea id="iaPergunta" aria-label="Pergunta para a IA" placeholder="Ex.: O que nas respostas dela indica a ferida da injustiça? Que peças você sugere para começar?"></textarea>
+        <div class="linha"><button type="button" class="btn pri" id="iaPerguntar">Perguntar à IA</button></div>
+      </div>
+      <div class="card hist">
+        <h2>Histórico de estudos</h2>
+        <p class="mute">Tudo o que a IA escreveu sobre esta cliente fica guardado aqui.</p>
+        <div id="iaLista"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="aba" id="aba-notas" role="tabpanel" aria-labelledby="t-notas" hidden>
+    <div class="card">
+      <h2>Anotações de estudo</h2>
+      <p class="mute">Suas observações sobre o caso, das sessões e da leitura corporal. Elas também vão para a IA como contexto.</p>
+      <textarea id="notas" class="notas" aria-label="Anotações de estudo"></textarea>
+    </div>
+  </div>
+
+  <div class="excluir">
+    <button type="button" class="btn perigo" id="excluir">Excluir cliente</button>
+    <span id="confExc" hidden>Excluir a ficha e o histórico de estudos de vez? <button type="button" class="btn perigo mini" id="simExc">Sim, excluir</button> <button type="button" class="btn mini" id="naoExc">Cancelar</button></span>
+  </div>
+</section>
+
+<style>
+.papel{--mc:#4a1530;background:#fff;color:#2b1420;max-width:880px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgb(40 10 25 / .14);font:16px/1.6 Jost,'Helvetica Neue',Arial,sans-serif}
+.papel.pdf{width:820px;max-width:none;border-radius:0;box-shadow:none}
+.bl{padding:32px clamp(18px,4.5vw,52px);border-top:1px solid #efdfcf}
+.bl.cont{border-top:0;padding-top:4px}
+.bl h3{font:600 38px/1.05 'Cormorant Garamond',Georgia,serif;color:var(--mc);margin:0 0 6px}
+.bl h4{font-size:17px;font-weight:600;margin:22px 0 8px;color:#2b1420}
+.bl p{margin:0 0 10px}
+.lead{color:#6e5562;margin:0 0 18px!important;font:italic 500 21px/1.4 'Cormorant Garamond',Georgia,serif}
+.capa{background:var(--mc);color:#fff;border:0;position:relative;overflow:hidden}
+.orn-c{position:absolute;right:-60px;bottom:-70px;width:320px;height:320px;color:#e8cf9f;opacity:.2}
+.capa .pm{font:400 44px/1 'Pinyon Script',cursive;color:#e8cf9f;margin:0;position:relative}
+.capa .pp{color:#f1dbe2;font-size:14px;margin:6px 0 0;position:relative}
+.capa .pt{font:500 clamp(48px,7vw,68px)/1 'Cormorant Garamond',Georgia,serif;margin:22px 0 10px;color:#fff;position:relative}
+.capa .pn{font-size:22px;font-weight:500;margin:0;position:relative}
+.capa .pd{color:#f3dde4;margin:2px 0 22px;position:relative}
+.capa .pc{display:inline-block;background:linear-gradient(135deg,#f3e2bd,#c7a165);color:#2f0a1b;font-weight:500;border-radius:999px;padding:9px 20px;margin:0;position:relative}
+.br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid #f3e4e8}
+.bt b{font-size:16px;font-weight:600}
+.bt span{color:#6e5562;font-size:14px}
+.bv{font:600 30px/1 'Cormorant Garamond',Georgia,serif;text-align:right;align-self:center}
+.bb{grid-column:1/-1;height:14px;background:#f6ecef;border-radius:99px;overflow:hidden}
+.bb i{display:block;height:100%;border-radius:99px}
+.btag{grid-column:1/-1;font-size:13px;color:#6e5562;font-weight:500}
+.br.fora .bb i{opacity:.35}
+.br.fora .bv{color:#a08b95}
+.combo{font:600 clamp(32px,5vw,46px)/1.08 'Cormorant Garamond',Georgia,serif;margin:2px 0 18px!important}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.ce{background:var(--t);border-radius:16px;padding:20px}
+.cp{font-size:14px;font-weight:600;color:var(--c);margin:0!important}
+.ce h4{font:600 32px/1.05 'Cormorant Garamond',Georgia,serif;margin:4px 0 4px;color:var(--c)}
+.cm{font-size:14px;color:#6e5562;margin:0 0 12px!important}
+.cs{font-weight:600;margin:14px 0 6px!important;font-size:15px}
+.papel ul{list-style:none;margin:0;padding:0}
+.papel li{position:relative;padding-left:18px;margin:6px 0}
+.papel li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--c,var(--mc))}
+.arm{margin-top:16px;border:1.5px solid #ead0d7;border-radius:16px;padding:18px 20px}
+.arm p:last-child{margin:6px 0 0}
+.outros{color:#6e5562;margin:14px 0 0!important}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 30px}
+.dg h4{color:var(--c);margin-top:6px}
+.cita{background:#fbeef1;border-radius:14px;padding:14px 18px;margin:12px 0!important}
+.papel .passos li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:0;margin:0 0 12px;align-items:start}
+.papel .passos li::before{display:none}
+.passos b{width:30px;height:30px;border-radius:50%;background:var(--mc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.obj{background:#fbeef1;border-radius:14px;padding:14px 18px;margin:6px 0 0!important}
+.frases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.frases p{margin:0;background:var(--t);color:var(--c);border-radius:14px;padding:18px 20px;font:italic 500 25px/1.25 'Cormorant Garamond',Georgia,serif}
+.cores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.cor{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;border:1px solid #f0dfe4;border-radius:18px;padding:16px}
+.cor i{width:72px;height:72px;border-radius:50%;box-shadow:inset 0 -8px 16px rgb(0 0 0 / .12),0 6px 14px rgb(0 0 0 / .08)}
+.cor b{display:block;font:600 26px/1.1 'Cormorant Garamond',Georgia,serif}
+.cor span{display:block;font-size:14px;color:#6e5562}
+.cor p{margin:6px 0 0!important;font-size:15px}
+.rodape{background:#fbeef1;color:#6e5562;font-size:14px;border:0}
+.rodape b{color:var(--mc)}
+.resp dl{margin:0;display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px 22px}
+.resp dt{color:#6e5562;font-size:14px;padding-top:2px}
+.resp dd{margin:0}
+@media (max-width:600px){.resp dl{grid-template-columns:minmax(0,1fr);gap:2px}.resp dd{margin-bottom:10px}}
+.cap-t{display:flex;align-items:center;gap:12px}
+.cap-t i{width:14px;height:14px;border-radius:50%;flex:none}
+.pp-l{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:10px 0;border-bottom:1px solid #f3e4e8}
+.dots{display:inline-flex;gap:4px}
+.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--c)}
+.dots i.on{background:var(--c)}
+.papel table{border-collapse:collapse;width:100%;font-size:15px}
+.papel th,.papel td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid #f0dde3;vertical-align:top}
+.papel th{font-size:14px;color:#6e5562;font-weight:500}
+.parb{padding:16px 0;border-top:1px solid #f3e4e8}
+.parb h4{margin:0 0 8px}
+.parb p{margin:0 0 6px}
+.sec-links{display:flex;gap:6px 16px;padding:14px clamp(18px,4.5vw,52px);border-top:1px solid #efdfcf;white-space:nowrap}
+.sec-links a{flex:none;color:var(--mc);font-weight:500;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.conceitos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.conceitos div{background:#fbf4f6;border-radius:14px;padding:16px 18px}
+.conceitos b{display:block;font:600 24px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--mc);margin-bottom:4px}
+.fer{border-top:1px solid #f3e4e8;padding-top:18px;margin-top:22px}
+.fer h4{font:600 30px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--c);margin:0 0 2px}
+.fer .meta{color:#6e5562;font-size:14px;margin:0 0 10px!important}
+</style>
+<section id="v-livro" hidden><article class="papel" id="livro"></article></section>
+<section id="v-regras" hidden><article class="papel" id="regras"></article></section>
+</main>
+
+<script>
+{
+const S = __SCHEMA__;
+__CONTEUDO__
+__LIVRO__
+const ORDEM = ['R', 'A', 'T', 'H', 'I'];
+const PAPEL = { predominante: 'Estilo predominante', secundario: 'Estilo secundário', apoio: 'Estilo de apoio', leve: 'Influência leve', armadura: 'Participa da combinação', fora: 'Não entra na combinação: abaixo de 15%' };
+const ROSA = '<svg class="orn-c" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="70" stroke-dasharray="2 5"/><path d="M141.2 58.8 L112.3 100 L141.2 141.2 L100 112.3 L58.8 141.2 L87.7 100 L58.8 58.8 L100 87.7 Z"/><path d="M100 6 L114 86 L194 100 L114 114 L100 194 L86 114 L6 100 L86 86 Z"/></g><g fill="currentColor"><path d="M100 6 L86 86 L100 100 Z M194 100 L114 86 L100 100 Z M100 194 L114 114 L100 100 Z M6 100 L86 114 L100 100 Z"/><circle cx="100" cy="100" r="4"/></g></svg>';
+const CAPS = Object.fromEntries(S.capitulos.map(c => [c.t, c]));
+const CAPITULOS = [
+  { t: 'Você', ks: ['nome', 'nascimento', 'whats', 'email', 'insta', 'cidade', 'profissao'] },
+  { t: 'Sua rotina', ks: ['rotina', 'ambientes', 'tempo'] },
+  { t: 'Sua imagem', ks: ['satisfacao', 'armario', 'dificuldade', 'percebida', 'estilo'] },
+  { t: 'Seu guarda-roupa', ks: ['coresUsa', 'coresEvita', 'pecasAma', 'pecasNao', 'valorizar', 'disfarcar', 'compras', 'influencia'] },
+  { t: 'Suas percepções', ks: ['percepcoes'] },
+  { t: 'Seus desejos', ks: ['objetivo', 'momento', 'extra'] }
+];
+const EXEMPLO = { id: 'exemplo', ex: true, nome: 'Ana Ribeiro', criado: '2026-12-18', obs: '', inc: true, notas: 'Primeira conversa: falou rápido, riu de nervoso ao falar do corpo. Usou preto da cabeça aos pés.',
+  perc: { R: 24, A: 28, T: 16, H: 12, I: 20 },
+  resp: { nome: 'Ana Ribeiro', nascimento: '12/03/1988', profissao: 'Analista financeira', cidade: 'Diadema',
+    rotina: ['Trabalho fora, ambiente formal'], ambientes: ['Reuniões e escritório', 'Eventos e festas'], tempo: 'De 10 a 30 minutos',
+    satisfacao: 'Insatisfeita', armario: ['Tenho muita coisa, mas uso pouco', 'Repito sempre os mesmos looks'],
+    dificuldade: 'Sinto que nada fica bom em mim e acabo sempre de preto, mesmo querendo usar cor.',
+    percebida: ['Elegante', 'Confiante', 'Acessível'], estilo: 'básico, discreto, prático',
+    coresUsa: 'preto, cinza e bege', coresEvita: 'vermelho e amarelo', pecasAma: 'calça preta de alfaiataria e cardigã', pecasNao: 'vestido justo e estampas grandes',
+    valorizar: 'olhos e cabelo', disfarcar: 'barriga', compras: ['Por impulso, quando bate vontade'], influencia: ['Amigas'],
+    percepcoes: { R1: 4, H1: 2, A1: 5, I1: 3, T1: 2, A2: 5, R2: 4, T2: 3, I2: 3, H2: 3, I3: 2, T3: 4, H3: 2, R3: 5, A3: 4 },
+    objetivo: 'Quero me sentir bonita sem parecer outra pessoa.', momento: 'Assumi uma coordenação no trabalho', lgpd: true } };
+
+const KEY = 'mapa-polly-clientes-v1', KEY_AN = 'mapa-polly-analises-v1', KEY_ATUAL = 'mapa-polly-atual-v1';
+const CAMPOS = S.etapas.flatMap(e => e.campos);
+const campoDe = k => CAMPOS.find(c => c.k === k);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+const fmt = n => (Math.round((+n || 0) * 10) / 10).toLocaleString('pt-BR') + '%';
+const li = arr => arr.map(x => `<li>${esc(x)}</li>`).join('');
+const listaBR = arr => arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' e ' + arr[arr.length - 1];
+const hojeISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const dataBR = iso => { const [a, m, d] = String(iso || '').split('-'); return d ? `${d}/${m}/${a}` : ''; };
+const hojeExtenso = () => new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+const quando = ms => new Date(ms).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const novoId = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const copia = o => JSON.parse(JSON.stringify(o ?? {}));
+const letra = nome => { const l = norm(nome).charAt(0).toUpperCase(); return /[A-Z]/.test(l) ? l : '#'; };
+function idade(nasc) {
+  const m = String(nasc || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); if (!m) return null;
+  const h = new Date(); let i = h.getFullYear() - +m[3];
+  if (h.getMonth() + 1 < +m[2] || (h.getMonth() + 1 === +m[2] && h.getDate() < +m[1])) i--;
+  return i > 0 && i < 120 ? i : null;
+}
+
+// ================= lógica do mapa =================
+function analisar(p) {
+  const v = k => Math.max(0, +p?.[k] || 0);
+  const vals = Object.fromEntries(ORDEM.map(k => [k, v(k)]));
+  const soma = ORDEM.reduce((s, k) => s + vals[k], 0);
+  const tAtiva = vals.T >= 15;
+  const rank = ORDEM.filter(k => k !== 'T' || tAtiva).sort((a, b) => vals[b] - vals[a] || ORDEM.indexOf(a) - ORDEM.indexOf(b));
+  const pred = rank[0];
+  const sec = rank[1] && vals[rank[1]] > 0 ? rank[1] : null;
+  const par = sec ? [pred, sec].sort((a, b) => ORDEM.indexOf(a) - ORDEM.indexOf(b)).join('') : null;
+  const papel = {};
+  for (const k of ORDEM) {
+    if (k === 'T' && !tAtiva) papel[k] = 'fora';
+    else if (k === pred) papel[k] = 'predominante';
+    else if (k === sec) papel[k] = 'secundario';
+    else if (k === 'T') papel[k] = 'armadura';
+    else papel[k] = vals[k] >= 15 ? 'apoio' : 'leve';
+  }
+  let lado = null;
+  if (tAtiva) { const d = (vals.R + vals.A) - (vals.H + vals.I); lado = Math.abs(d) <= 5 ? 'transita' : d > 0 ? 'primarios' : 'secundarios'; }
+  return { v: vals, soma, tAtiva, rank, pred, sec, par, papel, lado, ok: Math.abs(soma - 100) < 0.05,
+    tNoPar: tAtiva && (pred === 'T' || sec === 'T'), empate12: !!sec && vals[pred] === vals[sec], empate23: !!sec && !!rank[2] && vals[rank[2]] === vals[sec] };
+}
+function arred(obj) {
+  const soma = ORDEM.reduce((s, k) => s + (obj[k] || 0), 0);
+  if (!soma) return null;
+  const base = ORDEM.map(k => { const x = (obj[k] || 0) * 100 / soma; return { k, n: Math.floor(x), r: x - Math.floor(x) }; });
+  let falta = 100 - base.reduce((s, b) => s + b.n, 0);
+  [...base].sort((a, b) => b.r - a.r || ORDEM.indexOf(a.k) - ORDEM.indexOf(b.k)).forEach(b => { if (falta > 0) { b.n++; falta--; } });
+  return Object.fromEntries(base.map(b => [b.k, b.n]));
+}
+function eco(resp) {
+  const r = resp?.percepcoes; if (!r) return null;
+  const s = { R: 0, A: 0, T: 0, H: 0, I: 0 }; let n = 0;
+  for (const f of S.frases) if (r[f.k] >= 1 && r[f.k] <= 5) { s[f.f] += r[f.k] - 1; n++; }
+  return n >= 10 ? arred(s) : null;
+}
+function importar(txt) {
+  const porLabel = Object.fromEntries(CAMPOS.map(c => [norm(c.label), c]));
+  const r = {}; let achou = 0;
+  for (let ln of String(txt || '').split(/\r?\n/)) {
+    ln = ln.replace(/^\[[^\]]*\]\s*[^:]{1,80}:\s(?=\*)/, '').trim();
+    const m = ln.match(/^\*?\s*([^*:]{2,60}?)\s*:\s*\*?\s*(.*)$/); if (!m) continue;
+    const c = porLabel[norm(m[1])]; if (!c) continue;
+    const val = m[2].trim(); achou++;
+    if (c.tipo === 'multi') r[c.k] = val.split(';').map(s => s.trim()).filter(Boolean);
+    else if (c.tipo === 'escala') { const d = val.match(/[1-5-]/g) || []; const o = {}; S.frases.forEach((f, i) => { const n = +d[i]; if (n >= 1 && n <= 5) o[f.k] = n; }); r.percepcoes = o; }
+    else if (c.tipo === 'check') r[c.k] = /^sim/i.test(val);
+    else r[c.k] = val;
+  }
+  return achou ? r : null;
+}
+const nomeCombo = a => a.sec ? `${E[a.pred].estilo} + ${E[a.sec].estilo}` : E[a.pred].estilo;
+const linhaArmadura = a => a.tAtiva ? `A Mulher Armadura (${fmt(a.v.T)}) participa e ${LADO[a.lado].frase}.` : `A Mulher Armadura (${fmt(a.v.T)}) não entra: o traço Psicopata participa a partir de 15%.`;
+function waCliente(c) {
+  let d = String(c?.resp?.whats || '').replace(/\D/g, '');
+  if (d.length === 10 || d.length === 11) d = '55' + d;
+  return d.length >= 12 ? 'https://wa.me/' + d : '';
+}
+function valorResp(c, k) {
+  const campo = campoDe(k), v = (c.resp || {})[k];
+  if (campo?.tipo === 'check') return v ? 'Sim' : '';
+  return Array.isArray(v) ? v.join('; ') : String(v ?? '').trim();
+}
+
+// ================= armazenamento =================
+const Store = { modo: 'local', clientes: [] };
+let db = null, sample = null, dl = null, conectado = false, conectando = true;
+setTimeout(() => { if (conectando) { conectando = false; if (!$('v-inicio').hidden) renderLista(); } }, 8000);
+const sujo = new Set(), fila = {};
+function lerLocal() { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+function gravarLocal() { try { localStorage.setItem(KEY, JSON.stringify(Store.clientes.filter(c => !c.ex))); } catch (e) {} }
+function lerAnLocal() { try { return JSON.parse(localStorage.getItem(KEY_AN) || '{}') || {}; } catch (e) { return {}; } }
+function gravarAnLocal(o) { try { localStorage.setItem(KEY_AN, JSON.stringify(o)); } catch (e) {} }
+const corpo = c => { const { id, ex, ...resto } = c; return copia(resto); };
+function modoVisual(txt, nuvem) { $('modoTxt').textContent = txt; $('modo').classList.toggle('nuvem', !!nuvem); }
+function faixa(txt) { $('faixa').hidden = !txt; $('faixa').textContent = txt || ''; }
+function marcaSalvo(txt) { $('salvo').textContent = txt; }
+
+Store.clientes = lerLocal();
+
+async function iniciarArmazenamento() {
+  let user = null;
+  try { [db, user] = await Promise.all([window.claude?.use?.('db') ?? null, window.claude?.use?.('user') ?? null]); } catch (e) { db = null; }
+  conectando = false;
+  if (!db) { modoVisual('Modo local', false); faixa('Modo local: as clientes ficam salvas só neste aparelho. Para usar o banco de dados e a IA, abra o painel entrando no Claude com a conta do Tiago, ou com a sua conta convidada como editora.'); aoMudarClientes(); return; }
+  let pode = true;
+  try { if (user && (await user.canEdit()) === false) pode = false; } catch (e) {}
+  if (!pode) { db = null; modoVisual('Sem acesso ao banco', false); faixa('Esta conta não tem acesso de editora ao painel. Peça ao Tiago para convidar o seu e-mail como Editora no botão Compartilhar. Enquanto isso, as clientes ficam só neste aparelho.'); aoMudarClientes(); return; }
+  modoVisual('Conectando ao banco…', false);
+  let recebeu = false;
+  const t = setTimeout(() => { if (!recebeu) faixa('Ainda não consegui falar com o banco de dados. Confira a internet; o painel continua tentando sozinho.'); }, 10000);
+  db.collection('clientes').onSnapshot(snap => {
+    if (!snap.metadata.fromCache && !recebeu) { recebeu = true; clearTimeout(t); faixa(''); }
+    const antes = Store.modo === 'nuvem' ? Store.clientes : [];
+    const mapa = new Map(snap.docs.map(d => [d.id, { id: d.id, ...copia(d.data()) }]));
+    for (const id of sujo) { const loc = antes.find(x => x.id === id); if (loc) mapa.set(id, loc); }
+    Store.clientes = [...mapa.values()];
+    if (Store.modo !== 'nuvem') { Store.modo = 'nuvem'; conectado = true; modoVisual('Banco de dados conectado', true); }
+    verificarMigracao(); aoMudarClientes();
+  }, e => { clearTimeout(t); faixa('A conexão com o banco de dados caiu. Recarregue o painel para reconectar.'); modoVisual('Banco desconectado', false); });
+}
+
+function salvarCliente(c, imediato) {
+  if (!c || c.ex) return;
+  c.atualizado = Date.now();
+  if (Store.modo !== 'nuvem') { gravarLocal(); marcaSalvo('Salvo neste aparelho'); return; }
+  sujo.add(c.id);
+  const f = fila[c.id] ||= {};
+  clearTimeout(f.t); marcaSalvo('Salvando…');
+  f.t = setTimeout(() => escrever(c.id), imediato ? 0 : 700);
+}
+async function escrever(id) {
+  const f = fila[id] ||= {};
+  if (f.voo) { f.pend = true; return; }
+  const c = Store.clientes.find(x => x.id === id);
+  if (!c) { sujo.delete(id); return; }
+  f.voo = true;
+  try { await db.doc('clientes/' + id).set(corpo(c)); marcaSalvo('Salvo no banco de dados'); }
+  catch (e) { marcaSalvo(e && e.code === 'quota_exceeded' ? 'O banco de dados está cheio: exclua fichas antigas para continuar salvando.' : 'Não consegui salvar agora; tento de novo na próxima alteração.'); }
+  finally { f.voo = false; if (f.pend) { f.pend = false; escrever(id); } else sujo.delete(id); }
+}
+async function excluirCliente(id) {
+  Store.clientes = Store.clientes.filter(c => c.id !== id);
+  if (Store.modo === 'nuvem') {
+    try {
+      const s = await db.collection('clientes/' + id + '/analises').get();
+      for (const d of s.docs) await db.doc('clientes/' + id + '/analises/' + d.id).delete();
+      await db.doc('clientes/' + id).delete();
+    } catch (e) { faixa('Não consegui excluir no banco de dados agora. Tente de novo.'); }
+  } else { gravarLocal(); const an = lerAnLocal(); delete an[id]; gravarAnLocal(an); }
+}
+function verificarMigracao() {
+  const locais = lerLocal().filter(l => !Store.clientes.some(c => c.id === l.id));
+  $('faixaMigrar').hidden = !locais.length;
+  if (locais.length) $('txtMigrar').textContent = `Encontrei ${locais.length} cliente(s) salvas só neste aparelho.`;
+}
+$('migrar').addEventListener('click', async () => {
+  const b = $('migrar'); b.disabled = true;
+  const locais = lerLocal().filter(l => !Store.clientes.some(c => c.id === l.id)), an = lerAnLocal();
+  try {
+    for (const l of locais) {
+      await db.doc('clientes/' + l.id).set(corpo(l));
+      for (const a of an[l.id] || []) { const { id: aid, ...resto } = a; await db.doc('clientes/' + l.id + '/analises/' + (aid || novoId())).set(copia(resto)); }
+    }
+    try { localStorage.removeItem(KEY); localStorage.removeItem(KEY_AN); } catch (e) {}
+    $('faixaMigrar').hidden = true;
+  } catch (e) { $('txtMigrar').textContent = 'Não consegui levar todas agora. Tente de novo.'; }
+  finally { b.disabled = false; }
+});
+
+// ================= estado e navegação =================
+let st = { atual: null, aba: 'respostas', ex: null };
+try { st.atual = localStorage.getItem(KEY_ATUAL) || null; } catch (e) {}
+function atual() {
+  if (st.atual === 'exemplo') { if (!st.ex) st.ex = copia(EXEMPLO); return st.ex; }
+  return Store.clientes.find(c => c.id === st.atual) || null;
+}
+function ir(v) { if (location.hash === '#' + v) rota(); else location.hash = v; }
+function abrirCaso(id, aba) {
+  st.atual = id; st.aba = aba || 'respostas';
+  if (id === 'exemplo') { st.ex = null; anExemplo = []; }
+  try { localStorage.setItem(KEY_ATUAL, id); } catch (e) {}
+  ir('caso');
+}
+function aoMudarClientes() {
+  const v = location.hash.slice(1) || 'inicio';
+  if (v === 'inicio') renderLista();
+  if (v === 'caso') { if (!atual()) { if (Store.modo === 'nuvem') ir('inicio'); } else renderCabecalho(); }
+}
+function rota() {
+  let h = location.hash.slice(1) || 'inicio';
+  if (!['inicio', 'caso', 'livro', 'regras'].includes(h)) h = 'inicio';
+  if (h === 'caso' && !atual()) h = 'inicio';
+  for (const v of ['inicio', 'caso', 'livro', 'regras']) $('v-' + v).hidden = v !== h;
+  $('a-inicio').classList.toggle('on', h === 'inicio' || h === 'caso');
+  $('a-livro').classList.toggle('on', h === 'livro');
+  $('a-regras').classList.toggle('on', h === 'regras');
+  if (h !== 'caso') pararOuvirAnalises();
+  if (h === 'inicio') renderLista();
+  if (h === 'caso') renderCaso();
+  if (h === 'livro') renderLivro();
+  if (h === 'regras') renderRegras();
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', rota);
+
+// ================= lista de clientes =================
+function comboCurto(c) {
+  const a = c.perc ? analisar(c.perc) : null;
+  if (!a || !a.ok) return 'Sem gráfico ainda';
+  return a.sec ? `${E[a.pred].curto} + ${E[a.sec].curto}` : E[a.pred].curto;
+}
+function item(c) {
+  const a = c.perc ? analisar(c.perc) : null, ok = a && a.ok;
+  const pts = ok ? `<span class="pontinhos">${[a.pred, a.sec].filter(Boolean).map(k => `<i style="background:${E[k].cor}"></i>`).join('')}</span>` : '';
+  return `<li><div><span class="nm">${esc(c.nome || 'Sem nome')}${c.ex ? '<span class="tag">Exemplo</span>' : ''}</span><span class="cb">${pts}<span>${esc(comboCurto(c))}</span>${c.criado ? `<span>· ${dataBR(c.criado)}</span>` : ''}</span></div><div class="linha" style="margin:0"><button type="button" class="btn mini" data-abrir="${esc(c.id)}">Abrir ficha</button>${ok ? `<button type="button" class="btn mini pri" data-mapa="${esc(c.id)}">Mapa</button>` : ''}</div></li>`;
+}
+function renderLista() {
+  const q = norm($('busca').value);
+  const todos = Store.clientes.filter(c => !c.ex);
+  const lista = todos.filter(c => !q || norm(c.nome).includes(q)).sort((a, b) => String(a.nome || '').localeCompare(String(b.nome || ''), 'pt-BR', { sensitivity: 'base' }));
+  $('contagem').textContent = todos.length ? `${todos.length} cliente${todos.length > 1 ? 's' : ''}` : '';
+  const grupos = new Map();
+  for (const c of lista) { const l = letra(c.nome); if (!grupos.has(l)) grupos.set(l, []); grupos.get(l).push(c); }
+  $('letras').innerHTML = grupos.size > 1 ? [...grupos.keys()].map(l => `<button type="button" data-letra="${l}" aria-label="Ir para a letra ${l}">${l}</button>`).join('') : '';
+  if (!todos.length) $('lista').innerHTML = `<p class="vazio">${conectando ? 'Carregando clientes…' : 'Nenhuma cliente ainda. Importe as primeiras respostas ao lado, ou abra o exemplo abaixo para ver como fica.'}</p>`;
+  else if (!lista.length) $('lista').innerHTML = '<p class="vazio">Nenhuma cliente com esse nome.</p>';
+  else $('lista').innerHTML = [...grupos].map(([l, cs]) => `<div id="g-${l}"><h3 class="letra">${l}</h3><ul class="lista">${cs.map(item).join('')}</ul></div>`).join('');
+  $('exLista').innerHTML = item(EXEMPLO);
+}
+$('busca').addEventListener('input', renderLista);
+$('letras').addEventListener('click', e => { const b = e.target.closest('[data-letra]'); if (b) $('g-' + b.dataset.letra)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+function cliqueLista(e) {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.abrir) abrirCaso(b.dataset.abrir, 'respostas');
+  if (b.dataset.mapa) abrirCaso(b.dataset.mapa, 'mapa');
+}
+$('lista').addEventListener('click', cliqueLista);
+$('exLista').addEventListener('click', cliqueLista);
+
+let pendenteNova = null;
+function tentarCriar(nome, resp) {
+  const dup = Store.clientes.find(c => norm(c.nome) === norm(nome));
+  if (dup) { pendenteNova = { nome, resp, dup: dup.id }; $('dupTxt').textContent = `Já existe uma ficha de ${dup.nome}.`; $('dupBox').hidden = false; return; }
+  criarCliente(nome, resp);
+}
+function criarCliente(nome, resp) {
+  const c = { id: novoId(), nome, criado: hojeISO(), resp: resp || {}, perc: null, obs: '', inc: true, notas: '', atualizado: Date.now() };
+  Store.clientes.push(c); salvarCliente(c, true);
+  $('cola').value = ''; $('dupBox').hidden = true; pendenteNova = null;
+  abrirCaso(c.id, 'respostas');
+}
+$('importar').addEventListener('click', () => {
+  const r = importar($('cola').value);
+  if (!r) { $('erroCola').textContent = 'Não encontrei as respostas nesse texto. Cole a mensagem inteira, do jeito que chegou no WhatsApp.'; return; }
+  if (!r.nome) { $('erroCola').textContent = 'Encontrei respostas, mas não o nome da cliente. Confira se a mensagem foi colada inteira.'; return; }
+  $('erroCola').textContent = ''; tentarCriar(r.nome, r);
+});
+$('sem').addEventListener('click', () => { $('semBox').hidden = false; $('semNome').focus(); });
+$('criarSem').addEventListener('click', () => {
+  const n = $('semNome').value.trim();
+  if (!n) { $('erroCola').textContent = 'Escreva o nome da cliente.'; return; }
+  $('erroCola').textContent = ''; $('semNome').value = ''; $('semBox').hidden = true; tentarCriar(n, { nome: n });
+});
+$('dupAbrir').addEventListener('click', () => { const id = pendenteNova?.dup; $('dupBox').hidden = true; pendenteNova = null; if (id) abrirCaso(id, 'respostas'); });
+$('dupNova').addEventListener('click', () => { if (pendenteNova) criarCliente(pendenteNova.nome, pendenteNova.resp); });
+
+$('bkCopiar').addEventListener('click', async () => {
+  const t = JSON.stringify({ app: 'mapa-da-imagem', v: 2, clientes: Store.clientes.filter(c => !c.ex) });
+  $('bkTexto').value = t;
+  try { await navigator.clipboard.writeText(t); $('bkStatus').textContent = 'Backup copiado.'; }
+  catch (e) { $('bkTexto').select(); $('bkStatus').textContent = 'O backup está no campo acima, selecionado: é só copiar.'; }
+});
+$('bkRestaurar').addEventListener('click', () => {
+  try {
+    const d = JSON.parse($('bkTexto').value), lista = Array.isArray(d) ? d : d.clientes;
+    if (!Array.isArray(lista)) throw new Error('formato');
+    let n = 0;
+    for (const c of lista) if (c && c.id && !Store.clientes.some(x => x.id === c.id)) { Store.clientes.push(c); salvarCliente(c, true); n++; }
+    renderLista(); $('bkStatus').textContent = n ? `${n} cliente(s) restaurada(s).` : 'Essas clientes já estavam aqui.';
+  } catch (e) { $('bkStatus').textContent = 'Esse texto não parece um backup do Mapa da Imagem.'; }
+});
+
+// ================= ficha do caso =================
+function renderCabecalho() {
+  const c = atual(); if (!c) return;
+  const R = c.resp || {}, id = idade(R.nascimento);
+  $('cMeta').textContent = [id ? `${id} anos` : '', R.profissao, R.cidade, c.criado ? `ficha criada em ${dataBR(c.criado)}` : ''].filter(Boolean).join(' · ');
+  const a = c.perc ? analisar(c.perc) : null;
+  $('cCombo').innerHTML = a && a.ok ? [a.pred, a.sec].filter(Boolean).map(k => `<span class="chip"><i style="background:${E[k].cor}"></i>${E[k].estilo} · ${fmt(a.v[k])}</span>`).join('') : '<span class="chip">Gráfico ainda não lançado</span>';
+}
+function renderCaso() {
+  const c = atual(); if (!c) return;
+  $('exBanner').hidden = !c.ex; $('excluir').hidden = !!c.ex; $('confExc').hidden = true;
+  $('cNome').value = c.nome || ''; marcaSalvo('');
+  renderCabecalho(); mostrarAba(st.aba || 'respostas');
+}
+function mostrarAba(aba) {
+  st.aba = aba;
+  for (const a of ['respostas', 'mapa', 'ia', 'notas']) { $('aba-' + a).hidden = a !== aba; $('t-' + a).setAttribute('aria-selected', a === aba); }
+  const c = atual(); if (!c) return;
+  if (aba === 'respostas') { $('papelResp').innerHTML = respostasHTML(c); $('stResp').textContent = ''; }
+  if (aba === 'mapa') renderAbaMapa(c);
+  if (aba === 'ia') { ouvirAnalises(c.id); atualizarIA(); }
+  if (aba === 'notas') $('notas').value = c.notas || '';
+}
+document.querySelector('.abas2').addEventListener('click', e => { const b = e.target.closest('[data-aba]'); if (b) mostrarAba(b.dataset.aba); });
+$('cNome').addEventListener('input', () => { const c = atual(); c.nome = $('cNome').value; salvarCliente(c); });
+$('notas').addEventListener('input', () => { const c = atual(); c.notas = $('notas').value; salvarCliente(c); });
+$('excluir').addEventListener('click', () => { $('confExc').hidden = false; });
+$('naoExc').addEventListener('click', () => { $('confExc').hidden = true; });
+$('simExc').addEventListener('click', async () => { const id = st.atual; st.atual = null; await excluirCliente(id); ir('inicio'); });
+
+// ---- respostas (papel e texto)
+function respostasHTML(c) {
+  const R = c.resp || {};
+  const temAlgo = CAMPOS.some(f => f.k !== 'nome' && f.k !== 'lgpd' && valorResp(c, f.k)) || Object.keys(R.percepcoes || {}).length;
+  const capa = `<section class="bl capa">${ROSA}<p class="pm">Polly Itacaramby</p><p class="pp">Terapeuta da Beleza</p><h2 class="pt">Mapa da Imagem</h2><p class="pn">${esc(c.nome || 'Cliente')}</p><p class="pd">Respostas${c.criado ? ` recebidas em ${dataBR(c.criado)}` : ''}</p></section>`;
+  if (!temAlgo) return capa + '<section class="bl"><p class="lead">Esta ficha foi criada sem respostas. Quando a cliente enviar a mensagem, crie uma nova ficha importando o texto.</p></section>';
+  const secoes = CAPITULOS.map(cap => {
+    const C = CAPS[cap.t];
+    if (cap.ks[0] === 'percepcoes') {
+      const p = R.percepcoes || {}; if (!Object.keys(p).length) return '';
+      return `<section class="bl resp" style="--c:${C.escuro}"><h3 class="cap-t" style="color:${C.escuro}"><i style="background:${C.acento}"></i>${cap.t}</h3><p class="lead">Quanto cada frase tem a ver com ela, de 1 (nada a ver) a 5 (totalmente).</p>${S.frases.map(f => `<div class="pp-l"><span>${esc(f.t)}</span><span class="dots" aria-label="${p[f.k] || 0} de 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= (p[f.k] || 0) ? 'on' : ''}"></i>`).join('')}</span></div>`).join('')}</section>`;
+    }
+    const linhas = cap.ks.map(k => { const v = valorResp(c, k); return v ? `<dt>${esc(campoDe(k)?.label || k)}</dt><dd>${esc(v)}</dd>` : ''; }).join('');
+    return linhas ? `<section class="bl resp"><h3 class="cap-t" style="color:${C.escuro}"><i style="background:${C.acento}"></i>${cap.t}</h3><dl>${linhas}</dl></section>` : '';
+  }).join('');
+  const rod = `<section class="bl rodape"><p><b>Polly Itacaramby</b> · Terapeuta da Beleza</p><p style="margin:0">${R.lgpd ? 'A cliente autorizou o uso destas respostas para o seu Mapa da Imagem, conforme a LGPD.' : 'Respostas confidenciais.'}</p></section>`;
+  return capa + secoes + rod;
+}
+function respostasTexto(c) {
+  const R = c.resp || {}, t = ['*MAPA DA IMAGEM · RESPOSTAS*', `*${c.nome || 'Cliente'}*`, ''];
+  for (const cap of CAPITULOS) {
+    if (cap.ks[0] === 'percepcoes') { const p = R.percepcoes || {}; if (Object.keys(p).length) { t.push(`*${cap.t}*`, ...S.frases.map(f => `• ${f.t} ${p[f.k] || '-'}/5`), ''); } continue; }
+    const linhas = cap.ks.map(k => { const v = valorResp(c, k); return v ? `${campoDe(k)?.label}: ${v}` : ''; }).filter(Boolean);
+    if (linhas.length) t.push(`*${cap.t}*`, ...linhas, '');
+  }
+  return t.join('\n').trim();
+}
+$('copiarResp').addEventListener('click', () => copiar(respostasTexto(atual()), $('stResp')));
+$('pdfResp').addEventListener('click', () => baixarPDF($('papelResp'), `Respostas do Mapa da Imagem - ${limparNome(atual().nome)}.pdf`, $('pdfResp'), $('stResp')));
+
+// ---- gráfico e mapa
+function renderAbaMapa(c) {
+  $('percs').innerHTML = ORDEM.map(k => {
+    const e = E[k], v = c.perc?.[k];
+    const val = v === undefined || v === null || v === '' ? '' : v;
+    return `<div class="pr" style="--c:${e.cor}"><label class="pl" for="p-${k}"><b><i class="dot"></i>${e.rotulo}</b><span>${e.traco} · ${e.estilo}</span></label><input type="number" id="p-${k}" data-k="${k}" min="0" max="100" step="1" inputmode="decimal" value="${val}" placeholder="0"><input type="range" id="r-${k}" data-k="${k}" min="0" max="100" step="1" value="${+val || 0}" aria-label="${e.rotulo}: porcentagem"></div>`;
+  }).join('');
+  $('obs').value = c.obs || ''; $('incAnam').checked = c.inc !== false;
+  const ec = eco(c.resp);
+  $('eco').innerHTML = ec ? `<div class="eco"><p><b>Eco das respostas</b> <span class="mute">· estimativa pelas frases marcadas; não substitui o gráfico</span></p><div class="ecob">${ORDEM.map(k => `<span>${E[k].rotulo}</span><span><i style="--c:${E[k].cor};width:${Math.max(2, ec[k])}%"></i></span><em>${ec[k]}%</em>`).join('')}</div><div class="linha"><button type="button" class="btn mini" id="usarEco">Usar como ponto de partida</button></div></div>` : '';
+  atualizarMapa();
+}
+function atualizarMapa() {
+  const c = atual(); if (!c) return;
+  const a = analisar(c.perc || {});
+  $('soma').textContent = `Soma: ${fmt(a.soma)}`;
+  $('soma').className = a.soma && !a.ok ? 'alerta' : '';
+  $('ajustar').hidden = !a.soma || a.ok;
+  $('previa').innerHTML = a.soma ? `<p class="mute">Combinação</p><p class="pv-c">${esc(nomeCombo(a))}</p><p class="mute">${esc(linhaArmadura(a))}</p>` : '<p class="mute">Lance as porcentagens para ver a combinação.</p>';
+  const w = waCliente(c); $('zapCli').hidden = !w; if (w) $('zapCli').href = w;
+  $('copiarMapa').disabled = !a.ok; $('pdfMapa').disabled = !a.ok;
+  if (a.ok) { $('papel').innerHTML = mapaHTML(c, a); $('papel').style.setProperty('--mc', E[a.pred].corEq.escuro); }
+  else { $('papel').style.removeProperty('--mc'); $('papel').innerHTML = `<div class="vazio-papel">${a.soma ? `A soma está em ${fmt(a.soma)}. Ajuste os valores para 100% e o mapa aparece aqui.` : 'Lance as porcentagens do gráfico e o Mapa da Imagem aparece aqui, já com as cores de equilíbrio da cliente.'}</div>`; }
+  renderCabecalho();
+}
+function definirPerc(obj) {
+  const c = atual();
+  c.perc = Object.fromEntries(ORDEM.map(k => [k, +obj[k] || 0]));
+  for (const k of ORDEM) { $('p-' + k).value = c.perc[k]; $('r-' + k).value = c.perc[k]; }
+  salvarCliente(c); atualizarMapa();
+}
+$('percs').addEventListener('input', e => {
+  const el = e.target, k = el.dataset.k; if (!k) return;
+  const c = atual();
+  const n = el.value === '' ? '' : Math.min(100, Math.max(0, parseFloat(String(el.value).replace(',', '.')) || 0));
+  c.perc = c.perc || {}; c.perc[k] = n === '' ? 0 : n;
+  if (el.type === 'range') $('p-' + k).value = n; else $('r-' + k).value = n || 0;
+  salvarCliente(c); atualizarMapa();
+});
+$('ajustar').addEventListener('click', () => { const r = arred(atual().perc || {}); if (r) definirPerc(r); });
+$('eco').addEventListener('click', e => { if (e.target.id === 'usarEco') { const r = eco(atual().resp); if (r) definirPerc(r); } });
+$('obs').addEventListener('input', () => { const c = atual(); c.obs = $('obs').value; salvarCliente(c); atualizarMapa(); });
+$('incAnam').addEventListener('change', () => { const c = atual(); c.inc = $('incAnam').checked; salvarCliente(c); atualizarMapa(); });
+$('copiarMapa').addEventListener('click', () => { const c = atual(); copiar(mapaTexto(c, analisar(c.perc || {})), $('stMapa'), $('copiaBox')); });
+$('pdfMapa').addEventListener('click', () => baixarPDF($('papel'), `Mapa da Imagem - ${limparNome(atual().nome)}.pdf`, $('pdfMapa'), $('stMapa')));
+
+function mapaHTML(c, a) {
+  const P = E[a.pred], X = a.sec ? E[a.sec] : null, par = a.par ? PARES[a.par] : null;
+  const R = c.resp || {}, usar = c.inc !== false, L = a.tAtiva ? LADO[a.lado] : null;
+  const maxV = Math.max(...ORDEM.map(k => a.v[k]), 1);
+  const capa = `<section class="bl capa">${ROSA}<p class="pm">Polly Itacaramby</p><p class="pp">Terapeuta da Beleza</p><h2 class="pt">Mapa da Imagem</h2><p class="pn">${esc(c.nome || 'Cliente')}</p><p class="pd">${hojeExtenso()}</p><p class="pc">${esc(nomeCombo(a))}</p></section>`;
+  const graf = `<section class="bl"><h3>O gráfico</h3><p class="lead">A porcentagem de cada traço de caráter e a ferida emocional ligada a ele.</p><div>${ORDEM.map(k => { const e = E[k]; return `<div class="br${a.papel[k] === 'fora' ? ' fora' : ''}"><div class="bt"><b>${e.rotulo}</b> <span>· ${e.traco} · ${e.estilo}</span></div><div class="bv">${fmt(a.v[k])}</div><div class="bb"><i style="width:${(a.v[k] / maxV * 100).toFixed(1)}%;background:${e.cor}"></i></div><div class="btag">${PAPEL[a.papel[k]]}</div></div>`; }).join('')}</div></section>`;
+  const card = (e, papel) => `<div class="ce" style="--c:${e.cor};--t:${e.tinta}"><p class="cp">${papel} · ${fmt(a.v[e.k])}</p><h4>${e.estilo}</h4><p class="cm">Ferida ${e.art} ${e.ferida.toLowerCase()} · Traço ${e.traco.toLowerCase()} · Máscara do ${e.mascara.toLowerCase()}</p><p>${esc(e.essencia)}</p><p class="cs">Como aparece no guarda-roupa</p><ul>${li(e.roupa.slice(0, 4))}</ul></div>`;
+  const resto = a.rank.filter(k => k !== a.pred && k !== a.sec && k !== 'T' && a.v[k] > 0).map(k => `${E[k].estilo} (${fmt(a.v[k])}) ${a.papel[k] === 'apoio' ? 'como apoio' : 'de forma leve'}`);
+  const notas = [];
+  if (a.empate12) notas.push('Os dois estilos da combinação estão empatados: os dois conduzem a imagem com a mesma força.');
+  if (a.empate23) notas.push(`A ${E[a.rank[2]].estilo} tem a mesma porcentagem da ${X.estilo} e também pesa bastante.`);
+  const arm = L ? `<div class="arm" style="--c:${E.T.cor}"><p class="cp">Mulher Armadura · ${fmt(a.v.T)} · ${L.titulo}</p><p>${esc(L.texto)}</p></div>` : `<p class="outros">A Mulher Armadura (${fmt(a.v.T)}) não entra na combinação: o traço Psicopata participa a partir de 15%.</p>`;
+  const combo = `<section class="bl"><h3>Combinação de estilos</h3><p class="lead">${X ? 'Os dois estilos que mais aparecem no gráfico e como cada um se mostra na sua imagem.' : 'O estilo que conduz a sua imagem e como ele se mostra.'}</p><p class="combo">${esc(nomeCombo(a))}</p><div class="duo">${card(P, X ? 'Predominante' : 'Estilo único')}${X ? card(X, 'Secundário') : ''}</div>${arm}${resto.length ? `<p class="outros">Também aparecem: ${esc(resto.join('; '))}.</p>` : ''}${notas.map(n => `<p class="outros">${esc(n)}</p>`).join('')}</section>`;
+  const grupo = (e, n) => `<div style="--c:${e.cor}"><h4>Da ${e.estilo}</h4><ul>${li(e.dif.slice(0, n))}</ul></div>`;
+  const difs = `<section class="bl"><h3>Dificuldades</h3><p class="lead">Os pontos em que este perfil costuma travar na hora de se vestir, a partir das feridas emocionais.</p><div class="dg">${grupo(P, X ? 4 : 6)}${X ? grupo(X, 3) : ''}${a.tAtiva && !a.tNoPar ? grupo(E.T, 2) : ''}</div></section>`;
+  let resumo = X ? `A ${P.estilo} (${fmt(a.v[P.k])}) conduz a sua imagem e a ${X.estilo} (${fmt(a.v[X.k])}) completa a combinação. ${par.funciona}` : `A ${P.estilo} (${fmt(a.v[P.k])}) conduz a sua imagem praticamente sozinha. ${P.essencia}`;
+  if (L) resumo += a.tNoPar ? ` Como a Armadura está na combinação, ela ${L.frase}.` : ` A Mulher Armadura (${fmt(a.v.T)}) também participa e ${L.frase}.`;
+  const maior = X ? par.tensao : P.dif[0] + '.';
+  const cita = usar && R.dificuldade ? `<p class="cita">Nas suas respostas, você contou: “${esc(R.dificuldade)}”</p>` : '';
+  const passos = X ? [par.chave, P.eq[0], P.eq[1], X.eq[0], L ? L.eq : X.eq[1]] : [...P.eq.slice(0, 4), L ? L.eq : P.eq[4]];
+  const objetivo = usar && R.percebida?.length ? `<p class="obj">Você quer ser percebida como <b>${esc(listaBR(R.percebida).toLowerCase())}</b>. Cada passo acima aproxima a sua imagem desse objetivo: a roupa deixa de proteger a ferida e passa a expressar quem você é.</p>` : '';
+  const sinais = [...P.sinais, ...(X ? [X.sinais[0]] : [])];
+  const eq1 = `<section class="bl"><h3>Aplicando o equilíbrio</h3><p class="lead">O resumo para entender como a sua combinação funciona e como agir para sair da maior dificuldade na hora de se vestir.</p><h4>Como a sua combinação funciona${par ? ' · ' + par.titulo : ''}</h4><p>${esc(resumo)}</p><h4>A maior dificuldade</h4><p>${esc(maior)}</p>${cita}<h4>Como agir</h4><ol class="passos">${passos.map((t, i) => `<li><b>${i + 1}</b><span>${esc(t)}</span></li>`).join('')}</ol>${objetivo}</section>`;
+  const eq2 = `<section class="bl cont"><h4>Frases-guia</h4><div class="frases">${[P, X].filter(Boolean).map(e => `<p style="--c:${e.cor};--t:${e.tinta}">“${esc(e.frase)}”</p>`).join('')}</div><h4>Sinais de que está funcionando</h4><ul>${li(sinais)}</ul></section>`;
+  const cores = `<section class="bl"><h3>Suas cores de equilíbrio</h3><p class="lead">Pela colorterapia, as cores que ajudam a equilibrar o que a sua combinação exagera.</p><div class="cores">${[P, X].filter(Boolean).map((e, i) => `<div class="cor"><i style="background:${e.corEq.hex}"></i><div><b>${e.corEq.nome}</b><span>${i === 0 ? 'Cor principal' : 'Cor de apoio'} · para a ${e.estilo}</span><p>${esc(e.corEq.sentido.charAt(0).toUpperCase() + e.corEq.sentido.slice(1))}.</p><p><b style="display:inline;font:inherit;font-weight:600">Como usar:</b> ${esc(e.corEq.uso)}</p></div></div>`).join('')}</div></section>`;
+  const obs = c.obs && c.obs.trim() ? `<section class="bl"><h3>Observações da Polly</h3><p>${esc(c.obs.trim()).replace(/\n/g, '<br>')}</p></section>` : '';
+  const rod = `<section class="bl rodape"><p><b>Polly Itacaramby</b> · Terapeuta da Beleza</p><p style="margin:0">Este mapa é uma ferramenta de autoconhecimento e estilo, com base na obra As cinco feridas emocionais, de Lise Bourbeau, na leitura dos traços de caráter e na colorterapia. Não substitui acompanhamento psicológico.</p></section>`;
+  return capa + graf + combo + difs + eq1 + eq2 + cores + obs + rod;
+}
+function mapaTexto(c, a) {
+  const P = E[a.pred], X = a.sec ? E[a.sec] : null, par = a.par ? PARES[a.par] : null;
+  const R = c.resp || {}, usar = c.inc !== false, L = a.tAtiva ? LADO[a.lado] : null, t = [];
+  t.push('*MAPA DA IMAGEM*', `*${c.nome || 'Cliente'}* · ${hojeExtenso()}`, '_Polly Itacaramby · Terapeuta da Beleza_', '', '*O gráfico*');
+  for (const k of ORDEM) t.push(`• ${E[k].rotulo} (${E[k].traco}) · ${E[k].estilo}: ${fmt(a.v[k])}${a.papel[k] === 'fora' ? ' (não entra: abaixo de 15%)' : ''}`);
+  t.push('', '*Combinação de estilos*', nomeCombo(a), `${X ? 'Predominante' : 'Estilo único'}: ${P.estilo} (${fmt(a.v[P.k])}). ${P.essencia}`);
+  if (X) t.push(`Secundário: ${X.estilo} (${fmt(a.v[X.k])}). ${X.essencia}`);
+  t.push(L ? `Mulher Armadura (${fmt(a.v.T)}) · ${L.titulo}: ${L.texto}` : `A Mulher Armadura (${fmt(a.v.T)}) não entra na combinação: o traço Psicopata participa a partir de 15%.`);
+  t.push('', '*Dificuldades*', `_Da ${P.estilo}_`, ...P.dif.slice(0, X ? 4 : 6).map(x => '• ' + x));
+  if (X) t.push(`_Da ${X.estilo}_`, ...X.dif.slice(0, 3).map(x => '• ' + x));
+  if (a.tAtiva && !a.tNoPar) t.push('_Da Mulher Armadura_', ...E.T.dif.slice(0, 2).map(x => '• ' + x));
+  let resumo = X ? `A ${P.estilo} conduz a sua imagem e a ${X.estilo} completa a combinação. ${par.funciona}` : `A ${P.estilo} conduz a sua imagem praticamente sozinha. ${P.essencia}`;
+  if (L) resumo += a.tNoPar ? ` Como a Armadura está na combinação, ela ${L.frase}.` : ` A Mulher Armadura também participa e ${L.frase}.`;
+  t.push('', '*Aplicando o equilíbrio*', `_Como a sua combinação funciona${par ? ' · ' + par.titulo : ''}_`, resumo, '', '_A maior dificuldade_', X ? par.tensao : P.dif[0] + '.');
+  if (usar && R.dificuldade) t.push(`Nas suas respostas, você contou: “${R.dificuldade}”`);
+  const passos = X ? [par.chave, P.eq[0], P.eq[1], X.eq[0], L ? L.eq : X.eq[1]] : [...P.eq.slice(0, 4), L ? L.eq : P.eq[4]];
+  t.push('', '_Como agir_', ...passos.map((x, i) => `${i + 1}. ${x}`));
+  if (usar && R.percebida?.length) t.push('', `Você quer ser percebida como ${listaBR(R.percebida).toLowerCase()}. Cada passo acima aproxima a sua imagem desse objetivo: a roupa deixa de proteger a ferida e passa a expressar quem você é.`);
+  t.push('', '_Frases-guia_', ...[P, X].filter(Boolean).map(e => `“${e.frase}”`));
+  t.push('', '_Sinais de que está funcionando_', ...[...P.sinais, ...(X ? [X.sinais[0]] : [])].map(x => '• ' + x));
+  t.push('', '*Suas cores de equilíbrio (colorterapia)*', ...[P, X].filter(Boolean).map(e => `• ${e.corEq.nome}: ${e.corEq.sentido}. Como usar: ${e.corEq.uso}`));
+  if (c.obs && c.obs.trim()) t.push('', '*Observações da Polly*', c.obs.trim());
+  return t.join('\n');
+}
+
+// ---- estudo com IA
+let anAtuais = [], anExemplo = [], pararAn = null, iaCtl = null, iaOcupada = false;
+function pararOuvirAnalises() { pararAn?.(); pararAn = null; }
+function ouvirAnalises(cid) {
+  pararOuvirAnalises();
+  if (cid === 'exemplo') { anAtuais = anExemplo; renderAnalises(); return; }
+  if (Store.modo !== 'nuvem') { anAtuais = lerAnLocal()[cid] || []; renderAnalises(); return; }
+  anAtuais = []; renderAnalises();
+  pararAn = db.collection('clientes/' + cid + '/analises').orderBy('criado', 'desc').onSnapshot(s => {
+    anAtuais = s.docs.map(d => ({ id: d.id, ...copia(d.data()) })); renderAnalises();
+  }, () => { $('iaInfo').textContent = 'Não consegui carregar o histórico agora.'; });
+}
+async function salvarAnalise(cid, a) {
+  a.id = novoId(); a.criado = Date.now();
+  if (cid === 'exemplo') { anExemplo.unshift(a); if (st.atual === 'exemplo') { anAtuais = anExemplo; renderAnalises(); } return true; }
+  if (Store.modo === 'nuvem') {
+    try { const { id, ...resto } = a; await db.doc('clientes/' + cid + '/analises/' + id).set(copia(resto)); return true; }
+    catch (e) { return false; }
+  }
+  const an = lerAnLocal(); (an[cid] ||= []).unshift(a); gravarAnLocal(an);
+  if (st.atual === cid) { anAtuais = an[cid]; renderAnalises(); }
+  return true;
+}
+async function excluirAnalise(aid) {
+  const cid = st.atual;
+  if (cid === 'exemplo') { anExemplo = anExemplo.filter(a => a.id !== aid); anAtuais = anExemplo; renderAnalises(); return; }
+  if (Store.modo === 'nuvem') { try { await db.doc('clientes/' + cid + '/analises/' + aid).delete(); } catch (e) { $('iaInfo').textContent = 'Não consegui excluir agora.'; } return; }
+  const an = lerAnLocal(); an[cid] = (an[cid] || []).filter(a => a.id !== aid); gravarAnLocal(an); anAtuais = an[cid]; renderAnalises();
+}
+function renderAnalises() {
+  if (!anAtuais.length) { $('iaLista').innerHTML = '<p class="vazio">Nenhum estudo ainda. Gere o primeiro ao lado.</p>'; return; }
+  $('iaLista').innerHTML = anAtuais.map(a => `<details data-id="${esc(a.id)}"><summary><b>${a.tipo === 'completa' ? 'Estudo completo do caso' : 'Pergunta: ' + esc(String(a.pergunta || '').slice(0, 90))}</b><span>${a.criado ? quando(a.criado) : ''}</span></summary><div class="ia-texto"></div><div class="linha"><button type="button" class="btn mini" data-copiar="${esc(a.id)}">Copiar</button><button type="button" class="btn mini perigo" data-apagar="${esc(a.id)}">Excluir</button></div></details>`).join('');
+}
+$('iaLista').addEventListener('toggle', e => {
+  const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.open) return;
+  const a = anAtuais.find(x => x.id === d.dataset.id), alvo = d.querySelector('.ia-texto');
+  if (a && alvo && !alvo.childNodes.length) md(a.texto, alvo);
+}, true);
+$('iaLista').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.copiar) { const a = anAtuais.find(x => x.id === b.dataset.copiar); if (a) copiar(a.texto, $('iaInfo')); }
+  if (b.dataset.apagar) { if (b.dataset.conf) excluirAnalise(b.dataset.apagar); else { b.dataset.conf = '1'; b.textContent = 'Confirmar exclusão'; } }
+});
+function md(texto, alvo) {
+  alvo.replaceChildren();
+  let lista = null, tipo = '';
+  const inline = (el, s) => {
+    for (const p of String(s).split(/(\*\*[^*]+\*\*)/g)) {
+      if (!p) continue;
+      if (/^\*\*[^*]+\*\*$/.test(p)) { const b = document.createElement('strong'); b.textContent = p.slice(2, -2); el.append(b); }
+      else el.append(p.replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, '$1$2'));
+    }
+  };
+  const novo = (tag, s) => { const el = document.createElement(tag); inline(el, s); alvo.append(el); return el; };
+  for (const bruta of String(texto || '').split('\n')) {
+    const l = bruta.trimEnd(); let m;
+    if (!l.trim() || /^\s*(-{3,}|\*{3,})\s*$/.test(l)) { lista = null; continue; }
+    if ((m = l.match(/^(#{1,6})\s+(.*)$/))) { lista = null; novo(m[1].length <= 2 ? 'h3' : 'h4', m[2].replace(/\*\*/g, '')); continue; }
+    if ((m = l.match(/^\s*[-*•]\s+(.*)$/))) { if (!lista || tipo !== 'ul') { lista = document.createElement('ul'); tipo = 'ul'; alvo.append(lista); } const it = document.createElement('li'); inline(it, m[1]); lista.append(it); continue; }
+    if ((m = l.match(/^\s*(\d+)[.)]\s+(.*)$/))) { if (!lista || tipo !== 'ol') { lista = document.createElement('ol'); tipo = 'ol'; alvo.append(lista); } const it = document.createElement('li'); inline(it, m[2]); lista.append(it); continue; }
+    if ((m = l.match(/^>\s?(.*)$/))) { lista = null; novo('blockquote', m[1]); continue; }
+    lista = null; novo('p', l);
+  }
+}
+function livroTexto() {
+  const t = [`Livro: ${LIVRO.titulo}, de ${LIVRO.autora}.`, ...LIVRO.intro, '', 'Conceitos:', ...LIVRO.conceitos.map(c => `- ${c.t}: ${c.d}`), '', 'Origem: ' + LIVRO.origem, ''];
+  for (const k of ORDEM) {
+    const f = LIVRO.feridas[k], e = E[k];
+    t.push(`FERIDA ${e.art.toUpperCase()} ${e.ferida.toUpperCase()} (máscara: ${f.mascara}; traço de caráter: ${e.traco}; estilo da Polly: ${e.estilo})`,
+      `Quando surge: ${f.quando} Com quem: ${f.comQuem}`, `Como é vivida: ${f.vive}`, `Comportamentos típicos: ${f.comportamentos.join('; ')}.`,
+      `Corpo, segundo a autora: ${f.corpo}`, `Maior medo: ${f.medo}`, `O que reabre a ferida: ${f.reabre.join('; ')}.`, `Sinais de cura: ${f.cura.join('; ')}.`, `Na imagem: ${f.imagem}`, '');
+  }
+  t.push('Combinações:', ...LIVRO.combinacoes, '', 'Caminho de cura:', ...LIVRO.cura, '', 'Leitura crítica: ' + LIVRO.critica);
+  return t.join('\n');
+}
+function metodoTexto(a) {
+  const t = ['Regras do Mapa da Imagem:', ...REGRAS.map(r => '- ' + r), '', 'Estilos:'];
+  for (const k of ORDEM) { const e = E[k]; t.push(`- ${e.estilo} (${e.rotulo}, ${e.traco}): ${e.essencia} Dificuldades: ${e.dif.join('; ')}. Equilíbrio: ${e.eq.join(' ')} Cor de equilíbrio (colorterapia): ${e.corEq.nome}, ${e.corEq.sentido}.`); }
+  if (a && a.ok) {
+    if (a.par) { const p = PARES[a.par]; t.push('', `Texto da combinação ${E[a.par[0]].estilo} + ${E[a.par[1]].estilo} (${p.titulo}): ${p.funciona} Maior dificuldade: ${p.tensao} Chave: ${p.chave}`); }
+    if (a.tAtiva) { const L = LADO[a.lado]; t.push(`Armadura: ${L.titulo}. ${L.texto} Equilíbrio: ${L.eq}`); }
+  }
+  return t.join('\n');
+}
+function contextoCaso(c) {
+  const R = c.resp || {}, a = c.perc ? analisar(c.perc) : null, ec = eco(R), id = idade(R.nascimento), t = [];
+  t.push('Você é a assistente de estudo de casos da Polly Itacaramby, terapeuta da beleza e consultora de imagem. O método dela une o livro As cinco feridas emocionais, de Lise Bourbeau, à leitura dos traços de caráter da bioenergética (esquizoide, oral, psicopata, masoquista e rígido), a cinco estilos de imagem criados por ela e à colorterapia.',
+    '', 'REGRAS',
+    '- Escreva em português do Brasil, para a Polly (não para a cliente), com clareza, profundidade e acolhimento.',
+    '- Isto é autoconhecimento e estilo, não diagnóstico clínico. Não rotule a cliente: apresente as leituras como hipóteses.',
+    '- Mostre sempre o caminho de cada conclusão: (1) o que a cliente disse ou marcou, citando as palavras dela entre aspas; (2) o conceito do livro, da leitura de caráter ou do método que se relaciona com isso; (3) por que você ligou um ao outro.',
+    '- Use os conceitos da base de conhecimento e o que é amplamente conhecido sobre o livro. Não invente citações literais da autora nem números de página.',
+    '- Repare nos detalhes: palavras escolhidas, contradições, respostas em branco, o que ela evita dizer e diferenças entre o gráfico e as frases marcadas.',
+    '- Quando algo não estiver claro nas respostas, diga e sugira como investigar na conversa.',
+    '- Se aparecerem sinais de sofrimento intenso, sugira com delicadeza que a Polly indique acompanhamento psicológico.',
+    '', 'BASE DE CONHECIMENTO: O LIVRO', livroTexto(), '', 'BASE DE CONHECIMENTO: O MÉTODO DA POLLY', metodoTexto(a), '', 'DADOS DA CLIENTE',
+    `Nome: ${c.nome || 'sem nome'}${id ? ` · ${id} anos` : ''}${R.profissao ? ` · ${R.profissao}` : ''}${R.cidade ? ` · ${R.cidade}` : ''}`);
+  if (a && a.ok) {
+    t.push('Gráfico dos traços de caráter (leitura feita pela Polly):', ...ORDEM.map(k => `- ${E[k].rotulo} / ${E[k].traco} / ${E[k].estilo}: ${fmt(a.v[k])} (${PAPEL[a.papel[k]]})`));
+    t.push(`Combinação calculada: ${nomeCombo(a)}. ${linhaArmadura(a)}`);
+  } else t.push('Gráfico dos traços de caráter: ainda não lançado.');
+  if (ec) t.push('Estimativa pelas frases marcadas (não é o gráfico): ' + ORDEM.map(k => `${E[k].rotulo} ${ec[k]}%`).join(', ') + '.');
+  t.push('', 'Respostas:');
+  for (const cap of CAPITULOS) {
+    if (cap.ks[0] === 'percepcoes') { const p = R.percepcoes || {}; if (Object.keys(p).length) t.push(`[${cap.t}] (1 = nada a ver comigo, 5 = totalmente eu)`, ...S.frases.map(f => `- "${f.t}" (${E[f.f].ferida}): ${p[f.k] || 'sem resposta'}`)); continue; }
+    t.push(`[${cap.t}]`, ...cap.ks.filter(k => k !== 'lgpd').map(k => `- ${campoDe(k)?.label}: ${valorResp(c, k) || '(em branco)'}`));
+  }
+  if (c.notas && c.notas.trim()) t.push('', 'Anotações de estudo da Polly:', c.notas.trim());
+  if (c.obs && c.obs.trim()) t.push('', 'Observações da Polly para o mapa:', c.obs.trim());
+  return t.join('\n');
+}
+const TAREFA = ['TAREFA', 'Escreva o estudo completo deste caso para a Polly, usando exatamente estes títulos (com ##):',
+  '## Visão geral do caso',
+  '## Leitura das feridas',
+  'Para cada ferida relevante, da mais forte para a mais fraca, use ### com o nome da ferida e os trechos **O que aparece nas respostas:**, **O que o livro diz:** e **Como cheguei nisso:**.',
+  '## Gráfico e respostas: onde concordam e onde divergem',
+  '(Se o gráfico ainda não foi lançado, compare as frases marcadas entre si e diga o que o gráfico ajudará a confirmar.)',
+  '## Detalhes que merecem atenção',
+  '## Caminho de equilíbrio na imagem',
+  '(Ligue os sinais de cura do livro a escolhas concretas de roupa e inclua as cores de equilíbrio da colorterapia.)',
+  '## Perguntas para a próxima conversa',
+  '## Conceitos do livro usados neste estudo',
+  'Seja completa e objetiva: entre 900 e 1.500 palavras. Use listas com "-" quando ajudar.'].join('\n');
+const CONVERSA = 'A Polly vai fazer perguntas sobre este caso. Responda de forma direta, sempre mostrando o caminho: o que a cliente disse ou marcou, o conceito do livro e por que você ligou um ao outro. Se a pergunta pedir algo que as respostas não mostram, diga o que faltaria saber e como perguntar.';
+function msgIA(e) {
+  const c = e && e.code;
+  if (c === 'cancelled') return 'Estudo interrompido.';
+  if (c === 'rate_limited') return e.reason === 'usage_limit' ? 'O limite de uso do plano do Claude foi atingido. Tente de novo mais tarde.' : 'Muitas solicitações seguidas. Espere um pouco e tente de novo.';
+  if (c === 'session_expired') return 'A sessão do Claude expirou: entre de novo e recarregue o painel.';
+  if (c === 'refused') return 'A IA não respondeu a esse pedido. Tente reformular a pergunta.';
+  if (c === 'prompt_too_large') return 'O caso ficou grande demais para enviar de uma vez. Encurte as anotações e tente de novo.';
+  if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(c)) return 'A IA não está liberada nesta conta ou o uso não foi permitido.';
+  return 'A conexão com a IA falhou. Tente de novo.';
+}
+function atualizarIA() {
+  const ok = !!sample;
+  $('iaIndisp').hidden = ok;
+  $('iaGerar').disabled = !ok || iaOcupada; $('iaPerguntar').disabled = !ok || iaOcupada;
+  $('iaParar').hidden = !iaOcupada;
+}
+async function rodarIA(input, opt) {
+  const c = atual(); if (!c || !sample || iaOcupada) return;
+  const cid = c.id;
+  iaOcupada = true; iaCtl = new AbortController(); atualizarIA();
+  const saida = $('iaSaida'); saida.hidden = false;
+  saida.replaceChildren(Object.assign(document.createElement('p'), { className: 'pensando', textContent: opt.tipo === 'completa' ? 'Lendo o caso com o livro em mãos… a primeira parte costuma aparecer em até um minuto.' : 'Pensando na sua pergunta…' }));
+  $('iaInfo').textContent = '';
+  try {
+    const r = await sample(input, { modelTier: opt.tier, cache: false, signal: iaCtl.signal, onText: ({ text }) => md(text, saida) });
+    md(r.text, saida);
+    const salvo = await salvarAnalise(cid, { tipo: opt.tipo, pergunta: opt.pergunta || '', texto: r.text, nivel: r.modelTierApplied || opt.tier });
+    if (opt.tipo === 'pergunta') $('iaPergunta').value = '';
+    $('iaInfo').textContent = (r.truncated ? 'O texto foi cortado no limite de tamanho. ' : '') + (salvo ? 'Guardado no histórico.' : 'Não consegui guardar no histórico: copie o texto para não perder.');
+  } catch (e) {
+    if (e && e.text) md(e.text, saida); else if (!e || e.code !== 'cancelled') saida.hidden = true;
+    $('iaInfo').textContent = msgIA(e);
+    if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(e && e.code)) sample = null;
+  } finally { iaOcupada = false; iaCtl = null; atualizarIA(); }
+}
+$('iaGerar').addEventListener('click', () => { const c = atual(); if (c) rodarIA(contextoCaso(c) + '\n\n' + TAREFA, { tier: 'complex', tipo: 'completa' }); });
+$('iaPerguntar').addEventListener('click', () => {
+  const c = atual(), q = $('iaPergunta').value.trim();
+  if (!c) return;
+  if (!q) { $('iaInfo').textContent = 'Escreva a sua pergunta primeiro.'; return; }
+  const turnos = [{ role: 'user', content: contextoCaso(c) + '\n\n' + CONVERSA }];
+  const estudo = anAtuais.find(a => a.tipo === 'completa');
+  if (estudo) turnos[0].content += '\n\nEstudo mais recente deste caso, para referência:\n' + estudo.texto;
+  for (const h of anAtuais.filter(a => a.tipo === 'pergunta').slice(0, 4).reverse()) { turnos.push({ role: 'user', content: h.pergunta }, { role: 'assistant', content: h.texto }); }
+  turnos.push({ role: 'user', content: q });
+  rodarIA(turnos, { tier: 'default', tipo: 'pergunta', pergunta: q });
+});
+$('iaParar').addEventListener('click', () => iaCtl?.abort());
+
+// ================= estudo do livro e regras =================
+function renderLivro() {
+  if ($('livro').dataset.ok) return;
+  const L = LIVRO;
+  const secs = [['l-proposta', 'A proposta'], ['l-conceitos', 'Conceitos'], ['l-origem', 'Origem'], ['l-feridas', 'As cinco feridas'], ['l-tabela', 'Resumo'], ['l-comb', 'Combinações'], ['l-cura', 'O caminho de cura'], ['l-critica', 'Leitura crítica'], ['l-mapa', 'No Mapa da Imagem']];
+  const ferida = k => { const f = L.feridas[k], e = E[k]; return `<div class="fer" style="--c:${e.cor}"><h4>Ferida ${e.art} ${e.ferida.toLowerCase()}</h4><p class="meta">Máscara: ${esc(f.mascara)} · Traço de caráter: ${e.traco} · Estilo no Mapa: ${e.estilo}</p><p><b>Quando surge:</b> ${esc(f.quando)} <b>Com quem:</b> ${esc(f.comQuem)}</p><p>${esc(f.vive)}</p><div class="dg"><div><h4 style="font:600 16px var(--sans,inherit);color:#2b1420">Comportamentos da máscara</h4><ul>${li(f.comportamentos)}</ul></div><div><h4 style="font:600 16px var(--sans,inherit);color:#2b1420">Sinais de cura</h4><ul>${li(f.cura)}</ul></div></div><p><b>O corpo, segundo a autora:</b> ${esc(f.corpo)}</p><p><b>Maior medo:</b> ${esc(f.medo)} <b>O que reabre a ferida:</b> ${esc(f.reabre.join('; '))}.</p><p><b>Na imagem:</b> ${esc(f.imagem)}</p></div>`; };
+  $('livro').innerHTML = `<section class="bl capa">${ROSA}<p class="pm">Polly Itacaramby</p><p class="pp">Estudo para a consultoria de imagem</p><h2 class="pt">${L.titulo}</h2><p class="pd" style="margin:0">Uma análise do livro de ${L.autora}, escrita para apoiar o Mapa da Imagem e os estudos de caso. Os conceitos estão resumidos com palavras próprias; o livro continua sendo a referência.</p></section>
+  <nav class="sec-links scroll" aria-label="Seções do estudo">${secs.map(([id, t]) => `<a href="#livro" data-ir="${id}">${t}</a>`).join('')}</nav>
+  <section class="bl" id="l-proposta"><h3>A proposta do livro</h3>${L.intro.map(p => `<p>${esc(p)}</p>`).join('')}</section>
+  <section class="bl" id="l-conceitos"><h3>Conceitos centrais</h3><div class="conceitos">${L.conceitos.map(c => `<div><b>${esc(c.t)}</b>${esc(c.d)}</div>`).join('')}</div></section>
+  <section class="bl" id="l-origem"><h3>De onde vem o método</h3><p>${esc(L.origem)}</p></section>
+  <section class="bl" id="l-feridas"><h3>As cinco feridas</h3><p class="lead">Na ordem em que costumam aparecer na vida, com a máscara, os comportamentos, o corpo segundo a autora, o medo e os sinais de cura.</p>${ORDEM.map(ferida).join('')}</section>
+  <section class="bl" id="l-tabela"><h3>Resumo em uma tabela</h3><div class="scroll"><table class="stack"><thead><tr><th>Ferida</th><th>Máscara</th><th>Traço</th><th>Estilo</th><th>Maior medo</th><th>Cor de equilíbrio</th></tr></thead><tbody>${ORDEM.map(k => `<tr><td>${E[k].ferida}</td><td>${esc(L.feridas[k].mascara.split(' (')[0])}</td><td>${E[k].traco}</td><td>${E[k].estilo}</td><td>${esc(L.feridas[k].medo.split(':')[0].replace(/\.$/, ''))}</td><td>${E[k].corEq.nome}</td></tr>`).join('')}</tbody></table></div></section>
+  <section class="bl" id="l-comb"><h3>Como as feridas se combinam</h3>${L.combinacoes.map(p => `<p>${esc(p)}</p>`).join('')}</section>
+  <section class="bl" id="l-cura"><h3>O caminho de cura</h3><ol class="passos">${L.cura.map((p, i) => `<li><b>${i + 1}</b><span>${esc(p)}</span></li>`).join('')}</ol></section>
+  <section class="bl" id="l-critica"><h3>Leitura crítica</h3><p>${esc(L.critica)}</p></section>
+  <section class="bl" id="l-mapa"><h3>Como isso vira o Mapa da Imagem</h3>${L.aplicacao.map(p => `<p>${esc(p)}</p>`).join('')}</section>
+  <section class="bl rodape"><p style="margin:0">Base: Lise Bourbeau, As cinco feridas emocionais (edição brasileira da Sextante, em que a máscara da rejeição se chama Escapista).</p></section>`;
+  $('livro').dataset.ok = '1';
+}
+$('livro').addEventListener('click', e => { const a = e.target.closest('[data-ir]'); if (a) { e.preventDefault(); $(a.dataset.ir)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+function renderRegras() {
+  if ($('regras').dataset.ok) return;
+  const estilo = e => `<section class="bl" style="--c:${e.cor}"><div class="ce" style="--c:${e.cor};--t:${e.tinta}"><p class="cp">${e.rotulo} · ${e.traco}</p><h4>${e.estilo}</h4><p class="cm">Ferida ${e.art} ${e.ferida.toLowerCase()} · Máscara do ${e.mascara.toLowerCase()} · Maior medo: ${e.medo}</p><p style="margin:0">${esc(e.essencia)}</p></div><div class="dg"><div><h4>Como aparece no guarda-roupa</h4><ul>${li(e.roupa)}</ul></div><div><h4>Dificuldades</h4><ul>${li(e.dif)}</ul></div><div><h4>Aplicando o equilíbrio</h4><ul>${li(e.eq)}</ul></div><div><h4>Frase-guia e sinais de equilíbrio</h4><p><b>“${esc(e.frase)}”</b></p><ul>${li(e.sinais)}</ul></div></div><div class="cor" style="margin-top:16px"><i style="background:${e.corEq.hex}"></i><div><b>${e.corEq.nome}</b><span>Cor de equilíbrio (colorterapia)</span><p>${esc(e.corEq.sentido)}. ${esc(e.corEq.uso)}</p></div></div></section>`;
+  $('regras').innerHTML = `<section class="bl capa">${ROSA}<p class="pm">Polly Itacaramby</p><p class="pp">Base do Mapa da Imagem</p><h2 class="pt">Textos e regras</h2><p class="pd" style="margin:0">Tudo o que o painel usa para montar os mapas. Versão inicial para a revisão da Polly.</p></section>
+  <section class="bl"><h3>Como o mapa é montado</h3><ol class="passos" style="margin-top:14px">${REGRAS.map((r, i) => `<li><b>${i + 1}</b><span>${esc(r)}</span></li>`).join('')}<li><b>${REGRAS.length + 1}</b><span>A cor do mapa de cada cliente vem da cor de equilíbrio do estilo predominante, e a seção Suas cores de equilíbrio mostra a principal e a de apoio.</span></li></ol></section>
+  <section class="bl"><h3>Colorterapia na jornada da cliente</h3><p class="lead">Cada capítulo das perguntas tem uma cor escolhida pela colorterapia.</p><div class="cores">${S.capitulos.map(c => `<div class="cor"><i style="background:${c.acento}"></i><div><b>${c.t}</b><span>${c.cor}</span><p>${esc(c.sentido.charAt(0).toUpperCase() + c.sentido.slice(1))}.</p></div></div>`).join('')}</div></section>
+  ${ORDEM.map(k => estilo(E[k])).join('')}
+  <section class="bl"><h3>As combinações</h3><p class="lead">O texto de cada par de estilos usado em Aplicando o equilíbrio.</p>${Object.entries(PARES).map(([kk, p]) => `<div class="parb"><h4>${E[kk[0]].estilo} + ${E[kk[1]].estilo} · ${p.titulo}</h4><p><b>Como funciona:</b> ${esc(p.funciona)}</p><p><b>Maior dificuldade:</b> ${esc(p.tensao)}</p><p><b>Chave do equilíbrio:</b> ${esc(p.chave)}</p></div>`).join('')}</section>
+  <section class="bl"><h3>Para onde a Armadura pende</h3><p class="lead">Usado quando o traço Psicopata atinge 15% ou mais.</p>${Object.values(LADO).map(l => `<div class="parb"><h4>${l.titulo}</h4><p>${esc(l.texto)}</p><p><b>Equilíbrio:</b> ${esc(l.eq)}</p></div>`).join('')}</section>`;
+  $('regras').dataset.ok = '1';
+}
+
+// ================= cópia e PDF =================
+async function copiar(texto, status, caixa) {
+  try { await navigator.clipboard.writeText(texto); status.textContent = 'Texto copiado.'; if (caixa) caixa.hidden = true; }
+  catch (e) {
+    if (caixa) { caixa.hidden = false; caixa.value = texto; caixa.select(); status.textContent = 'O texto está no campo abaixo, selecionado: é só copiar.'; }
+    else status.textContent = 'Não consegui copiar automaticamente neste aparelho.';
+  }
+}
+const limparNome = n => String(n || 'Cliente').replace(/[^\p{L}\p{N} ._-]/gu, '').trim() || 'Cliente';
+const carregar = src => new Promise((ok, erro) => {
+  if (document.querySelector(`script[src="${src}"]`)) { ok(); return; }
+  const s = document.createElement('script'); s.src = src; s.onload = () => ok(); s.onerror = () => erro(new Error('lib')); document.head.appendChild(s);
+});
+async function baixarPDF(papel, nome, btn, status) {
+  if (!dl) return;
+  btn.disabled = true; status.textContent = 'Gerando o PDF…';
+  try {
+    await carregar('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    await carregar('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    if (document.fonts?.ready) await document.fonts.ready;
+    papel.classList.add('pdf');
+    const pdf = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+    const W = pdf.internal.pageSize.getWidth(), H = pdf.internal.pageSize.getHeight(), M = 24, LW = W - 2 * M;
+    let y = M;
+    for (const b of papel.querySelectorAll('.bl')) {
+      const cv = await window.html2canvas(b, { scale: 2, backgroundColor: '#ffffff', logging: false, windowWidth: 1100 });
+      const k = LW / cv.width, h = cv.height * k;
+      if (h <= H - 2 * M) {
+        if (y + h > H - M) { pdf.addPage(); y = M; }
+        pdf.addImage(cv.toDataURL('image/jpeg', 0.92), 'JPEG', M, y, LW, h); y += h;
+      } else {
+        let sy = 0;
+        while (sy < cv.height) {
+          if (H - M - y < 120) { pdf.addPage(); y = M; }
+          const sh = Math.min(cv.height - sy, Math.floor((H - M - y) / k));
+          const t = document.createElement('canvas'); t.width = cv.width; t.height = sh;
+          t.getContext('2d').drawImage(cv, 0, sy, cv.width, sh, 0, 0, cv.width, sh);
+          pdf.addImage(t.toDataURL('image/jpeg', 0.92), 'JPEG', M, y, LW, sh * k);
+          sy += sh; y += sh * k;
+        }
+      }
+    }
+    papel.classList.remove('pdf');
+    await dl.save({ filename: nome, data: pdf.output('blob') });
+    status.textContent = 'PDF pronto.';
+  } catch (e) {
+    papel.classList.remove('pdf');
+    const c = e && e.code;
+    status.textContent = c === 'declined' ? 'Download cancelado.' : c === 'host_unavailable' ? 'Este aplicativo não salva arquivos. Abra o painel no navegador ou no computador para baixar o PDF.' : 'Não foi possível gerar o PDF agora. Use Copiar texto.';
+  } finally { btn.disabled = false; }
+}
+
+// ================= início =================
+window.claude?.use?.('downloads')?.then(d => { dl = d; $('pdfResp').hidden = !d; $('pdfMapa').hidden = !d; }).catch(() => {});
+window.claude?.use?.('sample')?.then(s => { sample = s; atualizarIA(); }).catch(() => {});
+window.claude?.hot?.snapshot(() => ({ atual: st.atual, aba: st.aba, cola: $('cola').value, pergunta: $('iaPergunta').value }));
+const start = d => {
+  if (d && d.atual) { st.atual = d.atual; st.aba = d.aba || 'respostas'; }
+  if (d && d.cola) $('cola').value = d.cola;
+  if (d && d.pergunta) $('iaPergunta').value = d.pergunta;
+  rota(); atualizarIA(); iniciarArmazenamento();
+};
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
