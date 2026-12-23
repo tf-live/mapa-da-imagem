@@ -55,11 +55,13 @@ A chave nunca vai para o site nem para este repositório.
 
 ## A marca
 
-O símbolo junta a rosa dos ventos com a figura vitruviana: o umbigo fica no centro da rosa, as mãos erguidas e os pés abertos tocam as quatro pontas diagonais, e a figura é meio dourada, meio só contorno, como as pontas da rosa original.
+O logo é a silhueta feminina sobre a concha, com a estrela no alto e o nome "Mapa da Imagem", em dourado sobre preto. A Polly enviou a arte em dezembro de 2026; ela fica guardada como veio em `fontes/marca/original/logo-mapa-da-imagem.png`.
 
-- **Onde aparece:** espelho da capa do formulário, abertura de cada capítulo, tela final, marca d'água das perguntas, capas dos PDFs, cabeçalho do painel, ícone da aba e do celular, e a imagem que aparece quando o link é enviado no WhatsApp.
+- **Onde aparece:** capa do formulário (logo completo), abertura de cada capítulo, telas finais e marca d'água das perguntas (símbolo, sem o nome), capas dos PDFs, cabeçalho do painel, ícone da aba e do celular (o perfil com a estrela) e a imagem que aparece quando o link é enviado no WhatsApp.
 - **Arquivos:** todos ficam em `fontes/marca/arquivos/` e vão para o site em `/marca/`. A página `/marca/` mostra cada um com botão de baixar.
-- **Trocar ou ajustar o logo no futuro:** mude `fontes/marca/geometria.py` (a figura) ou `fontes/marca/gerar.py` (cores, assinaturas, ícones), rode `python3 fontes/marca/gerar.py` e depois `python3 fontes/externo/montar.py`. Os nomes dos arquivos continuam os mesmos, então o site inteiro já usa o logo novo.
+- **Trocar ou ajustar o logo no futuro:** troque a imagem em `fontes/marca/original/`, confira os recortes em `fontes/marca/gerar.py`, rode `python3 fontes/marca/gerar.py` e depois `python3 fontes/externo/montar.py`. Os nomes dos arquivos continuam os mesmos, então o site inteiro já usa o logo novo.
+- **Prévia do link:** se a imagem mudar, aumente o número em `compartilhar.jpg?v=2` no `fontes/externo/formulario.html`, para o WhatsApp e as redes buscarem a nova.
+- **Logo anterior** (rosa dos ventos com a figura vitruviana): está no histórico do repositório, na versão `f20ea47`.
 - **Domínio próprio:** se o site ganhar um endereço novo, troque `siteUrl` em `fontes/externo/config.json` e rode o `montar.py`, para a prévia do link no WhatsApp apontar para o endereço certo.
 - **Painel como app no celular:** no navegador do celular, abra o painel e escolha "Adicionar à tela de início". Ele abre no navegador, para PDFs e downloads funcionarem normalmente.
 
@@ -77,7 +79,7 @@ Netlify e Supabase no plano gratuito. A IA é paga por uso na Anthropic. O plano
 - `fontes/externo/metodo.js` · o método da Polly: estilos, regras, combinações, dificuldades e princípios
 - `fontes/externo/montar.py` · gera `publico/` e a função do Netlify
 - `fontes/src/schema.js` e `fontes/src/livro.js` · as perguntas do formulário e o estudo do livro
-- `fontes/marca/` · o logo: `geometria.py` (a figura), `gerar.py` (gera todos os arquivos), `kit.html` (a página do kit) e `arquivos/` (os arquivos prontos)
+- `fontes/marca/` · o logo: `original/` (a arte enviada pela Polly), `gerar.py` (gera todos os arquivos), `kit.html` (a página do kit) e `arquivos/` (os arquivos prontos)
 - `fontes/src/` (demais arquivos) · a primeira versão, que rodava dentro do Claude
 
 ## Atualizar o site

@@ -6,8 +6,8 @@
 <title>Painel da Polly</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b0909">
-<link rel="icon" href="/marca/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/marca/icone-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
 <link rel="manifest" href="/painel/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Mapa da Imagem">
@@ -42,8 +42,8 @@ button,input,textarea{font:inherit;color:inherit}
 .modo i{width:9px;height:9px;border-radius:50%;background:#c9a96a}
 .modo.nuvem i{background:#8fd1a6}
 .topo h1{font-size:clamp(42px,7vw,62px);font-weight:500;color:#f6efe4;margin-top:14px;margin-bottom:16px}
-.topo h1.com-logo{display:flex;align-items:center;gap:.26em}
-.topo h1.com-logo img{width:1.12em;height:1.12em;flex:none;display:block}
+.topo h1.com-logo{display:flex;align-items:center;gap:.12em}
+.topo h1.com-logo img{width:1.6em;height:1.6em;margin:-.1em 0 -.1em -.22em;flex:none;display:block}
 .abas{display:flex;gap:4px;flex-wrap:wrap}
 .abas a{color:#d9cbb8;text-decoration:none;font-weight:500;padding:12px 18px;border-radius:14px 14px 0 0;min-height:46px;display:inline-flex;align-items:center}
 .abas a.on{background:var(--bg);color:var(--ink)}
@@ -51,7 +51,7 @@ button,input,textarea{font:inherit;color:inherit}
 </style>
 <header class="topo">
   <div class="tl"><p class="marca">Polly Itacaramby</p><div class="tr"><span class="modo" id="modo"><i></i><span id="modoTxt">Conectando…</span></span><button type="button" class="sair" id="sair" hidden>Sair</button></div></div>
-  <h1 class="com-logo"><img src="/marca/simbolo-compacto.svg" alt="" width="64" height="64">Mapa da Imagem</h1>
+  <h1 class="com-logo"><img src="/marca/simbolo.webp" alt="" width="96" height="96">Mapa da Imagem</h1>
   <nav class="abas" id="navAbas" aria-label="Seções" hidden><a href="#inicio" id="a-inicio" class="on">Clientes</a><a href="#livro" id="a-livro">Estudo do livro</a><a href="#regras" id="a-regras">Textos e regras</a></nav>
 </header>
 
@@ -328,6 +328,9 @@ details.card summary,.exemplo summary{cursor:pointer;font-weight:500;min-height:
 <style>
 .papel{--mc:#d6b878;background:#121010;color:#ece4d8;border:1px solid #2a2420;max-width:880px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgb(0 0 0 / .45);font:16px/1.6 Jost,'Helvetica Neue',Arial,sans-serif}
 .papel.pdf{width:820px;max-width:none;border-radius:0;box-shadow:none}
+.papel.pdf .orn-c{right:30px;opacity:.9}
+.papel.pdf .capa .pn,.papel.pdf .capa .pd,.papel.pdf .capa .pp{max-width:470px}
+.papel.pdf .capa .pc{max-width:470px;border-radius:22px;line-height:1.4}
 .bl{padding:32px clamp(18px,4.5vw,52px);border-top:1px solid #2a2420}
 .bl.cont{border-top:0;padding-top:4px}
 .bl h3{font:600 38px/1.05 'Cormorant Garamond',Georgia,serif;color:var(--mc);margin:0 0 6px}
@@ -455,7 +458,7 @@ __CONTEUDO__
 __LIVRO__
 const ORDEM = ['R', 'A', 'T', 'H', 'I'];
 const PAPEL = { predominante: 'Estilo predominante', secundario: 'Estilo secundário', modificador: 'Participa como modificador', fora: 'Não entra na combinação' };
-const ROSA = '<img class="orn-c" src="/marca/marca-dagua.png" alt="">';
+const ROSA = '<img class="orn-c" src="/marca/simbolo.webp" alt="">';
 const CAPS = Object.fromEntries(S.capitulos.map(c => [c.t, { ...c, escuro: '#d6b878', acento: '#c9a96a' }]));
 const CAPITULOS = [
   { t: 'Você', ks: ['nome', 'nascimento', 'whats', 'email', 'insta', 'cidade', 'profissao'] },

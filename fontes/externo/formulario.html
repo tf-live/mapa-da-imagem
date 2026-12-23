@@ -6,8 +6,8 @@
 <title>Mapa da Imagem · Polly Itacaramby</title>
 <meta name="description" content="O primeiro passo do seu Mapa da Imagem com Polly Itacaramby, terapeuta da beleza: cerca de 10 minutos e respostas confidenciais.">
 <meta name="theme-color" content="#0b0909">
-<link rel="icon" href="/marca/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/marca/icone-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mapa da Imagem">
@@ -15,11 +15,11 @@
 <meta property="og:title" content="Mapa da Imagem · Polly Itacaramby">
 <meta property="og:description" content="O primeiro passo da sua análise de imagem: cerca de 10 minutos, respostas confidenciais.">
 <meta property="og:url" content="__SITE__/">
-<meta property="og:image" content="__SITE__/marca/compartilhar.jpg">
+<meta property="og:image" content="__SITE__/marca/compartilhar.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo do Mapa da Imagem: figura vitruviana dentro da rosa dos ventos, com o nome Polly Itacaramby">
+<meta property="og:image:alt" content="Logo do Mapa da Imagem: silhueta feminina dourada sobre uma concha, com uma estrela no alto">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,11 +48,11 @@ svg.i{width:18px;height:18px;flex:none}
 .papel p{margin:0 0 10px}
 .papel .lead{color:#b5a795;font:italic 500 20px/1.4 'Cormorant Garamond',Georgia,serif}
 .papel .capa{background:#0b0a09;color:#f6efe4;border:0;position:relative;overflow:hidden;min-height:0;display:block}
-.papel .orn-c{position:absolute;right:44px;top:50%;margin-top:-130px;width:260px;height:260px;opacity:.22}
+.papel .orn-c{position:absolute;right:30px;top:50%;margin-top:-130px;width:260px;height:260px;opacity:.9}
 .papel .pm{font:400 44px/1 'Pinyon Script',cursive;color:#e3c98f;margin:0;position:relative}
 .papel .pp{color:#cdbfac;font-size:14px;margin:6px 0 0;position:relative}
 .papel .pt{font:500 64px/1 'Cormorant Garamond',Georgia,serif;margin:22px 0 10px;color:#f6efe4;position:relative}
-.papel .pn{font-size:22px;font-weight:500;margin:0;position:relative}
+.papel .pn{font-size:22px;font-weight:500;margin:0;position:relative;max-width:470px}
 .papel .pd{color:#cdbfac;margin:2px 0 0;position:relative}
 .papel .resp dl{margin:0;display:grid;grid-template-columns:13em minmax(0,1fr);gap:8px 22px}
 .papel .resp dt{color:#b5a795;font-size:14px;padding-top:2px}
@@ -92,13 +92,15 @@ svg.i{width:18px;height:18px;flex:none}
 <style>
 .capa{min-height:100%;background:radial-gradient(120% 90% at 75% 15%,#2a2217 0%,#0d0b0a 52%,#050404 100%);color:#f6efe4;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:26px;padding:32px max(6vw,22px) 44px;position:relative;overflow:hidden;overflow:clip}
 .capa .partilha{position:absolute;top:14px;right:14px;z-index:2}
-.arte{justify-self:center;width:min(70vw,330px);order:-1}
-.arte svg{display:block;width:100%;height:auto;max-height:42vh;margin:auto;filter:drop-shadow(0 24px 40px rgb(0 0 0 / .35))}
+.arte{justify-self:center;order:-1}
+.arte img{display:block;width:auto;max-width:86vw;height:clamp(300px,52vh,500px);height:clamp(300px,52svh,500px);object-fit:contain;mix-blend-mode:screen}
+.so-leitor{position:absolute!important;width:1px;height:1px;margin:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .capa-txt{max-width:560px}
 .assin{font:400 clamp(36px,7vw,48px)/1 'Pinyon Script',cursive;color:var(--ourol);margin:0}
 .prof{margin:8px 0 0;color:#cdbfac;font-size:15px}
 .capa h1{font-size:clamp(54px,11vw,96px);color:#f6efe4;margin:22px 0 16px;letter-spacing:-.01em}
 .boas{max-width:33em;color:#d9cbb8;margin:0}
+.capa:not(.fim) .boas{margin-top:20px}
 .infos{display:flex;flex-wrap:wrap;gap:10px 22px;list-style:none;padding:0;margin:24px 0 30px;color:#d9cbb8;font-size:15px}
 .infos li{display:flex;align-items:center;gap:8px}
 .infos svg{color:var(--ourol)}
@@ -106,13 +108,13 @@ svg.i{width:18px;height:18px;flex:none}
 .btn-ouro{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 32px;border:0;border-radius:999px;background:linear-gradient(135deg,#f0dcae,#c9a96a);color:#15110c;font-weight:500;font-size:17px;cursor:pointer;text-decoration:none;box-shadow:0 12px 30px rgb(0 0 0 / .28);transition:transform .2s,box-shadow .2s}
 .btn-ouro:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgb(0 0 0 / .32)}
 .link-claro{background:none;border:0;color:#d9cbb8;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgb(232 207 159 / .6);cursor:pointer;min-height:44px;padding:0 4px;font-size:15px}
-@media (min-width:900px){.capa{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;padding:56px max(7vw,48px)}.arte{order:0;width:min(32vw,430px)}.arte svg{max-height:80vh}}
+@media (min-width:900px){.capa{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;padding:56px max(7vw,48px)}.arte{order:0}.arte img{max-width:40vw;height:min(86vh,780px)}.capa:not(.fim) .assin{font-size:clamp(56px,5.4vw,76px)}.capa:not(.fim) .prof{font-size:17px;margin-top:10px}.capa:not(.fim) .boas{font-size:19px}}
 </style>
 <section class="capa" id="capa">
   <div class="capa-txt anima">
     <p class="assin">Polly Itacaramby</p>
     <p class="prof">Terapeuta da Beleza</p>
-    <h1 tabindex="-1">Mapa da Imagem</h1>
+    <h1 class="so-leitor" tabindex="-1">Mapa da Imagem</h1>
     <p class="boas">Que bom ter você aqui. Este é o primeiro passo do seu Mapa da Imagem: as suas respostas me ajudam a entender a sua história com a roupa e a preparar uma análise feita só para você.</p>
     <ul class="infos">
       <li><svg class="i"><use href="#relogio"/></svg>Cerca de 10 minutos</li>
@@ -126,34 +128,16 @@ svg.i{width:18px;height:18px;flex:none}
     </div>
   </div>
   <div class="arte">
-    <svg viewBox="0 0 360 470" role="img" aria-label="Espelho em arco com moldura dourada e, ao centro, o símbolo do Mapa da Imagem: a figura vitruviana dentro da rosa dos ventos">
-      <defs>
-        <linearGradient id="gEsp" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#2d2621"/><stop offset="1" stop-color="#0f0d0c"/></linearGradient>
-        <linearGradient id="gOuro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e3bf"/><stop offset="1" stop-color="#b98f55"/></linearGradient>
-      </defs>
-      <ellipse cx="180" cy="462" rx="150" ry="7" fill="#000" opacity=".28"/>
-      <path d="M22 456 V190 A158 158 0 0 1 338 190 V456 Z" fill="url(#gOuro)"/>
-      <path d="M34 446 V192 A146 146 0 0 1 326 192 V446 Z" fill="url(#gEsp)"/>
-      <path d="M44 446 V194 A136 136 0 0 1 180 58" fill="none" stroke="#b98f55" stroke-opacity=".35"/>
-      <path d="M62 420 V202 A120 120 0 0 1 132 96" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
-      <path d="M80 420 V300" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
-      <image href="/marca/simbolo.svg" x="48" y="120" width="264" height="264"/>
-      <g fill="#fff">
-        <path d="M112 112 Q112 120 120 120 Q112 120 112 128 Q112 120 104 120 Q112 120 112 112 Z" opacity=".9"/>
-        <path d="M262 118 Q262 124 268 124 Q262 124 262 130 Q262 124 256 124 Q262 124 262 118 Z" opacity=".8"/>
-        <path d="M286 382 Q286 390 294 390 Q286 390 286 398 Q286 390 278 390 Q286 390 286 382 Z" opacity=".85"/>
-        <path d="M86 372 Q86 377 91 377 Q86 377 86 382 Q86 377 81 377 Q86 377 86 372 Z" opacity=".7"/>
-        <circle cx="236" cy="86" r="1.8" opacity=".8"/><circle cx="300" cy="300" r="1.5" opacity=".7"/><circle cx="60" cy="300" r="1.4" opacity=".6"/>
-      </g>
-    </svg>
+    <img src="/marca/logo-capa.webp" width="840" height="1312" fetchpriority="high" alt="Logo do Mapa da Imagem: silhueta feminina dourada sobre uma concha, com uma estrela no alto">
   </div>
 </section>
 
 <style>
 .tela{min-height:100%;display:flex;flex-direction:column;position:relative;overflow:hidden;overflow:clip;background:#0f0d0d;transition:background-color .6s ease}
 .tela.escuro{background:#080707;color:#f6efe4}
-.marca-d{position:absolute;right:-130px;bottom:-140px;width:480px;height:480px;opacity:.1;pointer-events:none;user-select:none}
-.escuro .marca-d{opacity:.09}
+.marca-d{position:absolute;right:-120px;bottom:-24px;width:460px;height:460px;opacity:.08;pointer-events:none;user-select:none}
+@media (min-width:900px){.marca-d{right:-60px;opacity:.12}}
+.escuro .marca-d{display:none}
 .barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(5vw,16px) 8px;max-width:900px;width:100%;margin:0 auto;position:relative;z-index:1}
 .voltar{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--suave);cursor:pointer;min-height:44px;padding:0 6px 0 0;font-size:15px}
 .escuro .voltar{color:#cdbfac}
@@ -209,7 +193,7 @@ svg.i{width:18px;height:18px;flex:none}
 .dica{color:var(--suave);font-size:14px;margin:0}
 .aviso{color:var(--ouro);font-size:15px;margin:12px 0 0;min-height:1.4em}
 .capitulo{text-align:center;max-width:560px;margin:auto}
-.capitulo .orn{width:92px;height:92px;margin:0 auto 20px;display:block}
+.capitulo .orn{width:200px;height:200px;margin:0 auto 18px;display:block}
 .capitulo h2{font-size:clamp(50px,10vw,78px);color:#f6efe4}
 .capitulo p{font:italic 500 clamp(23px,4.4vw,30px)/1.3 var(--serif);color:#d9cbb8;margin:16px auto 34px;max-width:22em}
 .capitulo .acoes{justify-content:center}
@@ -221,7 +205,7 @@ svg.i{width:18px;height:18px;flex:none}
 </style>
 <section class="tela" id="tela" hidden>
   <input type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-  <img class="marca-d" src="/marca/marca-dagua.svg" alt="">
+  <img class="marca-d" src="/marca/simbolo.webp" alt="">
   <header class="barra">
     <button type="button" class="voltar" id="voltar"><svg class="i"><use href="#volta"/></svg>Voltar</button>
     <span class="capn" id="capn"></span>
@@ -234,7 +218,7 @@ svg.i{width:18px;height:18px;flex:none}
 <style>
 .fim{align-content:center;justify-items:center;text-align:center}
 .fim .capa-txt{max-width:600px}
-.fim .orn{width:84px;height:84px;display:block;margin:0 auto 16px}
+.fim .orn{width:150px;height:150px;display:block;margin:0 auto 14px}
 .fim .capa-acoes{justify-content:center}
 .fim h1{font-size:clamp(50px,10vw,84px);margin:0 0 14px}
 .fim .boas{margin:0 auto}
@@ -253,7 +237,7 @@ svg.i{width:18px;height:18px;flex:none}
 </style>
 <section class="capa fim" id="fim" hidden>
   <div class="capa-txt anima">
-    <img class="orn" src="/marca/simbolo-compacto.svg" alt="">
+    <img class="orn" src="/marca/simbolo.webp" alt="">
     <h1 tabindex="-1">Pronto<span id="pnome"></span>.</h1>
     <p class="boas">Suas respostas chegaram até mim com segurança. Agora começo a preparar o seu Mapa da Imagem com todo o cuidado.</p>
     <ol class="passos">
@@ -273,7 +257,7 @@ svg.i{width:18px;height:18px;flex:none}
 
 <section class="capa fim" id="obrigada" hidden>
   <div class="capa-txt anima">
-    <img class="orn" src="/marca/simbolo-compacto.svg" alt="">
+    <img class="orn" src="/marca/simbolo.webp" alt="">
     <h1 tabindex="-1">Obrigada<span id="onome"></span>.</h1>
     <p class="boas">Agora é comigo. Vou olhar cada resposta com atenção para preparar o seu Mapa da Imagem.</p>
     <p class="assin-p">Com carinho, <span>Polly</span></p>
@@ -406,7 +390,7 @@ function render() {
   $('progFill').style.width = (feitas / PERGUNTAS * 100).toFixed(1) + '%';
   let html;
   if (T.t === 'cap') {
-    html = `<div class="capitulo"><img class="orn" src="/marca/simbolo-compacto.svg" alt=""><h2 id="qt" tabindex="-1">${esc(T.cap)}</h2><p>${esc(vc(T.frase))}</p><div class="acoes"><button type="button" class="btn-ouro" id="seguir">Vamos lá ${ICON('seta')}</button></div></div>`;
+    html = `<div class="capitulo"><img class="orn" src="/marca/simbolo.webp" alt=""><h2 id="qt" tabindex="-1">${esc(T.cap)}</h2><p>${esc(vc(T.frase))}</p><div class="acoes"><button type="button" class="btn-ouro" id="seguir">Vamos lá ${ICON('seta')}</button></div></div>`;
   } else {
     const auto = T.t === 'escala' && !valor(T);
     html = `<div class="qw">${conteudo(T)}<p class="aviso" id="aviso" role="status"></p><div class="acoes"${auto ? ' hidden' : ''}><button type="button" class="btn" id="seguir">${rotulo(T)} ${ICON('seta')}</button><span class="dica so-desk">${T.t === 'area' ? 'ou Ctrl + Enter' : 'ou pressione Enter'}</span></div></div>`;
@@ -552,7 +536,7 @@ const CAPITULOS = [
   { t: 'Suas percepções', ks: ['percepcoes'] },
   { t: 'Seus desejos', ks: ['objetivo', 'momento', 'extra'] }
 ];
-const ROSA_SVG = '<img class="orn-c" src="/marca/marca-dagua.png" alt="">';
+const ROSA_SVG = '<img class="orn-c" src="/marca/simbolo.webp" alt="">';
 function valorDe(k) { const c = campo(k), v = st.v[k]; if (c && c.tipo === 'check') return v ? 'Sim' : ''; return Array.isArray(v) ? v.join('; ') : String(v ?? '').trim(); }
 function papelRespostas() {
   const capa = `<section class="bl capa">${ROSA_SVG}<p class="pm">Polly Itacaramby</p><p class="pp">Terapeuta da Beleza</p><h2 class="pt">Mapa da Imagem</h2><p class="pn">${esc(st.v.nome || '')}</p><p class="pd">Minhas respostas · ${new Date().toLocaleDateString('pt-BR')}</p></section>`;
