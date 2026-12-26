@@ -41,10 +41,10 @@ As 15 frases do formulário são contadas por estilo (3 frases para cada um). Ca
 
 ### O arquivo do mapa dos traços de caráter
 
-No fim do formulário, a cliente informa se já tem o mapa feito por uma analista corporal. Há dois modos, escolhidos por `envioDoMapa` em `fontes/externo/config.json`:
+No fim do formulário, a cliente informa se já tem o mapa feito por uma analista corporal. Há dois modos, escolhidos por `envioDoMapa` em `fontes/externo/config.json` (hoje `true`, desde 26/12/2026):
 
 - **`false`:** a cliente manda o arquivo pelo WhatsApp da Polly, por um botão na tela final.
-- **`true`:** a cliente envia o arquivo no próprio formulário (PDF ou foto, até 3 arquivos de 10 MB). Ele fica na pasta privada `tracos` do Supabase, separado por ficha, e aparece na aba *Mapa da Imagem* da cliente. Só ligue depois de criar a pasta, com o trecho "Mapa dos traços de caráter" de `supabase/migracao.sql`.
+- **`true`:** a cliente envia o arquivo no próprio formulário (PDF ou foto, até 3 arquivos de 10 MB). Ele fica na pasta privada `tracos` do Supabase, separado por ficha, e aparece na aba *Mapa da Imagem* da cliente. A pasta e as permissões estão no trecho "Mapa dos traços de caráter" de `supabase/migracao.sql`.
 
 ## Estudo com IA
 
