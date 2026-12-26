@@ -4,31 +4,33 @@
     { id: 'voce', titulo: 'Sobre você', intro: 'Para a Polly te conhecer melhor.', campos: [
       { k: 'nome', label: 'Nome', q: 'Nome completo', tipo: 'text', obrig: true, auto: 'name' },
       { k: 'nascimento', label: 'Nascimento', q: 'Data de nascimento', tipo: 'data', auto: 'bday' },
-      { k: 'whats', label: 'WhatsApp', q: 'WhatsApp com DDD', tipo: 'tel', auto: 'tel' },
-      { k: 'email', label: 'E-mail', q: 'E-mail', tipo: 'email', auto: 'email' },
+      { k: 'whats', label: 'WhatsApp', q: 'WhatsApp com DDD', tipo: 'tel', obrig: true, auto: 'tel' },
+      { k: 'email', label: 'E-mail', q: 'E-mail', tipo: 'email', obrig: true, auto: 'email' },
       { k: 'insta', label: 'Instagram', q: 'Instagram', tipo: 'text', ph: '@seuperfil' },
       { k: 'cidade', label: 'Cidade', q: 'Cidade onde mora', tipo: 'text', auto: 'address-level2' },
       { k: 'profissao', label: 'Profissão', q: 'Profissão ou ocupação', tipo: 'text', auto: 'organization-title' }
     ]},
     { id: 'rotina', titulo: 'Sua rotina', intro: 'A roupa certa começa pela vida que você leva.', campos: [
       { k: 'rotina', label: 'Rotina', q: 'Como é a sua rotina hoje?', tipo: 'multi', ops: ['Trabalho fora, ambiente formal', 'Trabalho fora, ambiente casual', 'Trabalho em casa', 'Empreendo ou trabalho por conta', 'Cuido da casa e da família', 'Estudo', 'Rotina bem variada'] },
-      { k: 'ambientes', label: 'Ambientes', q: 'Quais ambientes você mais frequenta?', tipo: 'multi', ops: ['Reuniões e escritório', 'Atendimento ao público', 'Eventos e festas', 'Igreja', 'Academia', 'Viagens', 'Encontros e vida social', 'Redes sociais e gravações'] },
-      { k: 'tempo', label: 'Tempo para se arrumar', q: 'Quanto tempo você costuma levar para se arrumar?', tipo: 'one', ops: ['Até 10 minutos', 'De 10 a 30 minutos', 'De 30 minutos a 1 hora', 'Mais de 1 hora'] }
+      { k: 'ambientes', label: 'Ambientes', q: 'Quais ambientes você mais frequenta?', tipo: 'multi', ops: ['Em casa', 'Reuniões e escritório', 'Atendimento ao público', 'Eventos e festas', 'Igreja', 'Academia', 'Viagens', 'Encontros e vida social', 'Redes sociais e gravações'] },
+      { k: 'tempo', label: 'Tempo para se arrumar', q: 'Quanto tempo você costuma levar para se arrumar?', tipo: 'one', ops: ['Até 10 minutos', 'De 10 a 30 minutos', 'De 30 minutos a 1 hora', 'Mais de 1 hora', 'Não sei ao certo'] }
     ]},
     { id: 'imagem', titulo: 'Você e sua imagem', intro: 'Não existe resposta certa: responda pelo que você sente hoje.', campos: [
-      { k: 'satisfacao', label: 'Satisfação com a imagem', q: 'Hoje, como você se sente com a sua imagem?', tipo: 'one', ops: ['Muito insatisfeita', 'Insatisfeita', 'Neutra', 'Satisfeita', 'Muito satisfeita'] },
+      { k: 'satisfacao', label: 'Satisfação com a imagem', q: 'Como você se sente com a sua própria imagem?', tipo: 'one', ops: ['Muito insatisfeita', 'Insatisfeita', 'Neutra', 'Satisfeita', 'Muito satisfeita'] },
       { k: 'armario', label: 'Ao abrir o guarda-roupa', q: 'Quando você abre o guarda-roupa, o que acontece?', tipo: 'multi', ops: ['Sinto que não tenho nada para vestir', 'Tenho muita coisa, mas uso pouco', 'Fico perdida para combinar', 'Repito sempre os mesmos looks', 'As roupas não têm a minha cara', 'Me sinto bem e segura'] },
       { k: 'dificuldade', label: 'Maior dificuldade ao se vestir', q: 'Qual é a sua maior dificuldade na hora de se vestir?', tipo: 'area', obrig: true, ph: 'Conte com as suas palavras' },
-      { k: 'percebida', label: 'Como quer ser percebida', q: 'Como você gostaria de ser percebida? Escolha até 3.', tipo: 'multi', max: 3, ops: ['Elegante', 'Confiante', 'Acessível', 'Sofisticada', 'Criativa', 'Delicada', 'Poderosa', 'Natural', 'Moderna', 'Sensual', 'Profissional', 'Alegre'] },
-      { k: 'estilo', label: 'Estilo hoje', q: 'Como você descreveria o seu estilo hoje, em até 3 palavras?', tipo: 'text' }
+      { k: 'percebida', label: 'Como quer ser percebida', q: 'Como você gostaria de ser percebida pelos outros? Escolha até 3.', tipo: 'multi', max: 3, ops: ['Elegante', 'Confiante', 'Acessível', 'Sofisticada', 'Criativa', 'Delicada', 'Poderosa', 'Natural', 'Moderna', 'Sensual', 'Profissional', 'Alegre', 'Animada', 'Idônea', 'Discreta'] },
+      { k: 'estilo', label: 'Estilo hoje', q: 'Como você descreveria o seu modo de vestir hoje, em três palavras ou uma frase?', tipo: 'area' }
     ]},
     { id: 'guarda', titulo: 'Seu guarda-roupa', intro: 'Agora, um pouco sobre as suas escolhas.', campos: [
       { k: 'coresUsa', label: 'Cores que mais usa', q: 'Cores que você mais usa', tipo: 'text' },
       { k: 'coresEvita', label: 'Cores que evita', q: 'Cores que você evita', tipo: 'text' },
+      { k: 'maquiagem', label: 'Maquiagem no dia a dia', q: 'Você costuma usar maquiagem no seu dia a dia?', tipo: 'area' },
       { k: 'pecasAma', label: 'Peças que ama', q: 'Peças que você ama usar', tipo: 'text' },
       { k: 'pecasNao', label: 'Peças que não usa', q: 'Peças que você não usa de jeito nenhum', tipo: 'text' },
       { k: 'valorizar', label: 'Gosta de valorizar', q: 'O que você gosta de valorizar em você?', tipo: 'text' },
       { k: 'disfarcar', label: 'Prefere disfarçar', q: 'E o que prefere disfarçar?', tipo: 'text' },
+      { k: 'comprasOnde', label: 'Onde compra', q: 'Onde você costuma comprar suas roupas?', tipo: 'multi', ops: ['Loja física', 'Loja online', 'Loja de departamento', 'Não gosto de comprar roupas'] },
       { k: 'compras', label: 'Como compra', q: 'Como você costuma comprar roupas?', tipo: 'multi', ops: ['Por impulso, quando bate vontade', 'Só quando preciso', 'Com planejamento', 'Penso primeiro nos outros', 'Evito comprar'] },
       { k: 'influencia', label: 'Quem influencia', q: 'Quem mais influencia as suas escolhas de roupa?', tipo: 'multi', ops: ['Decido sozinha', 'Parceiro ou parceira', 'Família', 'Amigas', 'Redes sociais', 'Vendedoras e lojas'] }
     ]},
@@ -36,12 +38,14 @@
       { k: 'percepcoes', label: 'Percepções (v1)', tipo: 'escala', obrig: true }
     ]},
     { id: 'objetivos', titulo: 'Seus objetivos', intro: 'O que você quer conquistar com a consultoria.', campos: [
-      { k: 'objetivo', label: 'Expectativa', q: 'O que você espera da consultoria?', tipo: 'area' },
-      { k: 'momento', label: 'Momento de vida', q: 'Existe algum evento ou momento de vida motivando essa mudança?', tipo: 'text' },
-      { k: 'extra', label: 'Algo mais', q: 'Tem algo mais que a Polly precise saber?', tipo: 'area' }
+      { k: 'objetivo', label: 'Expectativa', q: 'O que você espera do seu Mapa da Imagem?', tipo: 'area' },
+      { k: 'momento', label: 'Momento de vida', q: 'Existe algum momento especial que te motiva a fazer uma mudança no seu estilo?', tipo: 'area' },
+      { k: 'extra', label: 'Algo mais', q: 'Tem mais alguma coisa que você gostaria de me contar sobre como você se veste?', tipo: 'area' },
+      { k: 'emocoes', label: 'Emoções e vestir', q: 'Você sente que suas emoções influenciam no modo como você se veste?', tipo: 'area' },
+      { k: 'tracos', label: 'Mapa dos traços de caráter', q: 'Você tem o mapa dos seus traços de caráter?', tipo: 'one', ops: ['Enviei o arquivo', 'Tenho e vou enviar depois', 'Ainda não tenho'] }
     ]},
     { id: 'envio', titulo: 'Para finalizar', intro: 'Só falta a sua autorização para a Polly usar as respostas.', campos: [
-      { k: 'lgpd', label: 'Consentimento LGPD', tipo: 'check', obrig: true, q: 'Autorizo a Polly Itacaramby a guardar e usar as minhas respostas, inclusive com o apoio de ferramentas digitais e de inteligência artificial, exclusivamente para preparar o meu Mapa da Imagem, de forma confidencial e conforme a LGPD (Lei nº 13.709/2018).' }
+      { k: 'lgpd', label: 'Consentimento LGPD', tipo: 'check', obrig: true, q: 'Autorizo a Polly Itacaramby a guardar e usar as minhas respostas e o arquivo que eu enviar, inclusive com o apoio de ferramentas digitais e de inteligência artificial, exclusivamente para preparar o meu Mapa da Imagem, de forma confidencial e conforme a LGPD (Lei nº 13.709/2018).' }
     ]}
   ],
   frases: [

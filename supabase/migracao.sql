@@ -97,6 +97,30 @@ drop policy if exists "equipe cuida dos relatorios" on public.relatorios;
 create policy "equipe cuida dos relatorios" on public.relatorios for all to authenticated using (privado.eh_equipe()) with check (privado.eh_equipe());
 create index if not exists relatorios_cliente on public.relatorios (cliente_id, criado desc);
 
+-- Mapa dos traços de caráter: o arquivo (PDF ou foto) que a cliente envia no fim do formulário.
+-- Pasta privada: cada cliente tem a sua (o id da ficha). Quem está no formulário só consegue ENVIAR; só a equipe vê, baixa e apaga.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('tracos', 'tracos', false, 10485760, array['application/pdf', 'image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do update set public = excluded.public, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+
+-- Só aceita arquivo de uma ficha que existe, veio do formulário e tem até 30 dias; no máximo 3 por ficha.
+create or replace function privado.pode_enviar_arquivo(caminho text) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select caminho ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[1-3]-[a-z0-9-]{1,60}\.(pdf|jpg|png|webp)$'
+    and exists (select 1 from public.clientes c where c.id::text = split_part(caminho, '/', 1) and c.origem = 'formulario' and c.criado > now() - interval '30 days')
+    and (select count(*) from storage.objects o where o.bucket_id = 'tracos' and o.name like split_part(caminho, '/', 1) || '/%') < 3;
+$$;
+revoke all on function privado.pode_enviar_arquivo(text) from public;
+grant usage on schema privado to anon;
+grant execute on function privado.pode_enviar_arquivo(text) to anon;
+
+drop policy if exists "cliente envia o mapa dos tracos" on storage.objects;
+create policy "cliente envia o mapa dos tracos" on storage.objects for insert to anon
+  with check (bucket_id = 'tracos' and privado.pode_enviar_arquivo(name));
+drop policy if exists "equipe cuida do mapa dos tracos" on storage.objects;
+create policy "equipe cuida do mapa dos tracos" on storage.objects for all to authenticated
+  using (bucket_id = 'tracos' and privado.eh_equipe()) with check (bucket_id = 'tracos' and privado.eh_equipe());
+
 -- Sinal de vida diário (mantém o projeto gratuito ativo)
 create table if not exists public.saude (id int primary key default 1 check (id = 1), visto timestamptz not null default now());
 alter table public.saude enable row level security;

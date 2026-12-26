@@ -28,12 +28,23 @@ Só os e-mails da tabela `equipe` do Supabase (hoje: itacarambypolly@gmail.com, 
 
 Na ficha da cliente, aba **Mapa da Imagem**:
 
-1. **Parte 1 · O gráfico:** lance os cinco percentuais da análise corporal (soma 100%, aceitando 99% ou 101% por arredondamento). Entram na combinação os estilos com 15% ou mais; dá para incluir ou tirar um estilo à mão. O Psicopata, com 15% ou mais, entra como modificador na direção A ou B: o sistema sugere e a Polly confirma.
+1. **Parte 1 · O gráfico:** lance os cinco percentuais do mapa dos traços de caráter (soma 100%, aceitando 99% ou 101% por arredondamento). Entram na combinação os 3 estilos com maior pontuação; dá para incluir ou tirar um estilo à mão. O Psicopata pode ser o principal ou um secundário quando está entre os 3 maiores; fora deles, com 15% ou mais, entra só como modificador. Nos dois casos, o sistema sugere a direção A ou B e a Polly confirma.
 2. **Montar o rascunho:** pelo método (textos da Polly, na hora) ou pelo ChatGPT (copiar o pedido, colar no ChatGPT e trazer a resposta).
 3. **Revisar:** todas as partes podem ser editadas. As dificuldades da Parte 3 podem ser marcadas ou desmarcadas.
 4. **Salvar versão e baixar o PDF.** As versões ficam em *Mapas anteriores*.
 
 As regras, os textos da Polly e os rascunhos para revisar estão na aba **Textos e regras**.
+
+### Contagem de "Suas percepções"
+
+As 15 frases do formulário são contadas por estilo (3 frases para cada um). Cada frase vale de 0 (nada a ver comigo) a 4 pontos (totalmente eu), então cada estilo vai de 0 a 12. A contagem aparece na ficha, ao lado do gráfico, e entra no relatório em *Como você se percebe*. Ela não muda os percentuais da análise corporal. Quando a cliente ainda não tem o mapa dos traços, o botão *Usar a contagem como gráfico* monta um gráfico inicial com ela.
+
+### O arquivo do mapa dos traços de caráter
+
+No fim do formulário, a cliente informa se já tem o mapa feito por uma analista corporal. Há dois modos, escolhidos por `envioDoMapa` em `fontes/externo/config.json`:
+
+- **`false`:** a cliente manda o arquivo pelo WhatsApp da Polly, por um botão na tela final.
+- **`true`:** a cliente envia o arquivo no próprio formulário (PDF ou foto, até 3 arquivos de 10 MB). Ele fica na pasta privada `tracos` do Supabase, separado por ficha, e aparece na aba *Mapa da Imagem* da cliente. Só ligue depois de criar a pasta, com o trecho "Mapa dos traços de caráter" de `supabase/migracao.sql`.
 
 ## Estudo com IA
 
@@ -50,6 +61,7 @@ A chave nunca vai para o site nem para este repositório.
 ## Segurança
 
 - O formulário público só consegue **enviar** respostas novas. Não lê, não altera e não apaga nada.
+- Com o envio do mapa dos traços ligado, o formulário só consegue **enviar** arquivos para uma ficha recém-criada (até 30 dias, no máximo 3). Só a equipe vê, baixa e apaga. Ao excluir uma cliente, os arquivos dela saem junto.
 - O painel exige login, e o banco só mostra os dados para quem está na tabela `equipe` (Row Level Security).
 - O endereço e a chave que aparecem em `publico/config.js` são públicos por natureza (chave *publishable* do Supabase). As chaves secretas ficam só no Supabase.
 
@@ -85,5 +97,5 @@ Netlify e Supabase no plano gratuito. A IA é paga por uso na Anthropic. O plano
 ## Atualizar o site
 
 1. Altere os arquivos em `fontes/`.
-2. Rode `python3 fontes/externo/montar.py` (lê o endereço do Supabase, o WhatsApp da Polly e o endereço do site de `fontes/externo/config.json`). Se mexeu no logo, rode antes `python3 fontes/marca/gerar.py`.
+2. Rode `python3 fontes/externo/montar.py` (lê o endereço do Supabase, o WhatsApp da Polly, o endereço do site e o modo de envio do mapa dos traços de `fontes/externo/config.json`). Se mexeu no logo, rode antes `python3 fontes/marca/gerar.py`.
 3. Envie para este repositório. O Netlify publica sozinho em cerca de 1 minuto.

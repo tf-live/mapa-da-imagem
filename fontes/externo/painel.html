@@ -176,6 +176,8 @@ details.card summary,.exemplo summary{cursor:pointer;font-weight:500;min-height:
 .acoes{display:flex;gap:8px;flex-wrap:wrap}
 .status{margin:0 0 12px}
 .status:empty{display:none}
+#percepResp{margin-top:20px}
+.col-esq>*+*{margin-top:20px}
 .mapa-grade{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:980px){.mapa-grade{grid-template-columns:minmax(0,1fr)}}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
@@ -197,6 +199,22 @@ details.card summary,.exemplo summary{cursor:pointer;font-weight:500;min-height:
 .pv-c{font:600 26px/1.15 var(--serif);margin:2px 0 6px!important}
 .ck2{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;cursor:pointer}
 .ck2 input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--sel)}
+.conta{list-style:none;margin:12px 0 0;padding:0}
+.conta li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.conta b{font-weight:500;display:flex;align-items:center;gap:8px}
+.conta em{font-style:normal;font-weight:600;white-space:nowrap}
+.conta em small{font-weight:400;color:var(--mute);font-size:14px}
+.conta .tr1{grid-column:1/-1;height:10px;border-radius:9px;background:#231d1a;overflow:hidden}
+.conta .tr1 i{display:block;height:100%;border-radius:9px;background:var(--c)}
+.conta span.mute{grid-column:1/-1;font-size:14px}
+.leitura{background:#1c1816;border-radius:14px;padding:12px 16px;margin:12px 0 0}
+.arqv{display:grid;gap:12px;margin:4px 0 0}
+.arqv:empty{display:none}
+.arqv figure{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#110f0e}
+.arqv img{display:block;width:100%;max-height:420px;object-fit:contain;background:#fff}
+.arqv figcaption{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:12px 14px}
+.arqv figcaption span{overflow-wrap:anywhere;flex:1 1 140px}
+.arqv figcaption small{display:block;color:var(--mute)}
 .vazio-papel{border:1.5px dashed var(--line);border-radius:20px;padding:40px 24px;text-align:center;color:var(--mute)}
 .ia-texto{background:#141110;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:16px}
 .ia-texto h3{font:600 26px/1.15 var(--serif);color:#e3c98f;margin:20px 0 8px}
@@ -233,19 +251,33 @@ details.card summary,.exemplo summary{cursor:pointer;font-weight:500;min-height:
     <div class="barra"><p class="mute">As respostas da cliente, com a identidade do Mapa da Imagem.</p><div class="acoes"><button type="button" class="btn" id="copiarResp">Copiar texto</button><button type="button" class="btn pri" id="pdfResp" hidden>Baixar PDF das respostas</button></div></div>
     <p class="mute status" id="stResp" role="status"></p>
     <article class="papel" id="papelResp"></article>
+    <div class="card" id="percepResp" hidden></div>
   </div>
 
   <div class="aba" id="aba-mapa" role="tabpanel" aria-labelledby="t-mapa" hidden>
     <div class="mapa-grade">
+      <div class="col-esq">
+      <div class="card">
+        <p class="parte">Arquivo da cliente</p>
+        <h2>Mapa dos traços de caráter</h2>
+        <p class="mute" id="arqInfo"></p>
+        <div class="arqv" id="arqLista"></div>
+        <div class="linha"><button type="button" class="btn mini" id="arqAnexar">Anexar arquivo</button><a class="btn mini" id="arqPedir" href="https://wa.me/" target="_blank" rel="noopener" hidden>Pedir pelo WhatsApp</a></div>
+        <p class="mute status" id="arqStatus" role="status"></p>
+        <input type="file" id="arqEntrada" accept="application/pdf,image/jpeg,image/png,image/webp" multiple hidden aria-label="Escolher arquivo para anexar">
+      </div>
       <div class="card">
         <p class="parte">Parte 1</p>
         <h2>O gráfico</h2>
-        <p class="mute">Lance os percentuais da análise corporal. A soma precisa dar 100%.</p>
+        <p class="mute">Lance os percentuais da análise corporal<span id="arqRef" hidden>, que estão no arquivo acima</span>. A soma precisa dar 100%.</p>
+        <p class="aviso" id="percOrigem" hidden>Este gráfico veio da contagem das percepções. Quando o mapa dos traços chegar, lance os percentuais dele aqui.</p>
         <div id="percs"></div>
         <div class="soma"><span id="soma">Soma: 0%</span><button type="button" class="btn mini" id="ajustar" hidden>Ajustar para 100%</button></div>
         <div id="participa"></div>
         <div id="direcao"></div>
         <div class="previa" id="previa"></div>
+      </div>
+      <div class="card" id="percepMapa" hidden></div>
       </div>
       <div class="col-rel">
         <div class="card"><div id="grafPrev"></div></div>
@@ -328,6 +360,7 @@ details.card summary,.exemplo summary{cursor:pointer;font-weight:500;min-height:
 <style>
 .papel{--mc:#d6b878;background:#121010;color:#ece4d8;border:1px solid #2a2420;max-width:880px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgb(0 0 0 / .45);font:16px/1.6 Jost,'Helvetica Neue',Arial,sans-serif}
 .papel.pdf{width:820px;max-width:none;border-radius:0;box-shadow:none}
+.papel.pdf .bl:has(+ .cont){padding-bottom:12px}
 .papel.pdf .orn-c{right:30px;opacity:.9}
 .papel.pdf .capa .pn,.papel.pdf .capa .pd,.papel.pdf .capa .pp{max-width:470px}
 .papel.pdf .capa .pc{max-width:470px;border-radius:22px;line-height:1.4}
@@ -457,16 +490,16 @@ const S = __SCHEMA__;
 __CONTEUDO__
 __LIVRO__
 const ORDEM = ['R', 'A', 'T', 'H', 'I'];
-const PAPEL = { predominante: 'Estilo predominante', secundario: 'Estilo secundário', modificador: 'Participa como modificador', fora: 'Não entra na combinação' };
+const PAPEL = { predominante: 'Estilo predominante', secundario: 'Estilo secundário', modificador: 'Participa só como modificador', fora: 'Não entra na combinação' };
 const ROSA = '<img class="orn-c" src="/marca/simbolo.webp" alt="">';
 const CAPS = Object.fromEntries(S.capitulos.map(c => [c.t, { ...c, escuro: '#d6b878', acento: '#c9a96a' }]));
 const CAPITULOS = [
   { t: 'Você', ks: ['nome', 'nascimento', 'whats', 'email', 'insta', 'cidade', 'profissao'] },
   { t: 'Sua rotina', ks: ['rotina', 'ambientes', 'tempo'] },
   { t: 'Sua imagem', ks: ['satisfacao', 'armario', 'dificuldade', 'percebida', 'estilo'] },
-  { t: 'Seu guarda-roupa', ks: ['coresUsa', 'coresEvita', 'pecasAma', 'pecasNao', 'valorizar', 'disfarcar', 'compras', 'influencia'] },
+  { t: 'Seu guarda-roupa', ks: ['coresUsa', 'coresEvita', 'maquiagem', 'pecasAma', 'pecasNao', 'valorizar', 'disfarcar', 'comprasOnde', 'compras', 'influencia'] },
   { t: 'Suas percepções', ks: ['percepcoes'] },
-  { t: 'Seus desejos', ks: ['objetivo', 'momento', 'extra'] }
+  { t: 'Seus desejos', ks: ['objetivo', 'momento', 'extra', 'emocoes', 'tracos'] }
 ];
 const EXEMPLO = { id: 'exemplo', ex: true, nome: 'Ana Ribeiro', criado: '2026-12-18', obs: '', inc: true, notas: 'Primeira conversa: falou rápido, riu de nervoso ao falar do corpo. Usou preto da cabeça aos pés.',
   perc: { R: 24, A: 28, T: 16, H: 12, I: 20 },
@@ -476,9 +509,9 @@ const EXEMPLO = { id: 'exemplo', ex: true, nome: 'Ana Ribeiro', criado: '2026-12
     dificuldade: 'Sinto que nada fica bom em mim e acabo sempre de preto, mesmo querendo usar cor.',
     percebida: ['Elegante', 'Confiante', 'Acessível'], estilo: 'básico, discreto, prático',
     coresUsa: 'preto, cinza e bege', coresEvita: 'vermelho e amarelo', pecasAma: 'calça preta de alfaiataria e cardigã', pecasNao: 'vestido justo e estampas grandes',
-    valorizar: 'olhos e cabelo', disfarcar: 'barriga', compras: ['Por impulso, quando bate vontade'], influencia: ['Amigas'],
+    maquiagem: 'Só batom, para o trabalho', valorizar: 'olhos e cabelo', disfarcar: 'barriga', comprasOnde: ['Loja online'], compras: ['Por impulso, quando bate vontade'], influencia: ['Amigas'],
     percepcoes: { R1: 4, H1: 2, A1: 5, I1: 3, T1: 2, A2: 5, R2: 4, T2: 3, I2: 3, H2: 3, I3: 2, T3: 4, H3: 2, R3: 5, A3: 4 },
-    objetivo: 'Quero me sentir bonita sem parecer outra pessoa.', momento: 'Assumi uma coordenação no trabalho', lgpd: true } };
+    objetivo: 'Quero me sentir bonita sem parecer outra pessoa.', momento: 'Assumi uma coordenação no trabalho', emocoes: 'Sim. Quando estou insegura, visto preto.', tracos: 'Enviei o arquivo', lgpd: true } };
 
 const KEY = 'mapa-polly-clientes-v1', KEY_AN = 'mapa-polly-analises-v1', KEY_ATUAL = 'mapa-polly-atual-v1';
 const CAMPOS = S.etapas.flatMap(e => e.campos);
@@ -504,25 +537,37 @@ function idade(nasc) {
 }
 
 // ================= lógica do mapa =================
-const BASE = ['R', 'A', 'H', 'I'];
 const parKey = (x, y) => [x, y].sort((a, b) => ORDEM.indexOf(a) - ORDEM.indexOf(b)).join('');
-function analisar(p, regras) {
-  const g = regras || {}, inc = g.inc || {};
+// Suas percepções: cada frase vale de 0 (nada a ver comigo) a 4 pontos (totalmente eu); até 12 pontos por estilo
+function contarPercepcoes(p) {
+  const pontos = Object.fromEntries(ORDEM.map(k => [k, 0])); let respondidas = 0;
+  for (const f of S.frases) { const n = +(p || {})[f.k]; if (n >= 1 && n <= 5) { pontos[f.f] += n - 1; respondidas++; } }
+  if (!respondidas) return null;
+  const total = ORDEM.reduce((t, k) => t + pontos[k], 0), max = Math.max(...ORDEM.map(k => pontos[k]));
+  const ordem = [...ORDEM].sort((a, b) => pontos[b] - pontos[a] || ORDEM.indexOf(a) - ORDEM.indexOf(b));
+  return { pontos, total, respondidas, ordem, perc: total ? arred(pontos) : null, topo: total ? ORDEM.filter(k => pontos[k] === max) : [], maximo: 4 * S.frases.filter(f => f.f === 'R').length };
+}
+function analisar(p, regras, percep) {
+  const g = regras || {}, inc = g.inc || {}, pts = contarPercepcoes(percep)?.pontos || {};
   const vals = Object.fromEntries(ORDEM.map(k => [k, Math.max(0, +p?.[k] || 0)]));
   const soma = ORDEM.reduce((s, k) => s + vals[k], 0);
-  const ordenar = arr => [...arr].sort((a, b) => vals[b] - vals[a] || ORDEM.indexOf(a) - ORDEM.indexOf(b));
-  const auto = Object.fromEntries(BASE.map(k => [k, vals[k] >= 15]));
-  let part = BASE.filter(k => inc[k] === true || (inc[k] !== false && auto[k])), semBase = false;
-  if (!part.length && soma) { part = [ordenar(BASE)[0]]; semBase = true; }
+  const igual = (a, b) => (g.origem === 'percepcoes' || vals[a] === vals[b]) && (pts[a] || 0) === (pts[b] || 0);
+  const ordenar = arr => [...arr].sort((a, b) => vals[b] - vals[a] || (pts[b] || 0) - (pts[a] || 0) || ORDEM.indexOf(a) - ORDEM.indexOf(b));
+  const fila = ordenar(ORDEM.filter(k => vals[k] > 0)), tres = fila.slice(0, 3);
+  const auto = Object.fromEntries(ORDEM.map(k => [k, tres.includes(k)]));
+  const empate = fila.length > 3 && igual(fila[2], fila[3]) && !ORDEM.some(k => typeof inc[k] === 'boolean') ? fila.filter(k => igual(k, fila[2])) : null;
+  let part = ORDEM.filter(k => inc[k] === true || (inc[k] !== false && auto[k])), semBase = false;
+  if (!part.length && soma) { part = [fila[0]]; semBase = true; }
   part = ordenar(part);
   const pred = part[0] || null, secs = part.slice(1);
-  const tAtiva = vals.T >= 15, lados = (vals.R + vals.A) - (vals.H + vals.I);
+  const tEstilo = part.includes('T'), tMod = !tEstilo && vals.T >= 15, tAtiva = tEstilo || tMod;
+  const lados = (vals.R + vals.A) - (vals.H + vals.I);
   const sugestao = tAtiva && Math.abs(lados) > 5 ? (lados > 0 ? 'A' : 'B') : null;
   const dirManual = tAtiva && (g.dir === 'A' || g.dir === 'B');
   const dir = tAtiva ? (dirManual ? g.dir : sugestao) : null;
   const papel = {};
-  for (const k of ORDEM) papel[k] = k === 'T' ? (tAtiva ? 'modificador' : 'fora') : k === pred ? 'predominante' : secs.includes(k) ? 'secundario' : 'fora';
-  return { v: vals, soma, ok: Math.abs(soma - 100) <= 1.0001, part, pred, secs, tAtiva, dir, sugestao, dirManual, precisaDir: tAtiva && !dir, papel, auto, inc, semBase,
+  for (const k of ORDEM) papel[k] = k === pred ? 'predominante' : secs.includes(k) ? 'secundario' : k === 'T' && tMod ? 'modificador' : 'fora';
+  return { v: vals, soma, ok: Math.abs(soma - 100) <= 1.0001, part, pred, secs, tEstilo, tMod, tAtiva, dir, sugestao, dirManual, precisaDir: tAtiva && !dir, papel, auto, inc, semBase, empate, empateTopo: part.length > 1 && igual(part[0], part[1]) ? part.filter(k => igual(k, part[0])) : null,
     proximos: part.length > 1 && vals[part[0]] - vals[part[part.length - 1]] <= 6 };
 }
 function arred(obj) {
@@ -549,11 +594,12 @@ function importar(txt) {
   return achou ? r : null;
 }
 const nomeCombo = a => a.part.map(k => E[k].estilo).join(' + ');
-const linhaArmadura = a => !a.tAtiva ? `A Mulher Armadura (${fmt(a.v.T)}) não entra: o traço Psicopata participa a partir de 15%.` : a.dir ? `A Mulher Armadura (${fmt(a.v.T)}) participa como modificador: ${DIRECOES[a.dir].titulo}.` : `A Mulher Armadura (${fmt(a.v.T)}) participa como modificador. Falta escolher a direção A ou B.`;
+const linhaArmadura = a => !a.tAtiva ? `A Mulher Armadura (${fmt(a.v.T)}) não entra: está fora dos 3 maiores e abaixo de 15%.`
+  : `A Mulher Armadura (${fmt(a.v.T)}) ${a.tEstilo ? `entra como estilo ${a.pred === 'T' ? 'principal' : 'secundário'}` : 'está fora dos estilos da combinação, mas participa como modificador'}. ${a.dir ? DIRECOES[a.dir].titulo + '.' : 'Falta escolher a direção A ou B.'}`;
 function waCliente(c) {
-  let d = String(c?.resp?.whats || '').replace(/\D/g, '');
-  if (d.length === 10 || d.length === 11) d = '55' + d;
-  return d.length >= 12 ? 'https://wa.me/' + d : '';
+  const v = String(c?.resp?.whats || '').trim(); let d = v.replace(/\D/g, '');
+  if (!v.startsWith('+') && (d.length === 10 || d.length === 11)) d = '55' + d;
+  return d.length >= (v.startsWith('+') ? 8 : 12) ? 'https://wa.me/' + d : '';
 }
 function valorResp(c, k) {
   const campo = campoDe(k), v = (c.resp || {})[k];
@@ -563,6 +609,7 @@ function valorResp(c, k) {
 
 // ================= armazenamento (Supabase) =================
 const CFG = window.MAPA_CONFIG || {};
+const ENVIO_ARQ = !!CFG.envioDoMapa;      // desligado: o mapa dos traços chega pelo WhatsApp
 const Store = { modo: 'local', clientes: [] };
 let sb = null, sessao = null, conectando = true, canal = null;
 const sujo = new Set(), fila = {};
@@ -614,6 +661,10 @@ async function escrever(id) {
   if (f.pend) { f.pend = false; escrever(id); } else sujo.delete(id);
 }
 async function excluirCliente(id) {
+  if (ENVIO_ARQ) try {                                                     // os arquivos da cliente saem junto com a ficha
+    const { data, error: eL } = await sb.storage.from('tracos').list(id, { limit: 100 }); if (eL) throw eL;
+    if (data?.length) { const r = await sb.storage.from('tracos').remove(data.map(f => id + '/' + f.name)); if (r.error) throw r.error; }
+  } catch (e) { faixa('Não consegui excluir os arquivos desta cliente agora, então a ficha foi mantida. Tente de novo.'); return; }
   const { error } = await sb.from('clientes').delete().eq('id', id);
   if (error) { faixa('Não consegui excluir agora. Tente de novo.'); return; }
   Store.clientes = Store.clientes.filter(c => c.id !== id);
@@ -697,6 +748,7 @@ function atual() {
 function ir(v) { if (location.hash === '#' + v) rota(); else location.hash = v; }
 function abrirCaso(id, aba) {
   st.atual = id; st.aba = aba || 'respostas';
+  document.querySelectorAll('#v-caso [role=status]').forEach(s => { s.textContent = ''; });      // avisos da cliente anterior
   if (id === 'exemplo') { st.ex = null; anExemplo = []; versExemplo = []; }
   try { localStorage.setItem(KEY_ATUAL, id); } catch (e) {}
   ir('caso');
@@ -728,7 +780,7 @@ addEventListener('hashchange', rota);
 function comboCurto(c) {
   const a = c.perc ? analisarCliente(c) : null;
   if (!a || !a.ok) return 'Sem gráfico ainda';
-  return a.part.map(k => E[k].curto).join(' + ') + (a.tAtiva ? ' · Armadura' : '');
+  return a.part.map(k => E[k].curto).join(' + ') + (a.tMod ? ' · Armadura' : '');
 }
 function item(c) {
   const a = c.perc ? analisarCliente(c) : null, ok = a && a.ok;
@@ -813,7 +865,7 @@ function renderCabecalho() {
   const R = c.resp || {}, id = idade(R.nascimento);
   $('cMeta').textContent = [id ? `${id} anos` : '', R.profissao, R.cidade, c.criado ? `ficha criada em ${dataBR(c.criado)}` : ''].filter(Boolean).join(' · ');
   const a = c.perc ? analisarCliente(c) : null;
-  $('cCombo').innerHTML = a && a.ok ? [...a.part.map(k => `<span class="chip"><i style="background:${E[k].cor}"></i>${E[k].estilo} · ${fmt(a.v[k])}</span>`), a.tAtiva ? `<span class="chip"><i style="background:${E.T.cor}"></i>Armadura · ${a.dir ? DIRECOES[a.dir].curto : 'escolher direção'}</span>` : ''].join('') : '<span class="chip">Gráfico ainda não lançado</span>';
+  $('cCombo').innerHTML = a && a.ok ? [...a.part.map(k => `<span class="chip"><i style="background:${E[k].cor}"></i>${E[k].estilo} · ${fmt(a.v[k])}${k === 'T' ? ` · ${a.dir ? DIRECOES[a.dir].curto : 'escolher direção'}` : ''}</span>`), a.tMod ? `<span class="chip"><i style="background:${E.T.cor}"></i>Armadura · ${a.dir ? DIRECOES[a.dir].curto : 'escolher direção'}</span>` : ''].join('') : '<span class="chip">Gráfico ainda não lançado</span>';
 }
 function renderCaso() {
   const c = atual(); if (!c) return;
@@ -826,7 +878,7 @@ function mostrarAba(aba) {
   st.aba = aba;
   for (const a of ['respostas', 'mapa', 'ia', 'notas']) { $('aba-' + a).hidden = a !== aba; $('t-' + a).setAttribute('aria-selected', a === aba); }
   const c = atual(); if (!c) return;
-  if (aba === 'respostas') { $('papelResp').innerHTML = respostasHTML(c); $('stResp').textContent = ''; }
+  if (aba === 'respostas') { $('papelResp').innerHTML = respostasHTML(c); $('stResp').textContent = ''; renderPercepcoes(c); }
   if (aba === 'mapa') renderAbaMapa(c);
   if (aba === 'ia') { ouvirAnalises(c.id); atualizarIA(); }
   if (aba === 'notas') $('notas').value = c.notas || '';
@@ -873,14 +925,14 @@ const ROTULOS_P4 = [['conflito', '1. O principal conflito da combinação'], ['o
 const ORIGEM = { metodo: 'montado pelo método', chatgpt: 'rascunho do ChatGPT', ia: 'IA automática', editado: 'revisado pela Polly' };
 const minus = s => s ? s.charAt(0).toLowerCase() + s.slice(1) : '';
 const semAspas = s => String(s || '').trim().replace(/^[“"']+|[”"']+$/g, '').trim();
-const analisarCliente = c => analisar(c?.perc || {}, c?.regras);
+const analisarCliente = c => analisar(c?.perc || {}, c?.regras, c?.resp?.percepcoes);
 let versAtuais = [], versExemplo = [], previaT = null;
 
 // ---- gráfico: rosca + barras (cores da colorterapia, testadas para leitura no fundo escuro)
 function graficoHTML(perc, part, tAtiva, dir, grande) {
   const v = Object.fromEntries(ORDEM.map(k => [k, Math.max(0, +perc?.[k] || 0)]));
   const soma = ORDEM.reduce((s, k) => s + v[k], 0) || 1;
-  const entra = k => k === 'T' ? !!tAtiva : part.includes(k);
+  const entra = k => part.includes(k) || (k === 'T' && !!tAtiva);
   const r = 70, C = 2 * Math.PI * r; let acc = 0;
   const segs = ORDEM.filter(k => v[k] > 0).map(k => {
     const len = C * v[k] / soma, gap = Math.min(2.4, len / 3);
@@ -890,7 +942,7 @@ function graficoHTML(perc, part, tAtiva, dir, grande) {
   const pred = part[0];
   const rosca = `<div class="rosca"><svg viewBox="0 0 180 180" role="img" aria-label="Gráfico em rosca com os cinco traços"><g transform="rotate(-90 90 90)">${segs}</g></svg><div class="rosca-c">${pred ? `<b>${fmt(v[pred])}</b><span>${E[pred].curto}</span>` : ''}</div></div>`;
   const max = Math.max(...ORDEM.map(k => v[k]), 1);
-  const papel = k => k === 'T' ? (tAtiva ? `Modificador${dir ? ' · ' + DIRECOES[dir].curto : ''}` : 'Não entra · abaixo de 15%') : k === pred ? 'Predominante' : part.includes(k) ? 'Secundário' : 'Não entra';
+  const papel = k => (k === pred ? 'Predominante' : part.includes(k) ? 'Secundário' : k === 'T' && tAtiva ? 'Modificador' : 'Não entra') + (k === 'T' && tAtiva && dir ? ' · ' + DIRECOES[dir].curto : '');
   const barras = `<div class="barras">${ORDEM.map(k => `<div class="br${entra(k) ? '' : ' fora'}"><div class="bt"><i class="dot" style="background:${E[k].cor}"></i><b>${E[k].estilo}</b><span>${E[k].traco} · ${E[k].rotulo}</span></div><div class="bv">${fmt(v[k])}</div><div class="bb"><i style="width:${(v[k] / max * 100).toFixed(1)}%;background:${E[k].cor}"></i></div><div class="btag">${papel(k)}</div></div>`).join('')}</div>`;
   return `<div class="graf${grande ? ' grande' : ''}">${rosca}${barras}</div>`;
 }
@@ -898,27 +950,107 @@ function graficoHTML(perc, part, tAtiva, dir, grande) {
 // ---- estilos que entram e direção da Mulher Armadura
 function participacaoHTML(a) {
   if (!a.soma) return '';
-  const manual = k => a.inc[k] === true || a.inc[k] === false;
-  const linhas = BASE.map(k => `<label class="pt-l"><input type="checkbox" data-part="${k}" ${a.part.includes(k) ? 'checked' : ''}><i class="dot" style="background:${E[k].cor}"></i><span><b>${E[k].estilo}</b> <span class="mute">${fmt(a.v[k])} · ${manual(k) ? 'ajuste manual' : a.auto[k] ? '15% ou mais' : 'abaixo de 15%'}</span></span></label>`).join('');
-  return `<h3>Estilos na combinação</h3><p class="mute">Entram os estilos com 15% ou mais. Marque ou desmarque para ajustar.</p>${linhas}${BASE.some(manual) ? '<button type="button" class="btn mini" id="partAuto">Voltar à regra dos 15%</button>' : ''}${a.semBase ? '<p class="mute">Nenhum estilo chegou a 15%: o maior entrou sozinho como base.</p>' : ''}`;
+  const manual = k => typeof a.inc[k] === 'boolean';
+  const nota = k => manual(k) ? 'ajuste manual' : a.auto[k] ? 'entre os 3 maiores' : k === 'T' && a.tMod ? 'fora dos 3 maiores: entra só como modificador' : 'fora dos 3 maiores';
+  const linhas = ORDEM.map(k => `<label class="pt-l"><input type="checkbox" data-part="${k}" ${a.part.includes(k) ? 'checked' : ''}><i class="dot" style="background:${E[k].cor}"></i><span><b>${E[k].estilo}</b> <span class="mute">${fmt(a.v[k])} · ${nota(k)}</span></span></label>`).join('');
+  return `<h3>Estilos na combinação</h3><p class="mute">Entram os 3 estilos com maior pontuação. Marque ou desmarque para ajustar.</p>${a.empate ? `<p class="aviso">Empate entre ${esc(listaBR(a.empate.map(k => E[k].estilo)))}. Por enquanto entrou ${esc(listaBR(a.empate.filter(k => a.part.includes(k)).map(k => E[k].estilo)))}: troque se preferir.</p>` : ''}${a.empateTopo ? `<p class="aviso">Empate no primeiro lugar entre ${esc(listaBR(a.empateTopo.map(k => E[k].estilo)))}. Ficou como principal: ${esc(E[a.pred].estilo)}. Para trocar, ajuste os percentuais acima.</p>` : ''}${linhas}${ORDEM.some(manual) ? '<button type="button" class="btn mini" id="partAuto">Voltar aos 3 maiores</button>' : ''}${a.semBase ? '<p class="mute">Todos foram desmarcados: o maior ficou sozinho como base.</p>' : ''}`;
 }
 function direcaoHTML(a) {
   if (!a.soma) return '';
-  if (!a.tAtiva) return `<p class="mute dir-off">Mulher Armadura (${fmt(a.v.T)}): não entra. O traço Psicopata participa a partir de 15%.</p>`;
+  if (!a.tAtiva) return `<p class="mute dir-off">Mulher Armadura (${fmt(a.v.T)}): não entra. Fora dos 3 maiores, ela só participa a partir de 15%.</p>`;
   const lados = `Rejeitado + Abandonado = ${fmt(a.v.R + a.v.A)}; Humilhado + Injustiçado = ${fmt(a.v.H + a.v.I)}`;
   const sug = a.sugestao ? `Sugestão do sistema: ${DIRECOES[a.sugestao].titulo} (${lados}).` : `Os dois lados estão próximos (${lados}): escolha a direção.`;
   const estado = a.dirManual ? `Direção confirmada pela Polly${a.sugestao && a.sugestao !== a.dir ? ', diferente da sugestão' : ''}.` : a.dir ? 'Usando a sugestão. Toque numa opção para confirmar ou trocar.' : '';
-  return `<h3>Direção da Mulher Armadura</h3><p class="mute">O Psicopata (${fmt(a.v.T)}) participa como modificador, nunca como sexto estilo nem como predominante. ${sug}</p>${['A', 'B'].map(d => `<label class="pt-l"><input type="radio" name="dirT" value="${d}" ${a.dir === d ? 'checked' : ''}><span><b>${DIRECOES[d].titulo}</b><br><span class="mute">${DIRECOES[d].texto}</span></span></label>`).join('')}${estado ? `<p class="mute">${estado}</p>` : ''}`;
+  const como = a.tEstilo ? `está entre os estilos da combinação, como ${a.pred === 'T' ? 'principal' : 'secundário'}, e a direção ajusta o texto do relatório` : 'participa como modificador';
+  return `<h3>Direção da Mulher Armadura</h3><p class="mute">O Psicopata (${fmt(a.v.T)}) ${como}. ${sug}</p>${['A', 'B'].map(d => `<label class="pt-l"><input type="radio" name="dirT" value="${d}" ${a.dir === d ? 'checked' : ''}><span><b>${DIRECOES[d].titulo}</b><br><span class="mute">${DIRECOES[d].texto}</span></span></label>`).join('')}${estado ? `<p class="mute">${estado}</p>` : ''}`;
 }
+
+// ---- Suas percepções contadas por estilo
+function percepcoesHTML(c, noMapa) {
+  const n = contarPercepcoes(c.resp?.percepcoes); if (!n) return '';
+  const a = c.perc ? analisarCliente(c) : null, corpo = a && a.soma && c.regras?.origem !== 'percepcoes' ? a : null;
+  const pcts = k => c.regras?.origem === 'percepcoes' && c.perc ? c.perc[k] : Math.round(n.pontos[k] / n.total * 100);      // iguais em pontos, iguais em %
+  const linhas = n.ordem.map(k => `<li style="--c:${E[k].cor}"><b><i class="dot"></i>${E[k].estilo}</b><em>${n.pontos[k]} <small>de ${n.maximo}</small></em><div class="tr1"><i style="width:${(n.pontos[k] / n.maximo * 100).toFixed(1)}%"></i></div><span class="mute">${E[k].rotulo} · ${n.total ? pcts(k) + '% das percepções' : 'sem pontos'}${corpo ? ` · ${fmt(corpo.v[k])} no gráfico` : ''}</span></li>`).join('');
+  let leitura = '';
+  if (n.respondidas < S.frases.length) leitura = `Ela respondeu ${n.respondidas} das ${S.frases.length} frases: a contagem está incompleta.`;
+  else if (!n.total) leitura = 'Ela marcou “Nada a ver comigo” em todas as frases.';
+  else {
+    leitura = `Ela mais se reconhece em ${listaBR(n.topo.map(k => E[k].estilo))}.`;
+    if (corpo && corpo.pred) leitura += n.topo.includes(corpo.pred) ? ' O gráfico aponta o mesmo estilo principal.' : ` No gráfico, o principal é ${E[corpo.pred].estilo}: vale conversar sobre essa diferença.`;
+  }
+  const usar = noMapa && !(a && a.soma) && n.perc ? '<div class="linha"><button type="button" class="btn mini" id="usarPercep">Usar a contagem como gráfico</button></div><p class="mute">Só para quando ela ainda não tem o mapa dos traços. São 3 frases por estilo, então é uma leitura inicial.</p>' : '';
+  return `<p class="parte">Suas percepções</p><h2>Contagem por estilo</h2><p class="mute">Cada frase vale de 0 (nada a ver comigo) a 4 pontos (totalmente eu).</p><ul class="conta">${linhas}</ul><p class="leitura">${esc(leitura)}</p>${usar}`;
+}
+function renderPercepcoes(c) {
+  for (const [id, noMapa] of [['percepResp', false], ['percepMapa', true]]) { const h = percepcoesHTML(c, noMapa); $(id).innerHTML = h; $(id).hidden = !h; }
+}
+$('percepMapa').addEventListener('click', e => {
+  if (e.target.id !== 'usarPercep') return;
+  const c = atual(), n = contarPercepcoes(c.resp?.percepcoes); if (!n?.perc) return;
+  c.perc = { ...n.perc }; c.regras = { ...c.regras, origem: 'percepcoes' };
+  salvarCliente(c); renderAbaMapa(c);
+});
+
+// ---- arquivo enviado pela cliente: o mapa dos traços de caráter (área privada; só a equipe abre)
+const BALDE = 'tracos', ARQ_TIPOS = { 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+let arqsAtuais = [];
+async function listarArquivos(cid) {
+  const { data, error } = await sb.storage.from(BALDE).list(cid, { limit: 50, sortBy: { column: 'created_at', order: 'asc' } });
+  if (error) throw error;
+  const fs = (data || []).filter(f => f.id); if (!fs.length) return [];
+  const { data: links, error: e2 } = await sb.storage.from(BALDE).createSignedUrls(fs.map(f => cid + '/' + f.name), 3600);
+  if (e2) throw e2;
+  return fs.map((f, i) => ({ caminho: cid + '/' + f.name, nome: f.name.replace(/^[^-]+-/, '').replace(/-/g, ' '), tipo: f.metadata?.mimetype || '', criado: f.created_at, url: links[i]?.signedUrl || '' }));
+}
+function renderArquivos(c) {
+  const t = c.resp?.tracos || '', ops = campoDe('tracos').ops, w = waCliente(c);
+  $('arqInfo').textContent = arqsAtuais.length ? 'Use este arquivo para lançar os percentuais do gráfico.' : c.ex ? 'Aqui aparece o arquivo que a cliente envia no fim do formulário.'
+    : !ENVIO_ARQ ? (t === ops[1] ? 'Ela tem o mapa e vai mandar pelo WhatsApp.' : t === ops[2] ? 'Ela ainda não tem esse mapa.' : 'Se ela já tiver esse mapa, peça pelo WhatsApp.')
+    : t === ops[0] ? 'Ela escolheu um arquivo, mas ele não chegou. Peça de novo pelo WhatsApp e anexe aqui.' : t === ops[1] ? 'Ela tem o mapa e disse que vai enviar depois.' : t === ops[2] ? 'Ela ainda não tem esse mapa.' : 'Nenhum arquivo ainda. Se ela mandar pelo WhatsApp, anexe aqui.';
+  $('arqLista').innerHTML = arqsAtuais.map((f, i) => `<figure>${f.tipo.startsWith('image/') && f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.url)}" alt="Mapa dos traços de caráter enviado pela cliente"></a>` : ''}<figcaption><span>${esc(f.nome)}<small>${f.criado ? 'recebido em ' + dataBR(f.criado) : ''}</small></span><div class="acoes"><a class="btn mini pri" href="${esc(f.url)}" target="_blank" rel="noopener">Abrir</a><button type="button" class="btn mini perigo" data-arq="${i}">Excluir</button></div></figcaption></figure>`).join('');
+  $('arqRef').hidden = !arqsAtuais.length;
+  $('arqPedir').hidden = !w || arqsAtuais.length > 0 || t === ops[2];
+  if (w) $('arqPedir').href = w + '?text=' + encodeURIComponent(`Oi${c.nome ? ', ' + String(c.nome).trim().split(/\s+/)[0] : ''}! Aqui é a Polly. Para o seu Mapa da Imagem ficar mais completo, me envia por aqui o arquivo do seu mapa dos traços de caráter?`);
+}
+async function carregarArquivosUI(c) {
+  arqsAtuais = []; $('arqStatus').textContent = ''; $('arqAnexar').disabled = !!c.ex; $('arqAnexar').hidden = !ENVIO_ARQ; renderArquivos(c);
+  if (c.ex || !ENVIO_ARQ) return;
+  $('arqInfo').textContent = 'Procurando o arquivo…';
+  let lista; try { lista = await listarArquivos(c.id); } catch (e) { lista = null; }
+  if (st.atual !== c.id) return;
+  arqsAtuais = lista || []; renderArquivos(c);
+  if (!lista) $('arqInfo').textContent = 'Não consegui abrir os arquivos agora. Confira a internet e abra a ficha de novo.';
+}
+$('arqAnexar').addEventListener('click', () => $('arqEntrada').click());
+$('arqEntrada').addEventListener('change', async e => {
+  const c = atual(), lista = [...e.target.files]; e.target.value = ''; if (!c || c.ex || !lista.length) return;
+  $('arqAnexar').disabled = true; $('arqStatus').textContent = 'Enviando…'; let erro = '';
+  for (const f of lista) {
+    const ext = ARQ_TIPOS[f.type];
+    if (!ext) { erro = `“${f.name}”: envie em PDF, JPG ou PNG.`; continue; }
+    if (f.size > 10485760) { erro = `“${f.name}” passa de 10 MB.`; continue; }
+    const base = norm(f.name.replace(/\.[^.]*$/, '')).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'mapa-dos-tracos';
+    const { error } = await sb.storage.from(BALDE).upload(`${c.id}/${Date.now().toString(36)}-${base}.${ext}`, f, { contentType: f.type });
+    if (error) erro = 'Não consegui enviar agora. Confira a internet e tente de novo.';
+  }
+  await carregarArquivosUI(c); $('arqStatus').textContent = erro || 'Arquivo anexado.';
+});
+$('arqLista').addEventListener('click', async e => {
+  const b = e.target.closest('[data-arq]'); if (!b) return;
+  if (!b.dataset.conf) { b.dataset.conf = '1'; b.textContent = 'Confirmar exclusão'; return; }
+  const c = atual(), { error } = await sb.storage.from(BALDE).remove([arqsAtuais[+b.dataset.arq].caminho]);
+  if (error) { $('arqStatus').textContent = 'Não consegui excluir agora.'; return; }
+  await carregarArquivosUI(c);
+});
 
 // ---- montagem pelo método (sem IA)
 function escolherDifs(a) {
-  const peso = k => (a.part.includes(k) || (k === 'T' && a.tAtiva)) ? a.v[k] : 0;
+  const peso = k => (a.part.includes(k) || (k === 'T' && a.tMod)) ? a.v[k] : 0;
   const n = a.part.length <= 1 ? 3 : a.part.length === 2 ? 4 : 5;
   const lista = DIFS.map(d => { const ks = d.estilos.filter(k => peso(k) > 0); return { d, ks, s: ks.reduce((s, k) => s + peso(k), 0) + 8 * Math.max(0, ks.length - 1) }; })
     .filter(x => x.s > 0).sort((x, y) => y.s - x.s);
   const escolha = lista.slice(0, n);
-  const ativos = [...a.part, ...(a.tAtiva ? ['T'] : [])].sort((x, y) => a.v[y] - a.v[x]);
+  const ativos = [...a.part, ...(a.tMod ? ['T'] : [])].sort((x, y) => a.v[y] - a.v[x]);
   for (const k of ativos) if (!escolha.some(x => x.ks.includes(k))) { const extra = lista.find(x => x.ks.includes(k) && !escolha.includes(x)); if (extra) escolha.push(extra); }
   return escolha.map(x => x.d.id);
 }
@@ -926,31 +1058,47 @@ function textoDifs(ids) {
   const itens = ids.map(id => DIFS.find(d => d.id === id)).filter(Boolean);
   return ['Estas são possibilidades para observar, e não certezas. Elas aparecem pela forma como os seus estilos se combinam:', '', ...itens.map(d => '- ' + d.texto)].join('\n');
 }
+// Como a cliente se percebe (contagem das 15 frases), comparado com o gráfico. Rascunho para a Polly revisar.
+function textoPercepcoes(c, a) {
+  const n = contarPercepcoes(c.resp?.percepcoes);
+  if (!n || !n.total || n.respondidas < S.frases.length || c.regras?.origem === 'percepcoes') return '';
+  if (n.topo.length > 3) return 'Nas frases que você respondeu, os estilos aparecem com forças muito parecidas, sem um que se destaque.';
+  const um = n.topo.length === 1, nomes = listaBR(n.topo.map(k => 'a ' + E[k].estilo)), pts = `${n.pontos[n.topo[0]]} de ${n.maximo} pontos${um ? '' : ' cada'}`;
+  const abre = um ? `Nas frases que você respondeu, o estilo em que você mais se reconheceu foi ${nomes} (${pts}).` : `Nas frases que você respondeu, os estilos em que você mais se reconheceu foram ${nomes} (${pts}).`;
+  const P = E[a.pred];
+  if (n.topo.includes(a.pred)) return `${abre} Isso acompanha o seu gráfico, em que a ${P.estilo} também é a mais forte.`;
+  if (n.topo.some(k => a.part.includes(k))) return `${abre} No seu gráfico ${um ? 'ela também participa' : 'eles também aparecem'}, mas quem tem mais força é a ${P.estilo}. Essa diferença entre o que o gráfico mostra e o que você percebe em si pode ser um bom ponto de reflexão.`;
+  return `${abre} No seu gráfico, porém, quem aparece com mais força é a ${P.estilo}. Essa diferença entre o que o gráfico mostra e o que você percebe em si pode ser um bom ponto de reflexão.`;
+}
 function montarRelatorio(c, a) {
   const P = E[a.pred], S = a.secs.map(k => E[k]), todos = a.part.map(k => E[k]);
-  const T = a.tAtiva ? E.T : null, D = a.tAtiva && a.dir ? DIRECOES[a.dir] : null;
-  const pct = k => fmt(a.v[k]), qtd = ['', 'um', 'dois', 'três', 'quatro'][todos.length];
+  const T = a.tMod ? E.T : null, D = a.tAtiva && a.dir ? DIRECOES[a.dir] : null;      // T: só quando a Armadura entra como modificador
+  const pct = k => fmt(a.v[k]), qtd = ['', 'um', 'dois', 'três', 'quatro', 'cinco'][todos.length];
   const p2 = [];
   if (!S.length) p2.push(`A sua imagem é conduzida principalmente pela ${P.estilo} (${pct(P.k)}). Os outros estilos aparecem com menos força no seu gráfico e, por isso, não entram na combinação.`);
   else if (a.proximos) p2.push(`O seu gráfico mostra uma combinação de ${qtd} estilos com percentuais próximos: ${listaBR(todos.map(e => `${e.estilo} (${pct(e.k)})`))}. Por isso, nenhum deles sozinho explica a sua relação com a roupa: eles atuam juntos e podem modificar a expressão um do outro.`);
   else p2.push(`O seu gráfico mostra a ${P.estilo} como estilo predominante (${pct(P.k)}), combinada com ${listaBR(S.map(e => `a ${e.estilo} (${pct(e.k)})`))}. O estilo predominante dá o tom, mas não determina sozinho a sua relação com a roupa: os estilos secundários também participam e modificam a sua expressão.`);
-  for (const e of todos) p2.push('', `**${e.estilo} · ${pct(e.k)} · ${e === P ? 'predominante' : 'secundário'}**`, `${e.visao} O que pode acrescentar à sua imagem: ${e.acrescenta}.`);
+  for (const e of todos) p2.push('', `**${e.estilo} · ${pct(e.k)} · ${e === P ? 'predominante' : 'secundário'}**`, `${e.visao} O que pode acrescentar à sua imagem: ${e.acrescenta}.${e.k === 'T' && D ? ` Na sua combinação, ela aparece na direção ${a.dir}: ${minus(D.texto)}` : ''}`);
   const pares = [];
   for (let i = 0; i < todos.length; i++) for (let j = i + 1; j < todos.length; j++) pares.push([todos[i], todos[j]]);
   if (pares.length) p2.push('', '**Como os estilos interagem**', ...pares.map(([x, y]) => `- ${x.estilo} + ${y.estilo}: ${PARES[parKey(x.k, y.k)].texto}`));
   if (T) {
-    p2.push('', `**Mulher Armadura · ${pct('T')} · participa como modificador**`, `O traço Psicopata participa da sua combinação, mas não como um estilo a mais nem como predominante. ${D ? D.texto : 'A direção ainda precisa ser definida pela Polly.'}`);
+    p2.push('', `**Mulher Armadura · ${pct('T')} · participa como modificador**`, `O traço Psicopata não está entre os estilos principais da sua combinação, mas participa como modificador. ${D ? D.texto : 'A direção ainda precisa ser definida pela Polly.'}`);
     if (D) p2.push(...D.grupo.filter(k => a.part.includes(k)).map(k => `- Mulher Armadura + ${E[k].estilo}: ${PARES[parKey('T', k)].texto}`));
   }
+  const percebe = textoPercepcoes(c, a);
+  if (percebe) p2.push('', '**Como você se percebe**', percebe);
   p2.push('', '**A dinâmica principal**', S.length
     ? `A dinâmica principal da sua combinação pode ser o encontro entre a necessidade de ${P.necessidade} (${P.estilo}) e a de ${S[0].necessidade} (${S[0].estilo})${S[1] ? `, com a influência da necessidade de ${S[1].necessidade} (${S[1].estilo})` : ''}.${a.proximos ? ' Como os percentuais são próximos, essas necessidades podem se alternar conforme o momento e o ambiente.' : ''}`
     : `A dinâmica principal da sua imagem pode estar ligada à necessidade de ${P.necessidade}.`);
   const difs = escolherDifs(a);
   const ativos = [...todos, ...(T ? [T] : [])];
+  // a Armadura intensifica o conflito quando está por fora dele: como modificador ou como terceiro estilo
+  const reforco = D && (T || (a.tEstilo && a.pred !== 'T' && a.secs[0] !== 'T')) ? ` A Mulher Armadura pode intensificar esse movimento, porque ${minus(D.texto)}` : '';
   const p4 = {
     conflito: S.length
-      ? `O principal conflito da sua combinação pode estar entre a ${P.estilo} e a ${S[0].estilo}. ${PARES[parKey(P.k, S[0].k)].texto}${D ? ` A Mulher Armadura pode intensificar esse movimento, porque ${minus(D.texto)}` : ''}`
-      : `O principal ponto de atenção da ${P.estilo} pode ser: ${minus(P.dificuldade)}${D ? ` A Mulher Armadura pode intensificar esse movimento, porque ${minus(D.texto)}` : ''}`,
+      ? `O principal conflito da sua combinação pode estar entre a ${P.estilo} e a ${S[0].estilo}. ${PARES[parKey(P.k, S[0].k)].texto}${reforco}`
+      : `O principal ponto de atenção da ${P.estilo} pode ser: ${minus(P.dificuldade)}${reforco}`,
     observar: ['Uma situação que merece atenção em cada estilo da sua combinação:', '', ...ativos.map(e => `- ${e.estilo}: ${minus(e.dificuldade)}`)].join('\n'),
     equilibrar: ['A proposta não é eliminar características nem mudar quem você é, e sim ampliar as suas possibilidades de expressão. Para equilibrar os seus estilos, pode ajudar:', '', ...ativos.map(e => `- ${e.foco}`)].join('\n'),
     praticas: [...todos.flatMap((e, i) => e.praticas.slice(0, i === 0 ? 3 : 2)), ...(T ? [T.praticas[0]] : [])].map(x => '- ' + x)
@@ -959,7 +1107,7 @@ function montarRelatorio(c, a) {
     perguntas: [METODO.pergunta, ...ativos.map(e => e.pergunta)].map(q => `- ${q}`).join('\n'),
     sintese: `A sua combinação reúne ${listaBR(todos.map(e => 'a ' + e.estilo))}${T ? ', com a Mulher Armadura como modificador' : ''}. Cada estilo traz algo valioso para a sua imagem (${listaBR(ativos.map(e => e.acrescenta))}) e também uma necessidade que pode guiar as suas escolhas sem que você perceba. O caminho não é deixar de ser quem você é, e sim escolher com mais consciência, para que a roupa deixe de ser só proteção e possa ser também expressão. Um bom começo: ${minus(P.foco)}`
   };
-  return { v: 2, origem: 'metodo', editado: false, gerado: new Date().toISOString(), perc: { ...a.v }, part: [...a.part], dir: a.dir, tAtiva: a.tAtiva, difs, p2: p2.join('\n'), p3: textoDifs(difs), p4, frase: `Que você possa ${listaBR(ativos.map(e => e.liberdade))}.` };
+  return { v: 2, origem: 'metodo', editado: false, gerado: new Date().toISOString(), perc: { ...a.v }, base: c.regras?.origem || 'corpo', part: [...a.part], dir: a.dir, tAtiva: a.tAtiva, difs, p2: p2.join('\n'), p3: textoDifs(difs), p4, frase: `Que você possa ${listaBR(ativos.map(e => e.liberdade))}.` };
 }
 const relDesatualizado = (r, a) => JSON.stringify([ORDEM.map(k => +r.perc?.[k] || 0), r.part, r.tAtiva ? r.dir : null]) !== JSON.stringify([ORDEM.map(k => a.v[k]), a.part, a.tAtiva ? a.dir : null]);
 
@@ -973,10 +1121,14 @@ function pedidoRelatorio(c, a) {
   t.push('REGRAS DE INTERPRETAÇÃO', ...REGRAS.slice(1, 5).map(r => '- ' + r), '- Observe o estilo predominante, os secundários, a proximidade entre os percentuais, como os estilos se complementam, como podem entrar em conflito e como um pode modificar a expressão do outro. Duas mulheres com percentuais parecidos podem ter relações diferentes com o vestir.',
     '', 'REFERÊNCIAS DE COMBINAÇÃO (interprete a combinação desta cliente a partir delas, sem copiar)', ...Object.entries(PARES).map(([kk, p]) => `- ${E[kk[0]].estilo} + ${E[kk[1]].estilo}: ${p.texto}`), ...Object.values(DIRECOES).map(d => `- Psicopata na ${d.titulo}: ${d.texto}`),
     '', 'DIFICULDADES POSSÍVEIS (escolha só as que combinam com esta combinação real; não atribua todas as de um estilo)', ...DIFS.map(d => `- ${d.nome} (ligada a: ${d.estilos.map(k => E[k].estilo).join(', ')})`),
-    '', 'DADOS DA CLIENTE (vêm da análise corporal; não altere nem recalcule)', ...ORDEM.map(k => `- ${E[k].traco} (${E[k].rotulo}) · ${E[k].estilo}: ${fmt(a.v[k])}`),
+    '', c.regras?.origem === 'percepcoes' ? 'DADOS DA CLIENTE (vêm da contagem das frases que ela respondeu; não altere nem recalcule)' : 'DADOS DA CLIENTE (vêm da análise corporal; não altere nem recalcule)', ...ORDEM.map(k => `- ${E[k].traco} (${E[k].rotulo}) · ${E[k].estilo}: ${fmt(a.v[k])}`),
     `Estilos que participam da combinação (definidos pela Polly): predominante ${E[a.pred].estilo} (${fmt(a.v[a.pred])})${a.secs.length ? '; secundários: ' + a.secs.map(k => `${E[k].estilo} (${fmt(a.v[k])})`).join(', ') : '; sem estilos secundários'}.`,
-    a.tAtiva ? `Psicopata: ${fmt(a.v.T)}. Participa como modificador, nunca como estilo predominante. Direção confirmada pela Polly: ${DIRECOES[a.dir].titulo}.` : `Psicopata: ${fmt(a.v.T)}, abaixo de 15%: não participa da combinação.`);
-  const fora = BASE.filter(k => !a.part.includes(k));
+    a.tEstilo ? `Psicopata (Mulher Armadura): ${fmt(a.v.T)}. Está entre os estilos da combinação, como ${a.pred === 'T' ? 'predominante' : 'secundário'}, na ${DIRECOES[a.dir].titulo}.`
+      : a.tMod ? `Psicopata (Mulher Armadura): ${fmt(a.v.T)}. Está fora dos estilos da combinação e participa só como modificador, na ${DIRECOES[a.dir].titulo}.`
+      : `Psicopata (Mulher Armadura): ${fmt(a.v.T)}. Está fora dos 3 maiores e abaixo de 15%: não participa da combinação.`);
+  const cont = c.regras?.origem === 'percepcoes' ? null : contarPercepcoes(c.resp?.percepcoes);
+  if (cont && cont.total) t.push('', `COMO A CLIENTE SE PERCEBE (contagem das ${S.frases.length} frases que ela respondeu, de 0 a ${cont.maximo} pontos por estilo; não altera o gráfico)`, ...cont.ordem.map(k => `- ${E[k].estilo}: ${cont.pontos[k]} pontos`), 'Na Parte 2, comente com delicadeza onde a percepção dela acompanha o gráfico e onde é diferente.');
+  const fora = ORDEM.filter(k => !a.part.includes(k) && !(k === 'T' && a.tMod));
   if (fora.length) t.push(`Não participam da combinação: ${fora.map(k => `${E[k].estilo} (${fmt(a.v[k])})`).join(', ')}.`);
   t.push('', 'TAREFA', 'Escreva as partes 2, 3 e 4 e a frase final usando exatamente estes títulos. Não escreva a Parte 1: o gráfico é montado pelo sistema.',
     '## Parte 2 — Combinação de estilos', '(estilo predominante, estilos secundários, características de cada estilo presente, como interagem, o que cada um acrescenta à imagem e a dinâmica principal, considerando os percentuais reais e a proximidade entre eles)',
@@ -1032,8 +1184,8 @@ function relatorioHTML(c, r) {
   const nome = r.nome || c.nome || 'Cliente';
   const data = r.gerado ? new Date(r.gerado).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }) : hojeExtenso();
   const combo = (r.part || []).map(k => E[k].estilo).join(' + ');
-  const capa = `<section class="bl capa">${ROSA}<p class="pm">Polly Itacaramby</p><p class="pp">Método autoral de imagem e autoconhecimento</p><h2 class="pt">Mapa da Imagem</h2><p class="pn">${esc(nome)}</p><p class="pd">${data}</p><p class="pc">${esc(combo)}${r.tAtiva && r.dir ? ' · Armadura na ' + DIRECOES[r.dir].curto.toLowerCase() : ''}</p></section>`;
-  const p1 = `<section class="bl"><p class="parte">Parte 1</p><h3>O gráfico</h3><p class="lead">Os percentuais da sua análise e os estilos que participam da combinação.</p>${graficoHTML(r.perc, r.part || [], r.tAtiva, r.dir, true)}</section>`;
+  const capa = `<section class="bl capa">${ROSA}<p class="pm">Polly Itacaramby</p><p class="pp">Método autoral de imagem e autoconhecimento</p><h2 class="pt">Mapa da Imagem</h2><p class="pn">${esc(nome)}</p><p class="pd">${data}</p><p class="pc">${esc(combo)}${r.tAtiva && r.dir ? ((r.part || []).includes('T') ? ' · Direção ' : ' · Armadura na direção ') + r.dir : ''}</p></section>`;
+  const p1 = `<section class="bl"><p class="parte">Parte 1</p><h3>O gráfico</h3><p class="lead">${r.base === 'percepcoes' ? 'Os percentuais vêm das frases que você respondeu e mostram os estilos que participam da combinação.' : 'Os percentuais da sua análise e os estilos que participam da combinação.'}</p>${graficoHTML(r.perc, r.part || [], r.tAtiva, r.dir, true)}</section>`;
   const p2 = `<section class="bl"><p class="parte">Parte 2</p><h3>Combinação de estilos</h3><div class="txt">${mdHTML(r.p2)}</div></section>`;
   const p3 = `<section class="bl"><p class="parte">Parte 3</p><h3>Dificuldades</h3><div class="txt">${mdHTML(r.p3)}</div></section>`;
   const p4 = ROTULOS_P4.map(([k, rot], i) => `<section class="bl${i ? ' cont' : ''}">${i ? '' : '<p class="parte">Parte 4</p><h3>Aplicando o equilíbrio</h3><p class="lead">Como a sua combinação funciona e o que fazer para sair da principal dificuldade na hora de se vestir, sem deixar de ser quem você é.</p>'}<h4>${rot}</h4><div class="txt">${mdHTML(r.p4?.[k])}</div></section>`).join('');
@@ -1044,8 +1196,8 @@ function relatorioHTML(c, r) {
 function relatorioTexto(c, r) {
   const zap = s => String(s || '').replace(/\*\*([^*]+)\*\*/g, '*$1*');
   const t = ['*MAPA DA IMAGEM*', `*${r.nome || c.nome || 'Cliente'}*`, '_Polly Itacaramby_', '', '*Parte 1 · O gráfico*'];
-  for (const k of ORDEM) { const ent = k === 'T' ? r.tAtiva : r.part.includes(k); t.push(`• ${E[k].estilo} (${E[k].traco}): ${fmt(r.perc?.[k])}${ent ? '' : ' · não entra'}`); }
-  t.push(`Combinação: ${r.part.map(k => E[k].estilo).join(' + ')}${r.tAtiva && r.dir ? ` · Mulher Armadura na ${DIRECOES[r.dir].titulo}` : ''}`);
+  for (const k of ORDEM) { const ent = r.part.includes(k) || (k === 'T' && r.tAtiva); t.push(`• ${E[k].estilo} (${E[k].traco}): ${fmt(r.perc?.[k])}${ent ? '' : ' · não entra'}`); }
+  t.push(`Combinação: ${r.part.map(k => E[k].estilo).join(' + ')}${r.tAtiva && r.dir ? (r.part.includes('T') ? ` · ${DIRECOES[r.dir].titulo}` : ` · Mulher Armadura na ${DIRECOES[r.dir].titulo}`) : ''}`);
   t.push('', '*Parte 2 · Combinação de estilos*', zap(r.p2), '', '*Parte 3 · Dificuldades*', zap(r.p3), '', '*Parte 4 · Aplicando o equilíbrio*');
   for (const [k, rot] of ROTULOS_P4) t.push('', `_${rot}_`, zap(r.p4?.[k]));
   if (r.frase) t.push('', `“${semAspas(r.frase)}”`);
@@ -1060,7 +1212,7 @@ function renderAbaMapa(c) {
     return `<div class="pr" style="--c:${e.cor}"><label class="pl" for="p-${k}"><b><i class="dot"></i>${e.traco} · ${e.rotulo}</b><span>${e.estilo}</span></label><input type="number" id="p-${k}" data-k="${k}" min="0" max="100" step="1" inputmode="decimal" value="${val}" placeholder="0"><input type="range" id="r-${k}" data-k="${k}" min="0" max="100" step="1" value="${val || 0}" aria-label="${e.traco}"></div>`;
   }).join('');
   if (!$('editor').dataset.ok) montarEditor();
-  atualizarMapa(); renderEditor(c); renderPrevia(c); carregarVersoesUI(c);
+  atualizarMapa(); renderEditor(c); renderPrevia(c); carregarVersoesUI(c); carregarArquivosUI(c);
 }
 function atualizarMapa() {
   const c = atual(); if (!c) return;
@@ -1069,6 +1221,8 @@ function atualizarMapa() {
   $('ajustar').hidden = !a.soma || a.ok;
   $('participa').innerHTML = participacaoHTML(a);
   $('direcao').innerHTML = direcaoHTML(a);
+  $('percOrigem').hidden = c.regras?.origem !== 'percepcoes' || !a.soma;
+  renderPercepcoes(c);
   $('grafPrev').innerHTML = a.soma ? graficoHTML(a.v, a.part, a.tAtiva, a.dir) : '<p class="mute">Lance as porcentagens para ver o gráfico.</p>';
   $('previa').innerHTML = a.soma ? `<p class="mute">Combinação</p><p class="pv-c">${esc(nomeCombo(a))}</p><p class="mute">${esc(linhaArmadura(a))}</p>` : '';
   const pronto = a.ok && a.part.length && !a.precisaDir;
@@ -1112,6 +1266,7 @@ $('percs').addEventListener('input', e => {
   const c = atual();
   const n = el.value === '' ? '' : Math.min(100, Math.max(0, parseFloat(String(el.value).replace(',', '.')) || 0));
   c.perc = c.perc || {}; c.perc[k] = n === '' ? 0 : n;
+  if (c.regras?.origem) { c.regras = { ...c.regras }; delete c.regras.origem; }      // números lançados à mão: não são mais a contagem
   if (el.type === 'range') $('p-' + k).value = n; else $('r-' + k).value = n || 0;
   salvarCliente(c); atualizarMapa();
 });
@@ -1123,9 +1278,8 @@ $('ajustar').addEventListener('click', () => {
 $('participa').addEventListener('change', e => {
   const k = e.target.dataset.part; if (!k) return;
   const c = atual(), a = analisarCliente(c), inc = { ...(c.regras?.inc || {}) };
-  if (e.target.checked === a.auto[k]) delete inc[k]; else inc[k] = e.target.checked;
-  const teste = analisar(c.perc || {}, { ...c.regras, inc });
-  if (!e.target.checked && !teste.part.includes(k) && BASE.filter(x => teste.part.includes(x)).length === 0) { e.target.checked = true; return; }
+  if (e.target.checked === a.auto[k] && !a.empate) delete inc[k]; else inc[k] = e.target.checked;
+  if (!e.target.checked && a.part.length === 1) { e.target.checked = true; return; }
   c.regras = { ...c.regras, inc }; salvarCliente(c); atualizarMapa();
 });
 $('participa').addEventListener('click', e => { if (e.target.id === 'partAuto') { const c = atual(); c.regras = { ...c.regras, inc: {} }; salvarCliente(c); atualizarMapa(); } });
@@ -1321,7 +1475,7 @@ function contextoCaso(c) {
     '', 'BASE DE CONHECIMENTO: O LIVRO', livroTexto(), '', 'BASE DE CONHECIMENTO: O MÉTODO DA POLLY', metodoTexto(), '', 'DADOS DA CLIENTE',
     `Nome: ${c.nome || 'sem nome'}${id ? ` · ${id} anos` : ''}${R.profissao ? ` · ${R.profissao}` : ''}${R.cidade ? ` · ${R.cidade}` : ''}`);
   if (a && a.ok) {
-    t.push('Gráfico dos traços de caráter (leitura feita pela Polly):', ...ORDEM.map(k => `- ${E[k].rotulo} / ${E[k].traco} / ${E[k].estilo}: ${fmt(a.v[k])} (${PAPEL[a.papel[k]]})`));
+    t.push(c.regras?.origem === 'percepcoes' ? 'Gráfico inicial (feito a partir da contagem das percepções; a análise corporal ainda não chegou):' : 'Gráfico dos traços de caráter (vem da análise corporal):', ...ORDEM.map(k => `- ${E[k].rotulo} / ${E[k].traco} / ${E[k].estilo}: ${fmt(a.v[k])} (${PAPEL[a.papel[k]]})`));
     t.push(`Combinação calculada: ${nomeCombo(a)}. ${linhaArmadura(a)}`);
   } else t.push('Gráfico dos traços de caráter: ainda não lançado.');
   t.push('', 'Respostas:');
@@ -1329,6 +1483,8 @@ function contextoCaso(c) {
     if (cap.ks[0] === 'percepcoes') { const p = R.percepcoes || {}; if (Object.keys(p).length) t.push(`[${cap.t}] (1 = nada a ver comigo, 5 = totalmente eu)`, ...S.frases.map(f => `- "${f.t}" (${E[f.f].ferida}): ${p[f.k] || 'sem resposta'}`)); continue; }
     t.push(`[${cap.t}]`, ...cap.ks.filter(k => k !== 'lgpd').map(k => `- ${campoDe(k)?.label}: ${valorResp(c, k) || '(em branco)'}`));
   }
+  const cont = contarPercepcoes(R.percepcoes);
+  if (cont && cont.total) t.push('', `Contagem das percepções por estilo (de 0 a ${cont.maximo} pontos; cada frase vale de 0 a 4):`, ...cont.ordem.map(k => `- ${E[k].estilo} (${E[k].ferida}): ${cont.pontos[k]} pontos, ${Math.round(cont.pontos[k] / cont.total * 100)}% das percepções`));
   if (c.notas && c.notas.trim()) t.push('', 'Anotações de estudo da Polly:', c.notas.trim());
   if (c.obs && c.obs.trim()) t.push('', 'Observações da Polly para o mapa:', c.obs.trim());
   return t.join('\n');
@@ -1492,7 +1648,7 @@ function renderRegras() {
   <section class="bl"><h3>Como o sistema monta o relatório</h3><ol class="passos">${REGRAS.map((r, i) => `<li><b>${i + 1}</b><span>${esc(r)}</span></li>`).join('')}</ol></section>
   ${ORDEM.map(k => estilo(E[k])).join('')}
   <section class="bl"><h3>Como os estilos interagem</h3><p class="lead">Usado na Parte 2. As duplas sem marca são textos da Polly.</p>${Object.entries(PARES).map(([kk, p]) => `<div class="parb"><h4>${E[kk[0]].estilo} + ${E[kk[1]].estilo} ${p.polly ? '' : rasc}</h4><p>${esc(p.texto)}</p></div>`).join('')}</section>
-  <section class="bl"><h3>Direção da Mulher Armadura</h3><p class="lead">Quando o traço Psicopata atinge 15% ou mais.</p>${Object.values(DIRECOES).map(d => `<div class="parb"><h4>${d.titulo}</h4><p>${esc(d.texto)}</p></div>`).join('')}</section>
+  <section class="bl"><h3>Direção da Mulher Armadura</h3><p class="lead">Quando o Psicopata está entre os 3 maiores ou, fora deles, tem 15% ou mais.</p>${Object.values(DIRECOES).map(d => `<div class="parb"><h4>${d.titulo}</h4><p>${esc(d.texto)}</p></div>`).join('')}</section>
   <section class="bl"><h3>Dificuldades da Parte 3</h3><p class="lead">Os exemplos do briefing e os estilos a que cada um se liga ${rasc}</p><div class="scroll"><table class="stack"><thead><tr><th>Dificuldade</th><th>Estilos</th><th>Como aparece no relatório</th></tr></thead><tbody>${DIFS.map(d => `<tr><td>${esc(d.nome)}</td><td>${d.estilos.map(k => E[k].curto).join(', ')}</td><td>${esc(d.texto)}</td></tr>`).join('')}</tbody></table></div></section>
   <section class="bl"><h3>Cores</h3><p class="lead">A colorterapia aparece nas cores do gráfico e nas cores de equilíbrio do relatório. No gráfico, cada cor foi ajustada para leitura no fundo escuro e para quem tem daltonismo.</p><div class="cores">${ORDEM.map(k => `<div class="cor"><i style="background:${E[k].corEq.hex}"></i><div><b>${E[k].corEq.nome}</b><span>${E[k].estilo}</span><p>${esc(E[k].corEq.sentido)}</p></div></div>`).join('')}</div></section>`;
   $('regras').dataset.ok = '1';
@@ -1525,8 +1681,9 @@ async function baixarPDF(papel, nome, btn, status) {
     for (const b of papel.querySelectorAll('.bl')) {
       const cv = await window.html2canvas(b, { scale: 2, backgroundColor: '#121010', logging: false, windowWidth: 1100 });
       const k = LW / cv.width, h = cv.height * k;
+      const rod = b.nextElementSibling?.matches('.rodape') ? b.nextElementSibling.offsetHeight / b.offsetWidth * LW : 0;      // o rodapé não fica sozinho numa página
       if (h <= H - 2 * M) {
-        if (y + h > H - M) { pdf.addPage(); fundo(); y = M; }
+        if (y + h + (h + rod <= H - 2 * M ? rod : 0) > H - M) { pdf.addPage(); fundo(); y = M; }
         pdf.addImage(cv.toDataURL('image/jpeg', 0.92), 'JPEG', M, y, LW, h); y += h;
       } else {
         let sy = 0;

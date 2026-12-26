@@ -86,6 +86,7 @@ svg.i{width:18px;height:18px;flex:none}
   <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="relogio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
   <symbol id="cadeado" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="5.5" y="10.5" width="13" height="9" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></g></symbol>
+  <symbol id="clipe" viewBox="0 0 24 24"><path d="M19 11.5l-7.2 7.2a4.6 4.6 0 0 1-6.5-6.5l7.6-7.6a3.1 3.1 0 0 1 4.4 4.4l-7.4 7.4a1.5 1.5 0 0 1-2.2-2.2l6.7-6.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="marcador" viewBox="0 0 24 24"><path d="M7 4.5h10v15l-5-3.6-5 3.6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -120,10 +121,10 @@ svg.i{width:18px;height:18px;flex:none}
       <li><svg class="i"><use href="#relogio"/></svg>Cerca de 10 minutos</li>
       <li><svg class="i"><use href="#cadeado"/></svg>Respostas confidenciais</li>
       <li><svg class="i"><use href="#marcador"/></svg>Pode pausar e voltar depois</li>
-      <li><svg class="i"><use href="#rosa"/></svg>Análise feita só para você</li>
+      <li><svg class="i"><use href="#rosa"/></svg>Análise individual</li>
     </ul>
     <div class="capa-acoes">
-      <button type="button" class="btn-ouro" id="comecar">Começar meu Mapa <svg class="i"><use href="#seta"/></svg></button>
+      <button type="button" class="btn-ouro" id="comecar">COMEÇAR AGORA <svg class="i"><use href="#seta"/></svg></button>
       <button type="button" class="link-claro" id="recomecar" hidden>Começar do zero</button>
     </div>
   </div>
@@ -152,6 +153,7 @@ svg.i{width:18px;height:18px;flex:none}
 .palco{flex:1;display:flex;align-items:center;justify-content:center;padding:30px max(5vw,20px) 56px;position:relative;z-index:1}
 .qw{width:100%;max-width:640px;margin-inline:auto}
 .q{font-size:clamp(33px,6.2vw,48px);line-height:1.08;margin:0 0 12px}
+.q:not(:has(+ .ajuda)){margin-bottom:24px}
 .ajuda{color:var(--suave);margin:0 0 26px;font-size:16px}
 .cont{color:var(--ouro);font-size:15px;margin:0 0 12px}
 .frase{font:italic 500 clamp(31px,5.8vw,44px)/1.14 var(--serif);margin:0 0 28px}
@@ -180,6 +182,20 @@ svg.i{width:18px;height:18px;flex:none}
 .grupo span{display:block;font-size:14px;color:var(--suave)}
 .grupo input{width:100%;border:0;border-bottom:1px solid var(--linha);border-radius:0;background:transparent;font:400 19px/1.4 var(--sans);padding:8px 2px;color:var(--tinta)}
 .grupo input:focus{outline:none;border-bottom-color:var(--cap-acento,#c9a96a);box-shadow:0 1px 0 var(--cap-acento,#c9a96a)}
+.grupo .ob{font-style:normal;color:var(--ouro);margin-left:8px}
+.grupo input[aria-invalid=true]{border-bottom-color:#ff9a8f;box-shadow:0 1px 0 #ff9a8f}
+.soltar{display:flex;align-items:center;gap:16px;width:100%;padding:20px;border:1.5px dashed rgb(201 169 106 / .7);border-radius:18px;background:var(--sup);cursor:pointer;text-align:left}
+.soltar:hover{border-color:var(--ourol)}
+.soltar svg{width:26px;height:26px;color:var(--ourol)}
+.soltar b{display:block;font-weight:500;font-size:18px}
+.soltar small{display:block;color:var(--suave);font-size:14px}
+.arqs{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px}
+.arqs li{display:flex;align-items:center;gap:12px;border:1px solid var(--ouro);border-radius:16px;padding:12px 8px 12px 16px;background:var(--sel)}
+.arqs svg{color:var(--ourol)}
+.arqs .an{flex:1;overflow-wrap:anywhere;line-height:1.35}
+.arqs .an small{display:block;color:var(--suave);font-size:13px}
+.arqs button{background:none;border:0;color:var(--ourol);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0 10px;font-size:15px}
+.ou{color:var(--suave);font-size:15px;margin:22px 0 10px}
 .aceite{display:flex;gap:16px;align-items:flex-start;width:100%;padding:20px;border:1px solid var(--linha);border-radius:18px;background:var(--sup);cursor:pointer;text-align:left;font-size:16px;line-height:1.6}
 .aceite .m{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--ouro);display:grid;place-items:center;color:var(--bord2);margin-top:1px}
 .aceite .m svg{width:15px;height:15px;opacity:0}
@@ -216,7 +232,7 @@ svg.i{width:18px;height:18px;flex:none}
 </section>
 
 <style>
-.fim{align-content:center;justify-items:center;text-align:center}
+.fim{grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;text-align:center}
 .fim .capa-txt{max-width:600px}
 .fim .orn{width:150px;height:150px;display:block;margin:0 auto 14px}
 .fim .capa-acoes{justify-content:center}
@@ -224,9 +240,13 @@ svg.i{width:18px;height:18px;flex:none}
 .fim .boas{margin:0 auto}
 .col{flex-direction:column;align-items:stretch;max-width:380px;margin:28px auto 0}
 .btn-linha{min-height:54px;border-radius:999px;border:1px solid rgb(232 207 159 / .7);background:transparent;color:#f6efe4;font-size:16px;cursor:pointer}
-.ok{color:var(--ourol);font-size:15px;min-height:1.5em;margin:10px 0 0}
-.passos{list-style:none;padding:0;margin:26px auto 22px;display:grid;gap:14px;text-align:left;max-width:380px}
+.passos{list-style:none;padding:0;margin:30px auto 8px;display:grid;gap:22px;text-align:left;max-width:410px}
 .passos li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:center;color:#d9cbb8}
+.passos li.acao{align-items:start}
+.passos li.acao b{margin-top:10px}
+.passos .btn-ouro,.passos .btn-linha{width:100%;min-height:56px;padding:8px 20px;text-align:center;line-height:1.25}
+.passos small{display:block;color:#b2a493;font-size:14px;line-height:1.45;margin:8px 0 0}
+.passos small:empty{display:none}
 .passos b{width:36px;height:36px;border-radius:50%;border:1px solid rgb(232 207 159 / .6);display:grid;place-items:center;color:var(--ourol);font-weight:500}
 .passos li.feito b{background:var(--ourol);border-color:var(--ourol);color:var(--bord2)}
 .ver{max-width:520px;margin:0 auto 12px;text-align:left;border:1px solid rgb(255 255 255 / .18);border-radius:16px;padding:10px 16px}
@@ -241,15 +261,12 @@ svg.i{width:18px;height:18px;flex:none}
     <h1 tabindex="-1">Pronto<span id="pnome"></span>.</h1>
     <p class="boas">Suas respostas chegaram até mim com segurança. Agora começo a preparar o seu Mapa da Imagem com todo o cuidado.</p>
     <ol class="passos">
-      <li class="feito"><b><svg class="i"><use href="#ok"/></svg></b><span>Você respondeu e enviou</span></li>
-      <li><b>2</b><span>Eu analiso cada detalhe das suas respostas</span></li>
-      <li><b>3</b><span>Você recebe o seu Mapa da Imagem</span></li>
+      <li class="feito"><b><svg class="i"><use href="#ok"/></svg></b><span>Você respondeu</span></li>
+      <li id="passoArqOk" class="feito" hidden><b><svg class="i"><use href="#ok"/></svg></b><span>O seu mapa dos traços chegou</span></li>
+      <li id="passoArq" class="acao" hidden><b data-n></b><div><button type="button" class="btn-linha" id="arqFim">Enviar o mapa dos traços</button><a class="btn-linha" id="arqZap" href="https://wa.me/" target="_blank" rel="noopener" hidden>Enviar o mapa dos traços</a><small id="arqStatus" role="status"></small></div></li>
+      <li class="acao"><b data-n></b><div><button type="button" class="btn-ouro" id="pdfBtn">Baixe o Mapa da Imagem</button><small id="pdfStatus" role="status"></small></div></li>
+      <li class="acao"><b data-n></b><div><a class="btn-linha" id="zap" href="https://wa.me/" target="_blank" rel="noopener">Receber devolutiva do Mapa</a><small>Abre uma conversa comigo no WhatsApp.</small></div></li>
     </ol>
-    <div class="capa-acoes col">
-      <button type="button" class="btn-ouro" id="pdfBtn">Preparar meu PDF</button>
-      <a class="btn-linha" id="zap" href="https://wa.me/" target="_blank" rel="noopener">Avisar a Polly no WhatsApp</a>
-    </div>
-    <p class="ok" id="pdfStatus" role="status"></p>
     <div class="capa-acoes"><button type="button" class="link-claro" id="concluir">Concluir</button></div>
     <p class="assin-p">Com carinho, <span>Polly</span></p>
   </div>
@@ -265,10 +282,14 @@ svg.i{width:18px;height:18px;flex:none}
   </div>
 </section>
 
+<input type="file" id="arqIn" accept="application/pdf,image/jpeg,image/png,image/webp" multiple hidden aria-label="Escolher o arquivo do mapa dos traços de caráter">
+
 <script src="/config.js"></script>
 <script>
 {
 const S = __SCHEMA__;
+const CFG = window.MAPA_CONFIG || {};
+const ENVIO_ARQ = !!CFG.envioDoMapa;      // desligado: a cliente manda o mapa dos traços pelo WhatsApp
 // WhatsApp da Polly com DDI e DDD, só números (ex.: 5511912345678). Vazio: a cliente escolhe o contato.
 const WHATS_POLLY = '5511989843309';
 const KEY = 'mapa-da-imagem-polly-v1';
@@ -278,13 +299,14 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ICON = n => `<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
 const desktop = () => window.matchMedia?.('(hover: hover)').matches;
+const TRACOS = campo('tracos').ops;   // 0: enviou o arquivo · 1: vai enviar depois · 2: ainda não tem
 
 const TELAS = [
   { t: 'cap', cap: 'Você', frase: 'Antes de falar de roupas, quero conhecer você.' },
   { t: 'texto', cap: 'Você', k: 'nome', q: 'Para começar, qual é o seu nome completo?', ajuda: 'Daqui em diante, vou te chamar pelo primeiro nome.', obrig: true, auto: 'name', ph: 'Seu nome' },
   { t: 'data', cap: 'Você', k: 'nascimento', q: 'Que bom te conhecer{,n}. Quando você nasceu?', ajuda: 'Dia, mês e ano.' },
-  { t: 'grupo', cap: 'Você', q: 'Um pouco mais sobre você', ajuda: 'Preencha o que quiser: nada aqui é obrigatório.', campos: [
-    { k: 'whats', l: 'WhatsApp com DDD', tipo: 'tel', auto: 'tel' }, { k: 'email', l: 'E-mail', tipo: 'email', auto: 'email' },
+  { t: 'grupo', cap: 'Você', q: 'Um pouco mais sobre você', ajuda: 'Preencha abaixo o que se sentir à vontade, para ter a devolutiva mais fiel à sua realidade. Telefone e e\u2060-\u2060mail são obrigatórios.', campos: [
+    { k: 'whats', l: 'WhatsApp com DDD', tipo: 'tel', auto: 'tel', obrig: true }, { k: 'email', l: 'E-mail', tipo: 'email', auto: 'email', obrig: true },
     { k: 'insta', l: 'Instagram', ph: '@seuperfil' }, { k: 'cidade', l: 'Cidade onde mora', auto: 'address-level2' },
     { k: 'profissao', l: 'Profissão ou ocupação', auto: 'organization-title' }] },
   { t: 'cap', cap: 'Sua rotina', frase: 'A roupa certa começa pela vida que você leva.' },
@@ -292,33 +314,38 @@ const TELAS = [
   { t: 'multi', cap: 'Sua rotina', k: 'ambientes', q: 'E por onde você mais circula?', ajuda: 'Os lugares em que a sua imagem precisa funcionar.', pil: true },
   { t: 'one', cap: 'Sua rotina', k: 'tempo', q: 'Quanto tempo você costuma levar para se arrumar?' },
   { t: 'cap', cap: 'Sua imagem', frase: 'Agora, um olhar carinhoso para como você se vê hoje.' },
-  { t: 'one', cap: 'Sua imagem', k: 'satisfacao', q: 'Hoje, como você se sente com a sua imagem?', ajuda: 'Sem julgamentos: vale o que você sente agora.' },
+  { t: 'one', cap: 'Sua imagem', k: 'satisfacao', q: 'Como você se sente com a sua própria imagem?', ajuda: 'Sem julgamentos, aqui vale o que você realmente sente.' },
   { t: 'multi', cap: 'Sua imagem', k: 'armario', q: 'Quando você abre o guarda-roupa, o que costuma acontecer?', ajuda: 'Pode marcar mais de uma opção.' },
-  { t: 'area', cap: 'Sua imagem', k: 'dificuldade', q: 'Qual é a sua maior dificuldade na hora de se vestir?', ajuda: 'Escreva com as suas palavras. Esta é uma das respostas mais importantes para o seu Mapa.', obrig: true, ph: 'Me conta aqui…' },
-  { t: 'multi', cap: 'Sua imagem', k: 'percebida', q: 'Como você gostaria de ser percebida{,n}?', ajuda: 'Escolha até três palavras.', pil: true, max: 3 },
-  { t: 'texto', cap: 'Sua imagem', k: 'estilo', q: 'E se você descrevesse o seu estilo de hoje em até três palavras?', ph: 'Ex.: discreto, prático, clássico' },
+  { t: 'area', cap: 'Sua imagem', k: 'dificuldade', q: 'Qual é a sua maior dificuldade na hora de se vestir?', ajuda: 'Escreva com suas palavras o que mais te incomoda, para que seu Mapa seja mais completo.', obrig: true, ph: 'Me conta aqui…' },
+  { t: 'multi', cap: 'Sua imagem', k: 'percebida', q: 'Como você gostaria de ser percebida pelos outros{,n}?', ajuda: 'Escolha até três palavras.', pil: true, max: 3 },
+  { t: 'area', cap: 'Sua imagem', k: 'estilo', q: 'Como você descreveria o seu modo de vestir hoje, em três palavras ou uma frase?', ph: 'Escreva do seu jeito…' },
   { t: 'cap', cap: 'Seu guarda-roupa', frase: 'Vamos abrir o armário juntas?' },
   { t: 'grupo', cap: 'Seu guarda-roupa', q: 'Vamos falar de cores{,n}.', campos: [{ k: 'coresUsa', l: 'As que você mais usa' }, { k: 'coresEvita', l: 'As que você evita' }] },
+  { t: 'area', cap: 'Seu guarda-roupa', k: 'maquiagem', q: 'Você costuma usar maquiagem no seu dia a dia?', ph: 'Ex.: sim, para o trabalho ou eventos especiais.' },
   { t: 'grupo', cap: 'Seu guarda-roupa', q: 'Agora, das peças.', campos: [{ k: 'pecasAma', l: 'As que você ama usar' }, { k: 'pecasNao', l: 'As que você não usa de jeito nenhum' }] },
   { t: 'grupo', cap: 'Seu guarda-roupa', q: 'O que você gosta de valorizar em você? E o que prefere disfarçar?', ajuda: 'Seja gentil com você nessas respostas.', campos: [{ k: 'valorizar', l: 'Gosto de valorizar' }, { k: 'disfarcar', l: 'Prefiro disfarçar' }] },
+  { t: 'multi', cap: 'Seu guarda-roupa', k: 'comprasOnde', q: 'Onde você costuma comprar suas roupas?', ajuda: 'Pode marcar mais de uma opção.' },
   { t: 'multi', cap: 'Seu guarda-roupa', k: 'compras', q: 'Como você costuma comprar roupas?', ajuda: 'Pode marcar mais de uma opção.' },
   { t: 'multi', cap: 'Seu guarda-roupa', k: 'influencia', q: 'Quem mais influencia as suas escolhas?', ajuda: 'Pode marcar mais de uma opção.' },
-  { t: 'cap', cap: 'Suas percepções', frase: 'São 15 frases rápidas. Vá pela primeira impressão: não existe certo ou errado.' },
+  { t: 'cap', cap: 'Suas percepções', frase: 'Responda sem pensar muito, o que vale é a primeira impressão.' },
   ...S.frases.map((f, i) => ({ t: 'escala', cap: 'Suas percepções', f, i })),
-  { t: 'cap', cap: 'Seus desejos', frase: 'Para fechar, me conta aonde você quer chegar.' },
-  { t: 'area', cap: 'Seus desejos', k: 'objetivo', q: 'O que você espera do nosso trabalho juntas?', ph: 'Escreva à vontade…' },
-  { t: 'texto', cap: 'Seus desejos', k: 'momento', q: 'Existe algum momento especial motivando essa mudança?', ajuda: 'Um trabalho novo, um evento, uma fase nova… ou simplesmente vontade de se sentir melhor.' },
-  { t: 'area', cap: 'Seus desejos', k: 'extra', q: 'Tem mais alguma coisa que você gostaria de me contar{,n}?', ajuda: 'Fique à vontade: tudo o que você contar me ajuda.' },
+  { t: 'cap', cap: 'Seus desejos', frase: 'Estamos finalizando, mas antes…' },
+  { t: 'area', cap: 'Seus desejos', k: 'objetivo', q: 'O que você espera do seu MAPA DA IMAGEM?', ph: 'Escreva à vontade…' },
+  { t: 'area', cap: 'Seus desejos', k: 'momento', q: 'Existe algum momento especial que te motiva a fazer uma mudança no seu estilo?', ajuda: 'Algo que esteja acontecendo agora em sua vida.', ph: 'Ex.: trabalho, maternidade, perimenopausa etc.' },
+  { t: 'area', cap: 'Seus desejos', k: 'extra', q: 'Tem mais alguma coisa que você gostaria de me contar sobre como você se veste?', ajuda: 'Algo que seja relevante para te conhecer: sua infância, alguma memória sobre roupas ou cores que te marcou.' },
+  { t: 'area', cap: 'Seus desejos', k: 'emocoes', q: 'Você sente que suas emoções influenciam no modo como você se veste?', ph: 'Escreva à vontade…' },
+  { t: 'arquivo', cap: 'Seus desejos', k: 'tracos', q: ENVIO_ARQ ? 'Envie o seu mapa dos traços de caráter' : 'Você já tem o seu mapa dos traços de caráter?', ajuda: 'É o arquivo que você recebeu de uma analista corporal. Com ele, o seu Mapa da Imagem tem um resultado mais acertado.' },
   { t: 'aceite', cap: 'Seus desejos', k: 'lgpd', q: 'Um último cuidado', ajuda: 'Suas respostas são confidenciais e usadas só para o seu Mapa.' }
 ];
 const PERGUNTAS = TELAS.filter(t => t.t !== 'cap').length;
 const CAP = Object.fromEntries(S.capitulos.map(c => [c.t, { ...c, escuro: '#080707', acento: '#c9a96a', claro: '#0f0d0d', noite: '#0f0d0d' }]));
 
+const chaveDe = T => T.k || (T.t === 'cap' ? 'cap:' + T.cap : T.t === 'escala' ? 'frase:' + T.f.k : 'grupo:' + T.campos[0].k);
 const novo = () => ({ fase: 'capa', i: 0, v: {}, nomeOk: '' });
 let st = novo();
 let timer = 0;
 
-const salvar = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const salvar = () => { st.tela = chaveDe(TELAS[st.i]); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 const ler = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
 const apagar = () => { try { localStorage.removeItem(KEY); } catch (e) {} };
 const nome1 = () => String(st.v.nome || '').trim().split(/\s+/)[0] || '';
@@ -327,14 +354,27 @@ const temAlgo = () => Object.keys(st.v).some(k => { const v = st.v[k]; return Ar
 
 function valor(T) {
   if (T.t === 'escala') return (st.v.percepcoes || {})[T.f.k];
-  if (T.t === 'grupo') return T.campos.some(c => String(st.v[c.k] || '').trim());
+  if (T.t === 'grupo') return T.campos.some(c => c.obrig) ? T.campos.every(campoOk) : T.campos.some(c => String(st.v[c.k] || '').trim());
+  if (T.t === 'arquivo') return st.v[T.k] === TRACOS[0] ? arquivos.length > 0 : !!st.v[T.k];
   const v = st.v[T.k];
   return Array.isArray(v) ? v.length > 0 : typeof v === 'string' ? v.trim() !== '' : !!v;
 }
-function obrig(T) { return T.obrig || T.t === 'aceite' || T.t === 'escala'; }
+function obrig(T) { return T.obrig || T.t === 'aceite' || T.t === 'escala' || T.t === 'arquivo' || (T.t === 'grupo' && T.campos.some(c => c.obrig)); }
+const digitos = v => String(v || '').replace(/\D/g, '');
+function campoOk(c) {
+  if (!c.obrig) return true;
+  const v = String(st.v[c.k] || '').trim();
+  if (c.tipo === 'tel') { const n = digitos(v).length; return v.startsWith('+') ? n >= 8 && n <= 15 : n === 10 || n === 11; }
+  if (c.tipo === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  return !!v;
+}
 
 function mascaraData(v) { const d = v.replace(/\D/g, '').slice(0, 8); return d.length > 4 ? `${d.slice(0, 2)}/${d.slice(2, 4)}/${d.slice(4)}` : d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d; }
-function mascaraTel(v) { const d = v.replace(/\D/g, '').slice(0, 11); if (!d) return ''; if (d.length <= 2) return `(${d}`; if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`; if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`; return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`; }
+function mascaraTel(v) {
+  let d = v.replace(/\D/g, '');
+  if (d.length >= 12 && d.startsWith('55')) d = d.slice(2);                 // colou o número com o 55 do Brasil
+  else if (v.trim().startsWith('+')) return '+' + d.slice(0, 15);           // número de outro país
+  d = d.slice(0, 11); if (!d) return ''; if (d.length <= 2) return `(${d}`; if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`; if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`; return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`; }
 
 function opcoes(T) {
   const multi = T.t === 'multi';
@@ -344,13 +384,82 @@ function opcoes(T) {
   return `<div class="ops${T.pil ? ' pil' : ''}" role="${multi ? 'group' : 'radiogroup'}" aria-labelledby="qt">${lista.map((o, i) => `<button type="button" class="op" role="${multi ? 'checkbox' : 'radio'}" aria-checked="${marcado(i)}" data-i="${i}">${i < 9 ? `<span class="k" aria-hidden="true">${i + 1}</span>` : ''}<span class="t">${esc(o)}</span><span class="m" aria-hidden="true">${ICON('ok')}</span></button>`).join('')}</div>`;
 }
 
+// ---- arquivo do mapa dos traços de caráter: fica no aparelho até a cliente autorizar e concluir
+const ARQ_MAX = 3, ARQ_MB = 10, ARQ_TIPOS = { 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+let arquivos = [];
+const tamanho = n => n < 1e6 ? Math.max(1, Math.round(n / 1e3)) + ' KB' : (n / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' MB';
+const nomeLimpo = n => String(n || '').replace(/\.[^.]*$/, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50).replace(/-+$/, '') || 'mapa-dos-tracos';
+function arquivoHTML() {
+  const lista = arquivos.map((a, i) => `<li>${ICON('clipe')}<span class="an">${esc(a.nome)}<small>${tamanho(a.blob.size)}</small></span><button type="button" data-tirar="${i}" aria-label="Remover ${esc(a.nome)}">Remover</button></li>`).join('');
+  const opcao = i => `<button type="button" class="op" role="radio" aria-checked="${st.v.tracos === TRACOS[i]}" data-i="${i}"><span class="t">${esc(TRACOS[i])}</span><span class="m" aria-hidden="true">${ICON('ok')}</span></button>`;
+  if (!ENVIO_ARQ) return `<div class="ops" role="radiogroup" aria-labelledby="qt">${opcao(1)}${opcao(2)}</div>`;
+  return (lista ? `<ul class="arqs">${lista}</ul>` : '')
+    + (arquivos.length < ARQ_MAX ? `<button type="button" class="soltar" id="escolherArq">${ICON('clipe')}<span><b>${lista ? 'Adicionar outro arquivo' : 'Escolher arquivo'}</b><small>PDF ou foto, até ${ARQ_MB} MB</small></span></button>` : '')
+    + (lista ? '' : `<p class="ou">Se não puder enviar agora, marque uma opção:</p><div class="ops" role="radiogroup" aria-label="Se não puder enviar agora">${opcao(1)}${opcao(2)}</div>`);
+}
+function atualizarArquivos() { if ($('arqBox')) { $('arqBox').innerHTML = arquivoHTML(); atualizarBotao(); } }
+const abrirImagem = blob => new Promise((ok, erro) => { const u = URL.createObjectURL(blob), im = new Image(); im.onload = () => { URL.revokeObjectURL(u); ok(im); }; im.onerror = () => { URL.revokeObjectURL(u); erro(new Error('tipo')); }; im.src = u; });
+async function prepararArquivo(f) {
+  let blob = f, tipo = f.type || (/\.pdf$/i.test(f.name) ? 'application/pdf' : 'image/');
+  if (tipo.startsWith('image/') && (!ARQ_TIPOS[tipo] || f.size > 1.5e6)) {      // foto grande ou de outro formato: vira JPG mais leve
+    const im = await abrirImagem(f), k = Math.min(1, 2400 / Math.max(im.naturalWidth, im.naturalHeight));
+    const cv = document.createElement('canvas'); cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k);
+    const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(im, 0, 0, cv.width, cv.height);
+    blob = await new Promise(ok => cv.toBlob(ok, 'image/jpeg', 0.86)); tipo = 'image/jpeg';
+    if (!blob) throw new Error('tipo');
+  }
+  if (!ARQ_TIPOS[tipo]) throw new Error('tipo');
+  if (blob.size > ARQ_MB * 1048576) throw new Error('tamanho');
+  return { nome: f.name || 'mapa dos traços', blob, tipo, enviado: false };
+}
+async function receberArquivos(lista) {                                          // devolve o aviso para mostrar, ou ''
+  let aviso = '';
+  for (const f of lista) {
+    if (arquivos.length + (st.arqEnviados || []).length >= ARQ_MAX) { aviso = `Dá para enviar até ${ARQ_MAX} arquivos.`; break; }
+    try { arquivos.push(await prepararArquivo(f)); }
+    catch (e) { aviso = e.message === 'tamanho' ? `“${f.name}” passa de ${ARQ_MB} MB. Envie uma foto do mapa ou me mande pelo WhatsApp.` : `Não consegui abrir “${f.name}”. Envie em PDF, JPG ou PNG.`; }
+  }
+  return aviso;
+}
+async function enviarArquivos() {
+  const base = CFG.supabaseUrl.replace(/\/$/, '') + '/storage/v1/object/tracos/';
+  for (const a of arquivos) {
+    if (a.enviado) continue;
+    const n = (st.arqEnviados || []).length + 1;
+    const r = await fetch(base + `${st.envioId}/${n}-${nomeLimpo(a.nome)}.${ARQ_TIPOS[a.tipo]}`, {
+      method: 'POST', body: a.blob,
+      headers: { apikey: CFG.supabaseKey, Authorization: 'Bearer ' + CFG.supabaseKey, 'Content-Type': a.tipo, 'x-upsert': 'false' }
+    });
+    if (!r.ok && !/Duplicate|already exists|KeyAlreadyExists/i.test(await r.text().catch(() => ''))) throw new Error('envio');
+    a.enviado = true; (st.arqEnviados ||= []).push(a.nome); salvar();
+  }
+  arquivos = [];
+}
+$('arqIn').addEventListener('change', async e => {
+  const lista = [...e.target.files]; e.target.value = ''; if (!lista.length) return;
+  const noFim = st.fase === 'fim', status = noFim ? $('arqStatus') : $('aviso');
+  if (status) status.textContent = 'Abrindo o arquivo…';
+  const aviso = await receberArquivos(lista);
+  if (noFim) { if (arquivos.length) await mandarNoFim(); else $('arqStatus').textContent = aviso; return; }
+  if (arquivos.length) st.v.tracos = TRACOS[0];
+  salvar(); atualizarArquivos(); if ($('aviso')) $('aviso').textContent = aviso;
+});
+async function mandarNoFim() {
+  const b = $('arqFim'); b.disabled = true; $('arqStatus').textContent = 'Enviando o arquivo… não feche esta página.';
+  try { await enviarArquivos(); montarFim(); }
+  catch (e) { montarFim(); $('arqStatus').textContent = 'Não consegui enviar agora. Confira a internet e toque de novo, ou me mande pelo WhatsApp.'; }
+  finally { b.disabled = false; }
+}
+$('arqFim').addEventListener('click', () => { if (arquivos.length) mandarNoFim(); else $('arqIn').click(); });
+
 function conteudo(T) {
   const h = `<h2 class="q" id="qt" tabindex="-1">${esc(vc(T.q))}</h2>${T.ajuda ? `<p class="ajuda">${esc(vc(T.ajuda))}</p>` : ''}`;
   const v = esc(st.v[T.k] || '');
   if (T.t === 'texto') return h + `<input class="campo" id="in" type="text" aria-labelledby="qt" value="${v}"${T.ph ? ` placeholder="${esc(T.ph)}"` : ''}${T.auto ? ` autocomplete="${T.auto}"` : ' autocomplete="off"'} enterkeyhint="next">`;
   if (T.t === 'data') return h + `<input class="campo" id="in" type="text" inputmode="numeric" aria-labelledby="qt" value="${v}" placeholder="dd/mm/aaaa" maxlength="10" autocomplete="bday" data-mask="data" enterkeyhint="next">`;
   if (T.t === 'area') return h + `<textarea class="area" id="in" aria-labelledby="qt"${T.ph ? ` placeholder="${esc(T.ph)}"` : ''}>${v}</textarea>`;
-  if (T.t === 'grupo') return h + `<div class="grupo">${T.campos.map(c => `<label for="g-${c.k}"><span>${esc(c.l)}</span><input id="g-${c.k}" data-k="${c.k}" type="${c.tipo || 'text'}" value="${esc(st.v[c.k] || '')}"${c.ph ? ` placeholder="${esc(c.ph)}"` : ''}${c.auto ? ` autocomplete="${c.auto}"` : ' autocomplete="off"'}${c.tipo === 'tel' ? ' inputmode="tel" data-mask="tel"' : ''}></label>`).join('')}</div>`;
+  if (T.t === 'arquivo') return h + `<div id="arqBox">${arquivoHTML()}</div>`;
+  if (T.t === 'grupo') return h + `<div class="grupo">${T.campos.map(c => `<label for="g-${c.k}"><span>${esc(c.l)}${c.obrig ? '<i class="ob">obrigatório</i>' : ''}</span><input id="g-${c.k}" data-k="${c.k}"${c.obrig ? ' aria-required="true"' : ''} type="${c.tipo || 'text'}" value="${esc(st.v[c.k] || '')}"${c.ph ? ` placeholder="${esc(c.ph)}"` : ''}${c.auto ? ` autocomplete="${c.auto}"` : ' autocomplete="off"'}${c.tipo === 'tel' ? ' inputmode="tel" data-mask="tel"' : ''}></label>`).join('')}</div>`;
   if (T.t === 'one' || T.t === 'multi') return h + opcoes(T);
   if (T.t === 'escala') return `<p class="cont">Frase ${T.i + 1} de ${S.frases.length}</p><h2 class="frase" id="qt" tabindex="-1">“${esc(T.f.t)}”</h2>` + opcoes(T);
   if (T.t === 'aceite') return h + `<button type="button" class="aceite" id="aceite" role="checkbox" aria-checked="${!!st.v.lgpd}"><span class="m" aria-hidden="true">${ICON('ok')}</span><span>${esc(campo('lgpd').q)}</span></button>`;
@@ -375,7 +484,7 @@ function render() {
   window.scrollTo(0, 0);
   if (st.fase === 'capa') {
     const andamento = st.i > 0 || temAlgo();
-    $('comecar').firstChild.textContent = andamento ? 'Continuar de onde parei ' : 'Começar meu Mapa ';
+    $('comecar').firstChild.textContent = andamento ? 'Continuar de onde parei ' : 'COMEÇAR AGORA ';
     $('recomecar').hidden = !andamento;
     return;
   }
@@ -404,7 +513,13 @@ function render() {
 function avancar() {
   clearTimeout(timer);
   const T = TELAS[st.i];
-  if (T.t !== 'cap' && obrig(T) && !valor(T)) { if ($('aviso')) $('aviso').textContent = T.t === 'aceite' ? 'Para enviar, preciso da sua autorização: é só tocar no quadro acima.' : T.t === 'escala' ? 'Escolha a opção que mais combina com você.' : 'Essa resposta é importante para o seu Mapa: escreva do seu jeito.'; return; }
+  if (T.t === 'grupo' && !valor(T) && obrig(T)) {
+    const falta = T.campos.filter(c => !campoOk(c));
+    T.campos.forEach(c => $('g-' + c.k).setAttribute('aria-invalid', falta.includes(c)));
+    $('aviso').textContent = falta.length > 1 ? 'Preciso do seu WhatsApp com DDD e do seu e-mail para te enviar a devolutiva.' : falta[0].tipo === 'tel' ? 'Confira o seu WhatsApp: preciso do número completo, com DDD.' : 'Confira o seu e-mail: preciso dele para te enviar a devolutiva.';
+    $('g-' + falta[0].k).focus(); return;
+  }
+  if (T.t !== 'cap' && obrig(T) && !valor(T)) { if ($('aviso')) $('aviso').textContent = T.t === 'aceite' ? 'Para enviar, preciso da sua autorização: é só tocar no quadro acima.' : T.t === 'escala' ? 'Escolha a opção que mais combina com você.' : T.t === 'arquivo' ? (ENVIO_ARQ ? 'Escolha o arquivo ou marque uma das duas opções.' : 'Marque uma das duas opções.') : 'Essa resposta é importante para o seu Mapa: escreva do seu jeito.'; return; }
   if (st.i < TELAS.length - 1) st.i++; else { enviar(); return; }
   salvar(); render();
 }
@@ -417,7 +532,7 @@ function voltar() {
 function escolher(i) {
   const T = TELAS[st.i];
   if (T.t === 'escala') { (st.v.percepcoes ||= {})[T.f.k] = i + 1; }
-  else if (T.t === 'one') { st.v[T.k] = campo(T.k).ops[i]; }
+  else if (T.t === 'one' || T.t === 'arquivo') { st.v[T.k] = campo(T.k).ops[i]; }
   else if (T.t === 'multi') {
     const o = campo(T.k).ops[i], v = st.v[T.k] || [];
     if (v.includes(o)) st.v[T.k] = v.filter(x => x !== o);
@@ -428,16 +543,20 @@ function escolher(i) {
   salvar();
   document.querySelectorAll('.op').forEach(b => {
     const j = +b.dataset.i;
-    const on = T.t === 'escala' ? (st.v.percepcoes[T.f.k] === j + 1) : T.t === 'one' ? st.v[T.k] === campo(T.k).ops[j] : (st.v[T.k] || []).includes(campo(T.k).ops[j]);
+    const on = T.t === 'escala' ? (st.v.percepcoes[T.f.k] === j + 1) : T.t === 'one' || T.t === 'arquivo' ? st.v[T.k] === campo(T.k).ops[j] : (st.v[T.k] || []).includes(campo(T.k).ops[j]);
     b.setAttribute('aria-checked', on);
   });
   atualizarBotao();
-  if (T.t === 'one' || T.t === 'escala') { clearTimeout(timer); timer = setTimeout(avancar, 420); }
+  if ($('aviso')) $('aviso').textContent = '';
+  if (T.t !== 'multi') { clearTimeout(timer); timer = setTimeout(avancar, 420); }
 }
 
 $('palco').addEventListener('click', e => {
   const op = e.target.closest('.op');
   if (op) { escolher(+op.dataset.i); return; }
+  if (e.target.closest('#escolherArq')) { $('arqIn').click(); return; }
+  const tirar = e.target.closest('[data-tirar]');
+  if (tirar) { arquivos.splice(+tirar.dataset.tirar, 1); if (!arquivos.length) delete st.v.tracos; salvar(); atualizarArquivos(); return; }
   if (e.target.closest('#aceite')) { st.v.lgpd = !st.v.lgpd; $('aceite').setAttribute('aria-checked', st.v.lgpd); if ($('aviso')) $('aviso').textContent = ''; salvar(); atualizarBotao(); return; }
   if (e.target.closest('#seguir')) avancar();
 });
@@ -445,6 +564,7 @@ $('palco').addEventListener('input', e => {
   const el = e.target, T = TELAS[st.i];
   if (el.dataset.mask === 'data') el.value = mascaraData(el.value);
   if (el.dataset.mask === 'tel') el.value = mascaraTel(el.value);
+  el.removeAttribute('aria-invalid');
   if (el.id === 'in') st.v[T.k] = el.value;
   else if (el.dataset.k) st.v[el.dataset.k] = el.value;
   else return;
@@ -472,9 +592,8 @@ document.addEventListener('keydown', e => {
 $('voltar').addEventListener('click', voltar);
 
 $('comecar').addEventListener('click', () => { st.fase = 'tela'; salvar(); render(); });
-$('recomecar').addEventListener('click', () => { st = novo(); st.fase = 'tela'; salvar(); render(); });
+$('recomecar').addEventListener('click', () => { arquivos = []; st = novo(); st.fase = 'tela'; salvar(); render(); });
 
-const CFG = window.MAPA_CONFIG || {};
 const numeroPolly = () => String(CFG.whatsPolly || WHATS_POLLY).replace(/\D/g, '');
 function mensagem() {
   const L = ['*Mapa da Imagem · Polly Itacaramby*'];
@@ -491,9 +610,17 @@ function mensagem() {
 }
 function montarFim() {
   $('pnome').textContent = nome1() ? ', ' + nome1() : '';
-  const aviso = `Oi, Polly! Acabei de enviar o meu Mapa da Imagem.${nome1() ? ` Aqui é a ${nome1()}.` : ''}`;
+  const ok = (st.arqEnviados || []).length > 0, falta = !ok && st.v.tracos && st.v.tracos !== TRACOS[2];
+  $('passoArqOk').hidden = !ok; $('passoArq').hidden = !falta;
+  $('arqStatus').textContent = st.v.tracos === TRACOS[0] ? 'O arquivo ainda não chegou. Toque para enviar de novo.' : 'Se já estiver com ele em mãos, envie por aqui. Se não, me mande depois pelo WhatsApp.';
+  if (!ENVIO_ARQ) {
+    $('arqFim').hidden = true; $('arqZap').hidden = false; $('arqStatus').textContent = 'Abre o meu WhatsApp: é só anexar o arquivo na conversa.';
+    $('arqZap').href = 'https://wa.me/' + numeroPolly() + '?text=' + encodeURIComponent(`Oi, Polly!${nome1() ? ` Aqui é a ${nome1()}.` : ''} Este é o meu mapa dos traços de caráter, para o meu Mapa da Imagem:`);
+  }
+  let n = 1; document.querySelectorAll('#fim .passos li:not([hidden])').forEach(li => { const b = li.querySelector('[data-n]'); if (b) b.textContent = n; n++; });
+  const aviso = `Oi, Polly! Acabei de responder o meu Mapa da Imagem e quero receber a devolutiva.${nome1() ? ` Aqui é a ${nome1()}.` : ''}`;
   $('zap').href = 'https://wa.me/' + numeroPolly() + '?text=' + encodeURIComponent(aviso);
-  if (!pdfPronto) { $('pdfStatus').textContent = ''; $('pdfBtn').textContent = 'Preparar meu PDF'; }
+  if (!pdfPronto) { $('pdfStatus').textContent = 'É o PDF com as suas respostas.'; $('pdfBtn').textContent = 'Baixe o Mapa da Imagem'; }
 }
 const uuid = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }));
 let enviando = false;
@@ -512,8 +639,13 @@ async function enviar() {
       method: 'POST', headers: h,
       body: JSON.stringify({ id: st.envioId, nome: String(st.v.nome || '').trim().slice(0, 200) || 'Sem nome', resp: st.v, origem: 'formulario' })
     });
-    if (r.ok || r.status === 409) { st.enviado = true; st.fase = 'fim'; salvar(); render(); }
-    else falhaEnvio();
+    if (!r.ok && r.status !== 409) { falhaEnvio(); return; }
+    st.enviado = true; salvar();
+    if (arquivos.length) {
+      if (b) b.firstChild.textContent = 'Enviando o arquivo… ';
+      try { await enviarArquivos(); } catch (e) {}                               // se falhar, a tela final oferece tentar de novo
+    }
+    st.fase = 'fim'; salvar(); render();
   } catch (e) { falhaEnvio(); }
   finally { enviando = false; if (b && document.body.contains(b)) { b.disabled = false; b.firstChild.textContent = 'Concluir '; } }
 }
@@ -532,9 +664,9 @@ const CAPITULOS = [
   { t: 'Você', ks: ['nome', 'nascimento', 'whats', 'email', 'insta', 'cidade', 'profissao'] },
   { t: 'Sua rotina', ks: ['rotina', 'ambientes', 'tempo'] },
   { t: 'Sua imagem', ks: ['satisfacao', 'armario', 'dificuldade', 'percebida', 'estilo'] },
-  { t: 'Seu guarda-roupa', ks: ['coresUsa', 'coresEvita', 'pecasAma', 'pecasNao', 'valorizar', 'disfarcar', 'compras', 'influencia'] },
+  { t: 'Seu guarda-roupa', ks: ['coresUsa', 'coresEvita', 'maquiagem', 'pecasAma', 'pecasNao', 'valorizar', 'disfarcar', 'comprasOnde', 'compras', 'influencia'] },
   { t: 'Suas percepções', ks: ['percepcoes'] },
-  { t: 'Seus desejos', ks: ['objetivo', 'momento', 'extra'] }
+  { t: 'Seus desejos', ks: ['objetivo', 'momento', 'extra', 'emocoes', 'tracos'] }
 ];
 const ROSA_SVG = '<img class="orn-c" src="/marca/simbolo.webp" alt="">';
 function valorDe(k) { const c = campo(k), v = st.v[k]; if (c && c.tipo === 'check') return v ? 'Sim' : ''; return Array.isArray(v) ? v.join('; ') : String(v ?? '').trim(); }
@@ -572,7 +704,8 @@ async function prepararPDF() {
     for (const bl of caixa.querySelectorAll('.bl')) {
       const cv = await window.html2canvas(bl, { scale: 2, backgroundColor: '#121010', logging: false, windowWidth: 1100 });
       const k = LW / cv.width, h = cv.height * k;
-      if (h <= H - 2 * M) { if (y + h > H - M) { pdf.addPage(); fundo(); y = M; } pdf.addImage(cv.toDataURL('image/jpeg', 0.9), 'JPEG', M, y, LW, h); y += h; }
+      const rod = bl.nextElementSibling && bl.nextElementSibling.matches('.rodape') ? bl.nextElementSibling.offsetHeight / bl.offsetWidth * LW : 0;      // o rodapé não fica sozinho numa página
+      if (h <= H - 2 * M) { if (y + h + (h + rod <= H - 2 * M ? rod : 0) > H - M) { pdf.addPage(); fundo(); y = M; } pdf.addImage(cv.toDataURL('image/jpeg', 0.9), 'JPEG', M, y, LW, h); y += h; }
       else {
         let sy = 0;
         while (sy < cv.height) {
@@ -586,7 +719,9 @@ async function prepararPDF() {
     }
     const nome = `Meu Mapa da Imagem - ${String(st.v.nome || 'respostas').replace(/[^\p{L}\p{N} ._-]/gu, '').trim() || 'respostas'}.pdf`;
     pdfPronto = new File([pdf.output('blob')], nome, { type: 'application/pdf' });
-    b.textContent = 'Compartilhar ou salvar o PDF'; $('pdfStatus').textContent = 'Pronto! Toque no botão para enviar ou guardar.';
+    b.textContent = 'Salvar ou compartilhar o PDF';
+    if (desktop()) { entregarPDF(); $('pdfStatus').textContent = 'Pronto! O PDF com as suas respostas foi baixado.'; }
+    else $('pdfStatus').textContent = 'Pronto! Toque de novo para salvar ou enviar.';
   } catch (e) { $('pdfStatus').textContent = 'Não consegui preparar o PDF neste aparelho. Suas respostas já estão com a Polly.'; }
   finally { if (caixa) caixa.remove(); b.disabled = false; }
 }
@@ -599,15 +734,18 @@ async function entregarPDF() {
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 $('pdfBtn').addEventListener('click', prepararPDF);
-$('concluir').addEventListener('click', () => { const n = nome1(); apagar(); pdfPronto = null; st = novo(); st.fase = 'ok'; st.nomeOk = n; render(); });
-$('nova').addEventListener('click', () => { apagar(); pdfPronto = null; st = novo(); render(); });
+$('concluir').addEventListener('click', () => { const n = nome1(); apagar(); pdfPronto = null; arquivos = []; st = novo(); st.fase = 'ok'; st.nomeOk = n; render(); });
+$('nova').addEventListener('click', () => { apagar(); pdfPronto = null; arquivos = []; st = novo(); render(); });
 
 
 window.claude?.hot?.snapshot(() => st);
 const start = d => {
   const s = d && d.v ? d : ler();
   if (s && s.v) st = Object.assign(novo(), s);
-  if (!(st.i >= 0 && st.i < TELAS.length)) st.i = 0;
+  st.i = Math.max(0, TELAS.findIndex(T => chaveDe(T) === st.tela));
+  if (st.fase !== 'fim' && st.v.tracos === TRACOS[0]) {   // a página recarregou e o arquivo escolhido se perdeu: volta para a tela dele
+    delete st.v.tracos; const j = TELAS.findIndex(T => T.t === 'arquivo'); if (st.i > j) st.i = j;
+  }
   if (st.fase === 'tela' && !d?.v) st.fase = 'capa';
   render();
 };

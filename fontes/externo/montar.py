@@ -35,7 +35,7 @@ manifesto = {'name': 'Mapa da Imagem · Painel da Polly', 'short_name': 'Mapa da
                        {'src': '/marca/icone-512.png', 'sizes': '512x512', 'type': 'image/png'},
                        {'src': '/marca/icone-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}
 (pub / 'painel' / 'manifest.webmanifest').write_text(json.dumps(manifesto, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-(pub / 'config.js').write_text("window.MAPA_CONFIG = {\n  supabaseUrl: '%s',\n  supabaseKey: '%s',\n  whatsPolly: '%s'\n};\n" % (conf['supabaseUrl'], conf['supabaseKey'], conf.get('whatsPolly', '')), encoding='utf-8')
+(pub / 'config.js').write_text("window.MAPA_CONFIG = {\n  supabaseUrl: '%s',\n  supabaseKey: '%s',\n  whatsPolly: '%s',\n  envioDoMapa: %s\n};\n" % (conf['supabaseUrl'], conf['supabaseKey'], conf.get('whatsPolly', ''), 'true' if conf.get('envioDoMapa') else 'false'), encoding='utf-8')
 fn = repo / 'netlify' / 'functions'
 shutil.rmtree(fn, ignore_errors=True); fn.mkdir(parents=True)
 (fn / 'manter-ativo.mjs').write_text(ler(raiz / 'netlify' / 'manter-ativo.mjs').replace('__SUPABASE_URL__', conf['supabaseUrl']).replace('__SUPABASE_KEY__', conf['supabaseKey']), encoding='utf-8')
