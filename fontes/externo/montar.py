@@ -8,16 +8,16 @@ repo = raiz.parent.parent                           # raiz do repositório
 src = raiz.parent / 'src'                           # perguntas (schema.js) e estudo do livro (livro.js)
 ler = lambda p: p.read_text(encoding='utf-8')
 conf = json.loads(ler(raiz / 'config.json'))
-schema, livro, metodo = ler(src / 'schema.js').strip(), ler(src / 'livro.js').strip(), ler(raiz / 'metodo.js').strip()
+schema, livro, metodo, mapa_pdf = ler(src / 'schema.js').strip(), ler(src / 'livro.js').strip(), ler(raiz / 'metodo.js').strip(), ler(raiz / 'mapa-pdf.js').strip()
 def troca(t, a, b):
     assert t.count(a) == 1, f'esperava 1x {a}'
     return t.replace(a, b)
-form = troca(ler(raiz / 'formulario.html'), '__SCHEMA__', schema)
+form = troca(troca(ler(raiz / 'formulario.html'), '__SCHEMA__', schema), '__MAPA_PDF__', mapa_pdf)
 site = conf['siteUrl'].rstrip('/')                 # endereço público: usado na prévia do link (WhatsApp, redes)
 assert form.count('__SITE__') == 2
 form = form.replace('__SITE__', site)
 painel = ler(raiz / 'painel.html')
-for a, b in (('__SCHEMA__', schema), ('__CONTEUDO__', metodo), ('__LIVRO__', livro)):
+for a, b in (('__SCHEMA__', schema), ('__CONTEUDO__', metodo), ('__LIVRO__', livro), ('__MAPA_PDF__', mapa_pdf)):
     painel = troca(painel, a, b)
 pub = repo / 'publico'
 shutil.rmtree(pub, ignore_errors=True); (pub / 'painel').mkdir(parents=True)
@@ -26,6 +26,7 @@ shutil.rmtree(pub, ignore_errors=True); (pub / 'painel').mkdir(parents=True)
 # marca: logos, ícones, prévia de link e a página do kit (publico/marca/)
 marca = raiz.parent / 'marca'
 shutil.copytree(marca / 'arquivos', pub / 'marca')
+shutil.copytree(marca / 'pdf', pub / 'marca' / 'pdf')      # fontes e imagens do Mapa em PDF
 shutil.copy(marca / 'kit.html', pub / 'marca' / 'index.html')
 shutil.copy(marca / 'arquivos' / 'favicon.ico', pub / 'favicon.ico')
 manifesto = {'name': 'Mapa da Imagem · Painel da Polly', 'short_name': 'Mapa da Imagem', 'lang': 'pt-BR',

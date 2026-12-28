@@ -204,6 +204,28 @@ svg.i{width:18px;height:18px;flex:none}
 .aceite[aria-checked=true]{border-color:var(--ouro)}
 .aceite[aria-checked=true] .m{background:var(--ourol)}
 .aceite[aria-checked=true] .m svg{opacity:1}
+.percs{list-style:none;margin:0;padding:0;max-width:460px}
+.percs li{border-top:1px solid var(--linha)}
+.percs li:last-child{border-bottom:1px solid var(--linha)}
+.percs label{display:grid;grid-template-columns:minmax(0,1fr) 84px 20px;gap:0 12px;align-items:center;min-height:58px;font-size:18px;cursor:text}
+.percs small{display:block;color:var(--suave);font-size:14px;line-height:1.3}
+.percs input{width:100%;min-height:42px;text-align:right;border:1px solid var(--linha);border-radius:12px;background:var(--sup);color:var(--tinta);font:500 20px/1.2 var(--sans);padding:6px 12px}
+.percs input:focus{outline:none;border-color:var(--ouro);box-shadow:0 0 0 2px rgb(201 169 106 / .25)}
+.percs input[aria-invalid=true]{border-color:#ff9a8f}
+.percs b{color:var(--suave);font-weight:400}
+.somaP{margin:14px 0 0;color:var(--suave);max-width:460px;text-align:right;padding-right:32px}
+.somaP.ok{color:var(--ourol)}
+.verMapa{max-width:460px;max-height:min(36vh,320px);overflow:auto;border:1px solid var(--linha);border-radius:16px;background:#fff;margin:0 0 6px;-webkit-overflow-scrolling:touch;cursor:zoom-in}
+.verMapa img{display:block;width:100%;height:auto}
+.verMapa.perto{cursor:zoom-out}
+.verMapa.perto img{width:240%;max-width:none}
+.folhas{position:fixed;inset:0;z-index:20;background:#0b0a09;color:#d9cbb8;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 max(4vw,14px) 40px}
+.folhas-topo{position:sticky;top:0;background:#0b0a09;padding:14px 0 10px;max-width:640px;margin:0 auto}
+.folhas-topo p{margin:0 0 6px;font-size:16px;line-height:1.45}
+.folhas-topo div{display:flex;gap:4px 20px;flex-wrap:wrap}
+.folhas img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto 14px;border-radius:6px}
+.dicaMapa{color:var(--suave);font-size:14px;margin:0 0 18px;max-width:460px}
+.semNum{border:0;background:none;color:var(--suave);text-decoration:underline;text-underline-offset:4px;font:inherit;font-size:15px;min-height:44px;padding:0;margin-top:14px;cursor:pointer}
 .acoes{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;margin-top:30px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;border:0;background:linear-gradient(135deg,#f0dcae,#c9a96a);color:#15110c;font-size:17px;font-weight:500;cursor:pointer;transition:opacity .2s,transform .2s}
 .btn:hover{transform:translateY(-1px)}
@@ -249,6 +271,8 @@ svg.i{width:18px;height:18px;flex:none}
 .passos .btn-ouro,.passos .btn-linha{width:100%;min-height:56px;padding:8px 20px;text-align:center;line-height:1.25}
 .passos small{display:block;color:#b2a493;font-size:14px;line-height:1.45;margin:8px 0 0}
 .passos small:empty{display:none}
+.passos .mini-l{border:0;background:none;color:#b2a493;text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:14px;min-height:40px;padding:0;cursor:pointer}
+.fim .links{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center}
 .passos b{width:36px;height:36px;border-radius:50%;border:1px solid rgb(232 207 159 / .6);display:grid;place-items:center;color:var(--ourol);font-weight:500}
 .passos li.feito b{background:var(--ourol);border-color:var(--ourol);color:var(--bord2)}
 .ver{max-width:520px;margin:0 auto 12px;text-align:left;border:1px solid rgb(255 255 255 / .18);border-radius:16px;padding:10px 16px}
@@ -261,15 +285,17 @@ svg.i{width:18px;height:18px;flex:none}
   <div class="capa-txt anima">
     <img class="orn" src="/marca/simbolo.webp" alt="">
     <h1 tabindex="-1">Pronto<span id="pnome"></span>.</h1>
-    <p class="boas">Suas respostas chegaram até mim com segurança. Agora começo a preparar o seu Mapa da Imagem com todo o cuidado.</p>
+    <p class="boas" id="fimTxt"></p>
     <ol class="passos">
       <li class="feito"><b><svg class="i"><use href="#ok"/></svg></b><span>Você respondeu</span></li>
       <li id="passoArqOk" class="feito" hidden><b><svg class="i"><use href="#ok"/></svg></b><span>O seu mapa dos traços chegou</span></li>
       <li id="passoArq" class="acao" hidden><b data-n></b><div><button type="button" class="btn-linha" id="arqFim">Enviar o mapa dos traços</button><a class="btn-linha" id="arqZap" href="https://wa.me/" target="_blank" rel="noopener" hidden>Enviar o mapa dos traços</a><small id="arqStatus" role="status"></small></div></li>
-      <li class="acao"><b data-n></b><div><button type="button" class="btn-ouro" id="pdfBtn">Baixe o Mapa da Imagem</button><small id="pdfStatus" role="status"></small></div></li>
+      <li id="passoPerc" class="acao" hidden><b data-n></b><div><button type="button" class="btn-linha" id="percBtn">Informar os percentuais do mapa</button><small>Com eles, o seu Mapa da Imagem fica pronto na hora. Se preferir, eu mesma preparo e te envio.</small></div></li>
+      <li id="passoMapa" class="acao" hidden><b data-n></b><div><button type="button" class="btn-ouro" id="mapaBtn">Baixe o Mapa da Imagem</button><small id="mapaStatus" role="status"></small><button type="button" class="mini-l" id="percCorrige">Corrigir os percentuais</button></div></li>
       <li class="acao"><b data-n></b><div><a class="btn-linha" id="zap" href="https://wa.me/" target="_blank" rel="noopener">Receber devolutiva do Mapa</a><small>Abre uma conversa comigo no WhatsApp.</small></div></li>
     </ol>
-    <div class="capa-acoes"><button type="button" class="link-claro" id="concluir">Concluir</button></div>
+    <div class="capa-acoes links"><button type="button" class="link-claro" id="pdfBtn">Baixar uma cópia das minhas respostas</button><button type="button" class="link-claro" id="concluir">Concluir</button></div>
+    <p class="boas" id="pdfStatus" role="status" style="font-size:15px"></p>
     <p class="assin-p">Com carinho, <span>Polly</span></p>
   </div>
 </section>
@@ -278,10 +304,15 @@ svg.i{width:18px;height:18px;flex:none}
   <div class="capa-txt anima">
     <img class="orn" src="/marca/simbolo.webp" alt="">
     <h1 tabindex="-1">Obrigada<span id="onome"></span>.</h1>
-    <p class="boas">Agora é comigo. Vou olhar cada resposta com atenção para preparar o seu Mapa da Imagem.</p>
+    <p class="boas" id="okTxt">Agora é comigo. Vou olhar cada resposta com atenção para preparar o seu Mapa da Imagem.</p>
     <p class="assin-p">Com carinho, <span>Polly</span></p>
     <div class="capa-acoes" style="margin-top:18px"><button type="button" class="link-claro" id="nova">Responder novamente</button></div>
   </div>
+</section>
+
+<section class="folhas" id="folhas" role="dialog" aria-modal="true" aria-labelledby="folhasTxt" hidden>
+  <div class="folhas-topo"><p id="folhasTxt" tabindex="-1">Este aplicativo não salva arquivos. Veja aqui as páginas, e eu te envio o PDF pelo WhatsApp.</p><div><a class="link-claro" id="folhasZap" href="https://wa.me/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center">Receber o PDF pelo WhatsApp</a><button type="button" class="link-claro" id="folhasFecha">Fechar</button></div></div>
+  <div id="folhasPag"></div>
 </section>
 
 <input type="file" id="arqIn" accept="application/pdf,image/jpeg,image/png,image/webp" multiple hidden aria-label="Escolher o arquivo do mapa dos traços de caráter">
@@ -290,6 +321,7 @@ svg.i{width:18px;height:18px;flex:none}
 <script>
 {
 const S = __SCHEMA__;
+__MAPA_PDF__
 const CFG = window.MAPA_CONFIG || {};
 const ENVIO_ARQ = !!CFG.envioDoMapa;      // desligado: a cliente manda o mapa dos traços pelo WhatsApp
 // WhatsApp da Polly com DDI e DDD, só números (ex.: 5511912345678). Vazio: a cliente escolhe o contato.
@@ -336,12 +368,14 @@ const TELAS = [
   { t: 'area', cap: 'Seus desejos', k: 'momento', q: 'Existe algum momento especial que te motiva a fazer uma mudança no seu estilo?', ajuda: 'Algo que esteja acontecendo agora em sua vida.', ph: 'Ex.: trabalho, maternidade, perimenopausa etc.' },
   { t: 'area', cap: 'Seus desejos', k: 'extra', q: 'Tem mais alguma coisa que você gostaria de me contar sobre como você se veste?', ajuda: 'Algo que seja relevante para te conhecer: sua infância, alguma memória sobre roupas ou cores que te marcou.' },
   { t: 'area', cap: 'Seus desejos', k: 'emocoes', q: 'Você sente que suas emoções influenciam no modo como você se veste?', ph: 'Escreva à vontade…' },
-  { t: 'arquivo', cap: 'Seus desejos', k: 'tracos', q: ENVIO_ARQ ? 'Envie o seu mapa dos traços de caráter' : 'Você já tem o seu mapa dos traços de caráter?', ajuda: 'É o arquivo que você recebeu de uma analista corporal. Com ele, o seu Mapa da Imagem tem um resultado mais acertado.' },
+  { t: 'arquivo', cap: 'Seus desejos', k: 'tracos', q: ENVIO_ARQ ? 'Envie o seu mapa dos traços de caráter' : 'Você já tem o seu mapa dos traços de caráter?', ajuda: 'É o arquivo que você recebeu de uma analista corporal, também chamado de Mapa dos Caracteres. ' + (ENVIO_ARQ ? 'Com ele, você baixa o seu Mapa da Imagem no final.' : 'Com ele, o seu Mapa da Imagem tem um resultado mais acertado.') },
+  { t: 'perc', cap: 'Seus desejos', k: 'tracosPerc', q: 'Quais são os percentuais do seu mapa?', ajuda: 'Copie os números que aparecem no arquivo. Juntos, eles somam 100%.', se: () => ENVIO_ARQ && st.v.tracos === TRACOS[0] },
   { t: 'aceite', cap: 'Seus desejos', k: 'lgpd', q: 'Um último cuidado', ajuda: 'Suas respostas são confidenciais e usadas só para o seu Mapa.' }
 ];
 const PERGUNTAS = TELAS.filter(t => t.t !== 'cap').length;
 const CAP = Object.fromEntries(S.capitulos.map(c => [c.t, { ...c, escuro: '#080707', acento: '#c9a96a', claro: '#0f0d0d', noite: '#0f0d0d' }]));
 
+const vale = T => !T.se || T.se();      // a tela dos percentuais só aparece para quem anexou o mapa
 const chaveDe = T => T.k || (T.t === 'cap' ? 'cap:' + T.cap : T.t === 'escala' ? 'frase:' + T.f.k : 'grupo:' + T.campos[0].k);
 const novo = () => ({ fase: 'capa', i: 0, v: {}, nomeOk: '' });
 let st = novo();
@@ -358,6 +392,7 @@ function valor(T) {
   if (T.t === 'escala') return (st.v.percepcoes || {})[T.f.k];
   if (T.t === 'grupo') return T.campos.some(c => c.obrig) ? T.campos.every(campoOk) : T.campos.some(c => String(st.v[c.k] || '').trim());
   if (T.t === 'arquivo') return st.v[T.k] === TRACOS[0] ? arquivos.length > 0 : !!st.v[T.k];
+  if (T.t === 'perc') return MapaPDF.ORDEM.some(k => String((st.v.tracosPerc || {})[k] ?? '').trim() !== '');
   const v = st.v[T.k];
   return Array.isArray(v) ? v.length > 0 : typeof v === 'string' ? v.trim() !== '' : !!v;
 }
@@ -429,6 +464,72 @@ async function receberArquivos(lista) {                                         
   }
   return aviso;
 }
+// ---- percentuais: mostra o arquivo, tenta achar os números sozinho (PDF com texto) e a cliente confere
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+const NOMES_T = { R: /esquiz|rejei/, A: /oral|abandon/, T: /psicop|traic/, H: /masoq|humilh/, I: /rigid|injusti/ };
+let previas = [], leitura = 0;
+function acharPercentuais(itens) {
+  const linhas = [], ORD = MapaPDF.ORDEM;
+  for (const it of itens) {
+    const t = String(it.str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); if (!t) continue;
+    const x = it.transform[4], y = it.transform[5]; let l = linhas.find(q => Math.abs(q.y - y) <= 3); if (!l) linhas.push(l = { y, p: [] }); l.p.push({ t, x });
+  }
+  linhas.sort((a, b) => b.y - a.y).forEach(l => { l.t = l.p.sort((a, b) => a.x - b.x).map(q => q.t).join(' '); });
+  const cab = linhas.find(l => ORD.every(k => NOMES_T[k].test(l.t)));                          // cabeçalho com os cinco nomes: dá a ordem das colunas
+  const ordem = cab ? [...ORD].sort((a, b) => cab.t.search(NOMES_T[a]) - cab.t.search(NOMES_T[b])) : ORD;
+  const serve = ns => { const q = Object.fromEntries(ordem.map((k, i) => [k, ns[i]])); return MapaPDF.percOk(q) || MapaPDF.emPontos(q) ? MapaPDF.paraPerc(q) : null; };
+  for (const pegar of [l => [...l.t.matchAll(/(\d{1,3}(?:[.,]\d{1,2})?)\s*%/g)].map(m => m[1]), l => l.t.split(/\s+/).filter(t => /^\d{1,2}$/.test(t))])
+    for (const l of linhas) { const ns = pegar(l); if (ns.length >= 5 && ns.length <= 7) { const q = serve(ns); if (q) return q; } }
+  const tudo = linhas.map(l => l.t).join(' '), q = {};                                         // nome e número lado a lado
+  for (const k of ORD) { const m = tudo.match(new RegExp('(?:' + NOMES_T[k].source + ')[a-z]*[^0-9%]{0,40}?(\\d{1,3}(?:[.,]\\d{1,2})?)\\s*%')); if (!m) return null; q[k] = m[1]; }
+  return MapaPDF.percOk(q) ? MapaPDF.paraPerc(q) : null;
+}
+async function lerPDF(blob, max = 4) {
+  await carregarJS(PDFJS + 'pdf.min.js'); const lib = window.pdfjsLib; lib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+  const doc = await lib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()), isEvalSupported: false }).promise, paginas = []; let perc = null;
+  for (let i = 1; i <= Math.min(doc.numPages, max); i++) {
+    const pg = await doc.getPage(i); if (!perc) perc = acharPercentuais((await pg.getTextContent()).items);
+    const vp = pg.getViewport({ scale: 1300 / pg.getViewport({ scale: 1 }).width }), cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
+    await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+    const b = await new Promise(ok => cv.toBlob(ok, 'image/jpeg', 0.85)); if (b) paginas.push(URL.createObjectURL(b));
+  }
+  doc.destroy(); return { perc, paginas };
+}
+async function lerMapa(lista) {
+  const vez = ++leitura, novas = []; let achado = null;
+  previas.forEach(u => URL.revokeObjectURL(u)); previas = [];
+  if (st.percAuto) { delete st.v.tracosPerc; st.percAuto = st.percVisto = false; }
+  for (const a of lista) try {
+    if (a.tipo === 'application/pdf') { const r = await lerPDF(a.blob); novas.push(...r.paginas); achado = achado || r.perc; } else novas.push(URL.createObjectURL(a.blob));
+  } catch (e) {}                                                                               // não leu: a cliente digita olhando o arquivo dela
+  if (vez !== leitura) { novas.forEach(u => URL.revokeObjectURL(u)); return; }
+  previas = novas;
+  if (achado && !valor({ t: 'perc' })) { st.v.tracosPerc = achado; st.percAuto = true; }
+  salvar(); if (st.fase === 'tela' && TELAS[st.i].t === 'perc') render();
+}
+const virgula = n => String(n ?? '').replace('.', ',');
+function percHTML() {
+  const q = st.v.tracosPerc || {};
+  return (previas.length ? `<div class="verMapa" id="verMapa">${previas.map(u => `<img src="${u}" alt="O mapa que você enviou">`).join('')}</div><p class="dicaMapa">Toque no mapa para aproximar.</p>` : '')
+    + `<ul class="percs">${MapaPDF.ORDEM.map(k => `<li><label for="p-${k}"><span>${MapaPDF.TRACO[k]}<small>${MapaPDF.FERIDA[k].nome}</small></span><input id="p-${k}" data-p="${k}" type="text" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="0" value="${esc(virgula(q[k]))}"><b aria-hidden="true">%</b></label></li>`).join('')}</ul><p class="somaP" id="somaP" role="status"></p><button type="button" class="semNum" id="semNum">Não encontrei os percentuais</button>`;
+}
+function atualizarSoma() {
+  const el = $('somaP'); if (!el) return;
+  const q = st.v.tracosPerc || {}, pontos = MapaPDF.emPontos(q);
+  el.classList.toggle('ok', pontos || MapaPDF.percOk(q));
+  el.textContent = !valor({ t: 'perc' }) ? '' : pontos ? 'Soma: 60 pontos. Eu converto em porcentagem.' : `Soma: ${MapaPDF.somar(q).toLocaleString('pt-BR')}%`;
+}
+function conferirPercentuais() {                                                                // true: pode seguir
+  if (!valor({ t: 'perc' })) { delete st.v.tracosPerc; st.percAuto = st.percVisto = false; return true; }
+  const q = st.v.tracosPerc, vazios = MapaPDF.ORDEM.filter(k => MapaPDF.num(q[k]) === null);
+  if (!vazios.length && (MapaPDF.percOk(q) || MapaPDF.emPontos(q))) { st.v.tracosPerc = MapaPDF.paraPerc(q); st.percVisto = true; return true; }
+  const errados = vazios.length ? vazios : MapaPDF.ORDEM; for (const k of MapaPDF.ORDEM) $('p-' + k).setAttribute('aria-invalid', errados.includes(k));
+  $('aviso').textContent = vazios.length ? `Falta preencher: ${vazios.map(k => MapaPDF.TRACO[k]).join(', ')}. Se for zero, escreva 0.` : `Os números somam ${MapaPDF.somar(q).toLocaleString('pt-BR')}%, e juntos precisam dar 100%. Confira com o seu mapa.`;
+  $('p-' + errados[0]).focus(); return false;
+}
+function abrirPercentuais() { st.v.tracos = TRACOS[0]; st.volta = true; st.fase = 'tela'; st.i = TELAS.findIndex(T => T.t === 'perc'); salvar(); render(); }      // a partir da tela final
+function voltarAoFim() { st.volta = false; st.fase = 'fim'; salvar(); render(); }
+
 async function enviarArquivos() {
   const base = CFG.supabaseUrl.replace(/\/$/, '') + '/storage/v1/object/tracos/';
   for (const a of arquivos) {
@@ -447,26 +548,28 @@ $('arqIn').addEventListener('change', async e => {
   const lista = [...e.target.files]; e.target.value = ''; if (!lista.length) return;
   const noFim = st.fase === 'fim', status = noFim ? $('arqStatus') : $('aviso');
   if (status) status.textContent = 'Abrindo o arquivo…';
-  const aviso = await receberArquivos(lista);
+  const aviso = await receberArquivos(lista); if (arquivos.length) lerMapa([...arquivos]);
   if (noFim) { if (arquivos.length) await mandarNoFim(); else $('arqStatus').textContent = aviso; return; }
   if (arquivos.length) st.v.tracos = TRACOS[0];
   salvar(); atualizarArquivos(); if ($('aviso')) $('aviso').textContent = aviso;
 });
 async function mandarNoFim() {
   const b = $('arqFim'); b.disabled = true; $('arqStatus').textContent = 'Enviando o arquivo… não feche esta página.';
-  try { await enviarArquivos(); montarFim(); }
+  try { await enviarArquivos(); if (MapaPDF.percOk(st.v.tracosPerc) && st.percVisto) montarFim(); else abrirPercentuais(); }
   catch (e) { montarFim(); $('arqStatus').textContent = 'Não consegui enviar agora. Confira a internet e toque de novo, ou me mande pelo WhatsApp.'; }
   finally { b.disabled = false; }
 }
 $('arqFim').addEventListener('click', () => { if (arquivos.length) mandarNoFim(); else $('arqIn').click(); });
 
 function conteudo(T) {
-  const h = `<h2 class="q" id="qt" tabindex="-1">${esc(vc(T.q))}</h2>${T.ajuda ? `<p class="ajuda">${esc(vc(T.ajuda))}</p>` : ''}`;
+  const ajuda = T.t === 'perc' && st.percAuto ? 'Encontrei estes números no seu arquivo. Confira se estão iguais aos do seu mapa.' : T.ajuda;
+  const h = `<h2 class="q" id="qt" tabindex="-1">${esc(vc(T.q))}</h2>${ajuda ? `<p class="ajuda">${esc(vc(ajuda))}</p>` : ''}`;
   const v = esc(st.v[T.k] || '');
   if (T.t === 'texto') return h + `<input class="campo" id="in" type="text" aria-labelledby="qt" value="${v}"${T.ph ? ` placeholder="${esc(T.ph)}"` : ''}${T.auto ? ` autocomplete="${T.auto}"` : ' autocomplete="off"'} enterkeyhint="next">`;
   if (T.t === 'data') return h + `<input class="campo" id="in" type="text" inputmode="numeric" aria-labelledby="qt" value="${v}" placeholder="dd/mm/aaaa" maxlength="10" autocomplete="bday" data-mask="data" enterkeyhint="next">`;
   if (T.t === 'area') return h + `<textarea class="area" id="in" aria-labelledby="qt"${T.ph ? ` placeholder="${esc(T.ph)}"` : ''}>${v}</textarea>`;
   if (T.t === 'arquivo') return h + `<div id="arqBox">${arquivoHTML()}</div>`;
+  if (T.t === 'perc') return h + percHTML();
   if (T.t === 'grupo') return h + `<div class="grupo">${T.campos.map(c => `<label for="g-${c.k}"><span>${esc(c.l)}${c.obrig ? ' <i class="ob">obrigatório</i>' : ''}</span><input id="g-${c.k}" data-k="${c.k}"${c.obrig ? ' aria-required="true"' : ''} type="${c.tipo || 'text'}" value="${esc(st.v[c.k] || '')}"${c.ph ? ` placeholder="${esc(c.ph)}"` : ''}${c.auto ? ` autocomplete="${c.auto}"` : ' autocomplete="off"'}${c.tipo === 'tel' ? ' inputmode="tel" data-mask="tel"' : ''}></label>`).join('')}</div>`;
   if (T.t === 'one' || T.t === 'multi') return h + opcoes(T);
   if (T.t === 'escala') return `<p class="cont">Frase ${T.i + 1} de ${S.frases.length}</p><h2 class="frase" id="qt" tabindex="-1">“${esc(T.f.t)}”</h2>` + opcoes(T);
@@ -497,7 +600,7 @@ function render() {
     return;
   }
   if (st.fase === 'fim') { montarFim(); $('fim').querySelector('h1').focus({ preventScroll: true }); return; }
-  if (st.fase === 'ok') { $('onome').textContent = st.nomeOk ? ', ' + st.nomeOk : ''; return; }
+  if (st.fase === 'ok') { $('onome').textContent = st.nomeOk ? ', ' + st.nomeOk : ''; $('okTxt').textContent = 'Agora é comigo. Vou olhar cada resposta com atenção para ' + (st.comMapa ? 'a sua devolutiva.' : 'preparar o seu Mapa da Imagem.'); return; }
   const T = TELAS[st.i];
   const feitas = TELAS.slice(0, st.i).filter(t => t.t !== 'cap').length;
   const C = CAP[T.cap];
@@ -513,7 +616,7 @@ function render() {
     html = `<div class="qw">${conteudo(T)}<p class="aviso" id="aviso" role="status"></p><div class="acoes"${auto ? ' hidden' : ''}><button type="button" class="btn" id="seguir">${rotulo(T)} ${ICON('seta')}</button><span class="dica so-desk">${T.t === 'area' ? 'ou Ctrl + Enter' : 'ou pressione Enter'}</span></div></div>`;
   }
   $('palco').innerHTML = `<div class="anima" style="width:100%">${html}</div>`;
-  atualizarBotao();
+  atualizarBotao(); atualizarSoma();
   const alvo = $('in') || document.querySelector('.grupo input');
   if (alvo && desktop()) alvo.focus({ preventScroll: true }); else $('qt')?.focus({ preventScroll: true });
 }
@@ -527,14 +630,18 @@ function avancar() {
     $('aviso').textContent = falta.length > 1 ? 'Preciso do seu WhatsApp com DDD e do seu e-mail para te enviar a devolutiva.' : falta[0].tipo === 'tel' ? 'Confira o seu WhatsApp: preciso do número completo, com DDD.' : 'Confira o seu e-mail: preciso dele para te enviar a devolutiva.';
     $('g-' + falta[0].k).focus(); return;
   }
+  if (T.t === 'perc') { if (!conferirPercentuais()) return; if (st.volta) { voltarAoFim(); return; } }
   if (T.t === 'data' && !dataOk(st.v[T.k])) { $('aviso').textContent = 'Confira a data: preciso do dia, do mês e do ano com quatro números, como 12/03/1988.'; $('in').setAttribute('aria-invalid', true); $('in').focus(); return; }
   if (T.t !== 'cap' && obrig(T) && !valor(T)) { if ($('aviso')) $('aviso').textContent = T.t === 'aceite' ? 'Para enviar, preciso da sua autorização: é só tocar no quadro acima.' : T.t === 'escala' ? 'Escolha a opção que mais combina com você.' : T.t === 'arquivo' ? (ENVIO_ARQ ? 'Escolha o arquivo ou marque uma das duas opções.' : 'Marque uma das duas opções.') : 'Essa resposta é importante para o seu Mapa: escreva do seu jeito.'; return; }
-  if (st.i < TELAS.length - 1) st.i++; else { enviar(); return; }
+  let j = st.i + 1; while (j < TELAS.length && !vale(TELAS[j])) j++;
+  if (j < TELAS.length) st.i = j; else { enviar(); return; }
   salvar(); render();
 }
 function voltar() {
   clearTimeout(timer);
-  if (st.i > 0) st.i--; else st.fase = 'capa';
+  if (st.volta) { voltarAoFim(); return; }
+  let j = st.i - 1; while (j > 0 && !vale(TELAS[j])) j--;
+  if (j >= 0) st.i = j; else st.fase = 'capa';
   salvar(); render();
 }
 
@@ -565,7 +672,9 @@ $('palco').addEventListener('click', e => {
   if (op) { escolher(+op.dataset.i); return; }
   if (e.target.closest('#escolherArq')) { $('arqIn').click(); return; }
   const tirar = e.target.closest('[data-tirar]');
-  if (tirar) { arquivos.splice(+tirar.dataset.tirar, 1); if (!arquivos.length) delete st.v.tracos; salvar(); atualizarArquivos(); return; }
+  if (tirar) { arquivos.splice(+tirar.dataset.tirar, 1); if (!arquivos.length) delete st.v.tracos; lerMapa([...arquivos]); salvar(); atualizarArquivos(); return; }
+  if (e.target.closest('#semNum')) { delete st.v.tracosPerc; st.percAuto = false; avancar(); return; }
+  const ver = e.target.closest('#verMapa'); if (ver) { ver.classList.toggle('perto'); return; }
   if (e.target.closest('#aceite')) { st.v.lgpd = !st.v.lgpd; $('aceite').setAttribute('aria-checked', st.v.lgpd); if ($('aviso')) $('aviso').textContent = ''; salvar(); atualizarBotao(); return; }
   if (e.target.closest('#seguir')) avancar();
 });
@@ -573,6 +682,10 @@ $('palco').addEventListener('input', e => {
   const el = e.target, T = TELAS[st.i];
   if (el.dataset.mask === 'data') el.value = mascaraData(el.value);
   if (el.dataset.mask === 'tel') el.value = mascaraTel(el.value);
+  if (el.dataset.p) {
+    el.value = el.value.replace(/[^0-9.,]/g, '').replace('.', ','); (st.v.tracosPerc ||= {})[el.dataset.p] = el.value; st.percAuto = false;
+    document.querySelectorAll('.percs input').forEach(i => i.removeAttribute('aria-invalid')); $('aviso').textContent = ''; salvar(); atualizarBotao(); atualizarSoma(); return;
+  }
   el.removeAttribute('aria-invalid');
   if (el.id === 'in') st.v[T.k] = el.value;
   else if (el.dataset.k) st.v[el.dataset.k] = el.value;
@@ -587,8 +700,8 @@ document.addEventListener('keydown', e => {
     if (tag === 'TEXTAREA' && !(e.ctrlKey || e.metaKey)) return;
     if (tag === 'BUTTON' || tag === 'A') return;
     e.preventDefault();
-    if (T.t === 'grupo' && tag === 'INPUT') {
-      const ins = [...document.querySelectorAll('.grupo input')], j = ins.indexOf(e.target);
+    if ((T.t === 'grupo' || T.t === 'perc') && tag === 'INPUT') {
+      const ins = [...document.querySelectorAll('.grupo input,.percs input')], j = ins.indexOf(e.target);
       if (j > -1 && j < ins.length - 1) { ins[j + 1].focus(); return; }
     }
     avancar();
@@ -601,15 +714,17 @@ document.addEventListener('keydown', e => {
 $('voltar').addEventListener('click', voltar);
 
 $('comecar').addEventListener('click', () => { st.fase = 'tela'; salvar(); render(); });
-$('recomecar').addEventListener('click', () => { arquivos = []; st = novo(); st.fase = 'tela'; salvar(); render(); });
+$('recomecar').addEventListener('click', () => { limparTudo(); st.fase = 'tela'; salvar(); render(); });
 
 const numeroPolly = () => String(CFG.whatsPolly || WHATS_POLLY).replace(/\D/g, '');
+const percTexto = MapaPDF.percTexto;
 function mensagem() {
   const L = ['*Mapa da Imagem · Polly Itacaramby*'];
   for (const c of CAMPOS) {
     let v = st.v[c.k];
     if (c.tipo === 'escala') { const r = st.v.percepcoes || {}; v = S.frases.map(f => r[f.k] || '-').join(' '); }
     else if (c.tipo === 'multi') v = (v || []).join('; ');
+    else if (c.tipo === 'perc') v = percTexto(v);
     else if (c.tipo === 'check') v = v ? 'Sim' : '';
     v = String(v ?? '').replace(/\s*\n+\s*/g, ' / ').trim();
     if (v) L.push(`*${c.label}:* ${v}`);
@@ -617,19 +732,30 @@ function mensagem() {
   L.push('', `_Enviado em ${new Date().toLocaleDateString('pt-BR')}_`);
   return L.join('\n');
 }
+// O Mapa da Imagem só é gerado quando o mapa dos traços chegou e os percentuais foram informados. Sem isso, a Polly gera depois, no painel.
+const chegouArq = () => (st.arqEnviados || []).length > 0;
+const temMapa = () => chegouArq() && MapaPDF.percOk(st.v.tracosPerc);
 function montarFim() {
   $('pnome').textContent = nome1() ? ', ' + nome1() : '';
-  const ok = (st.arqEnviados || []).length > 0, falta = !ok && st.v.tracos && st.v.tracos !== TRACOS[2];
-  $('passoArqOk').hidden = !ok; $('passoArq').hidden = !falta;
-  $('arqStatus').textContent = st.v.tracos === TRACOS[0] ? 'O arquivo ainda não chegou. Toque para enviar de novo.' : 'Se já estiver com ele em mãos, envie por aqui. Se não, me mande depois pelo WhatsApp.';
+  const ok = chegouArq(), mapa = temMapa(), naoTem = !ok && st.v.tracos === TRACOS[2], falta = !ok && st.v.tracos && !naoTem;
+  $('fimTxt').textContent = 'Suas respostas chegaram até mim com segurança' + (mapa ? ', e o seu Mapa da Imagem já está pronto.' : ok ? ', junto com o seu mapa dos traços. Falta um passo para o seu Mapa da Imagem.'
+    : naoTem ? '. O seu Mapa da Imagem é feito com o mapa dos traços de caráter: quando você tiver o seu, me envie que eu preparo.' : falta && ENVIO_ARQ ? '. Para o seu Mapa da Imagem ficar pronto, falta só o mapa dos traços de caráter.' : '. Agora começo a preparar o seu Mapa da Imagem com todo o cuidado.');
+  $('passoArqOk').hidden = !ok; $('passoArq').hidden = !falta; $('passoPerc').hidden = !ok || mapa; $('passoMapa').hidden = !mapa;
+  $('arqStatus').textContent = st.v.tracos === TRACOS[0] ? 'O arquivo ainda não chegou. Toque para enviar de novo.' : 'Se já estiver com ele em mãos, envie por aqui e baixe o seu Mapa na hora. Se não, me mande depois pelo WhatsApp.';
   if (!ENVIO_ARQ) {
     $('arqFim').hidden = true; $('arqZap').hidden = false; $('arqStatus').textContent = 'Abre o meu WhatsApp: é só anexar o arquivo na conversa.';
     $('arqZap').href = 'https://wa.me/' + numeroPolly() + '?text=' + encodeURIComponent(`Oi, Polly!${nome1() ? ` Aqui é a ${nome1()}.` : ''} Este é o meu mapa dos traços de caráter, para o meu Mapa da Imagem:`);
   }
   let n = 1; document.querySelectorAll('#fim .passos li:not([hidden])').forEach(li => { const b = li.querySelector('[data-n]'); if (b) b.textContent = n; n++; });
-  const aviso = `Oi, Polly! Acabei de responder o meu Mapa da Imagem e quero receber a devolutiva.${nome1() ? ` Aqui é a ${nome1()}.` : ''}`;
+  const sou = nome1() ? ` Aqui é a ${nome1()}.` : '', novos = percTexto(st.v.tracosPerc);
+  const aviso = naoTem ? `Oi, Polly!${sou} Respondi o formulário do Mapa da Imagem, mas ainda não tenho o mapa dos traços de caráter. Como faço para ter o meu?`
+    : (mapa ? `Oi, Polly!${sou} O meu Mapa da Imagem ficou pronto e quero receber a devolutiva.` : `Oi, Polly!${sou} Acabei de responder o meu Mapa da Imagem e quero receber a devolutiva.`) + (mapa && novos !== (st.percEnviado || '') ? ` Os percentuais do meu mapa: ${novos}.` : '');      // informados depois do envio: a Polly recebe por aqui
   $('zap').href = 'https://wa.me/' + numeroPolly() + '?text=' + encodeURIComponent(aviso);
-  if (!pdfPronto) { $('pdfStatus').textContent = 'É o PDF com as suas respostas.'; $('pdfBtn').textContent = 'Baixe o Mapa da Imagem'; }
+  $('zap').textContent = naoTem ? 'Falar com a Polly' : 'Receber devolutiva do Mapa';
+  if (mapa) {                                                                                  // já deixa o PDF pronto: um toque só para baixar
+    const s = $('mapaStatus'); if (!mapaPronto) s.textContent = 'Preparando o seu Mapa…';
+    prepararMapa().then(() => { if (!s.dataset.baixou) s.textContent = 'Um PDF com o seu gráfico e os seus estilos.'; }).catch(() => { s.textContent = 'Toque para baixar o seu Mapa em PDF.'; });
+  }
 }
 const uuid = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }));
 let enviando = false;
@@ -640,7 +766,8 @@ async function enviar() {
   if (!CFG.supabaseUrl || !CFG.supabaseKey) { falhaEnvio(); return; }
   enviando = true;
   if (b) { b.disabled = true; b.firstChild.textContent = 'Enviando… '; }
-  st.envioId = st.envioId || uuid(); salvar();
+  if (st.v.tracos !== TRACOS[0]) delete st.v.tracosPerc;
+  st.envioId = st.envioId || uuid(); st.percEnviado = percTexto(st.v.tracosPerc); salvar();
   const h = { 'Content-Type': 'application/json', apikey: CFG.supabaseKey, Prefer: 'return=minimal' };
   if (/^eyJ/.test(CFG.supabaseKey)) h.Authorization = 'Bearer ' + CFG.supabaseKey;
   try {
@@ -675,10 +802,10 @@ const CAPITULOS = [
   { t: 'Sua imagem', ks: ['satisfacao', 'armario', 'dificuldade', 'percebida', 'estilo'] },
   { t: 'Seu guarda-roupa', ks: ['coresUsa', 'coresEvita', 'maquiagem', 'pecasAma', 'pecasNao', 'valorizar', 'disfarcar', 'comprasOnde', 'compras', 'influencia'] },
   { t: 'Suas percepções', ks: ['percepcoes'] },
-  { t: 'Seus desejos', ks: ['objetivo', 'momento', 'extra', 'emocoes', 'tracos'] }
+  { t: 'Seus desejos', ks: ['objetivo', 'momento', 'extra', 'emocoes', 'tracos', 'tracosPerc'] }
 ];
 const ROSA_SVG = '<img class="orn-c" src="/marca/simbolo.webp" alt="">';
-function valorDe(k) { const c = campo(k), v = st.v[k]; if (c && c.tipo === 'check') return v ? 'Sim' : ''; return Array.isArray(v) ? v.join('; ') : String(v ?? '').trim(); }
+function valorDe(k) { const c = campo(k), v = st.v[k]; if (c && c.tipo === 'perc') return percTexto(v); if (c && c.tipo === 'check') return v ? 'Sim' : ''; return Array.isArray(v) ? v.join('; ') : String(v ?? '').trim(); }
 function papelRespostas() {
   const capa = `<section class="bl capa">${ROSA_SVG}<p class="pm">Polly Itacaramby</p><p class="pp">Terapeuta da Beleza</p><h2 class="pt">Mapa da Imagem</h2><p class="pn">${esc(st.v.nome || '')}</p><p class="pd">Minhas respostas · ${new Date().toLocaleDateString('pt-BR')}</p></section>`;
   const secoes = CAPITULOS.map(cap => {
@@ -697,8 +824,8 @@ const carregarJS = src => new Promise((ok, erro) => {
   const s = document.createElement('script'); s.src = src; s.onload = () => ok(); s.onerror = () => erro(new Error('lib')); document.head.appendChild(s);
 });
 async function prepararPDF() {
-  if (pdfPronto) { entregarPDF(); return; }
-  const b = $('pdfBtn'); b.disabled = true; $('pdfStatus').textContent = 'Preparando o seu PDF…';
+  if (pdfPronto) { $('pdfStatus').textContent = await entregar(pdfPronto); return; }
+  const b = $('pdfBtn'); b.disabled = true; $('pdfStatus').textContent = 'Preparando a cópia das suas respostas…';
   let caixa = null;
   try {
     await carregarJS('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
@@ -726,25 +853,64 @@ async function prepararPDF() {
         }
       }
     }
-    const nome = `Meu Mapa da Imagem - ${String(st.v.nome || 'respostas').replace(/[^\p{L}\p{N} ._-]/gu, '').trim() || 'respostas'}.pdf`;
+    const nome = `Minhas respostas - ${semSinais(st.v.nome) || 'Mapa da Imagem'}.pdf`;
     pdfPronto = new File([pdf.output('blob')], nome, { type: 'application/pdf' });
-    b.textContent = 'Salvar ou compartilhar o PDF';
-    if (desktop()) { entregarPDF(); $('pdfStatus').textContent = 'Pronto! O PDF com as suas respostas foi baixado.'; }
-    else $('pdfStatus').textContent = 'Pronto! Toque de novo para salvar ou enviar.';
+    $('pdfStatus').textContent = ehIOS ? 'Pronto! Toque de novo para salvar.' : await entregar(pdfPronto);      // o iPhone só abre a janela de salvar logo depois de um toque
   } catch (e) { $('pdfStatus').textContent = 'Não consegui preparar o PDF neste aparelho. Suas respostas já estão com a Polly.'; }
   finally { if (caixa) caixa.remove(); b.disabled = false; }
 }
-async function entregarPDF() {
-  const f = pdfPronto;
-  try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Meu Mapa da Imagem' }); return; } }
-  catch (e) { if (e && e.name === 'AbortError') return; }
+// ---- Mapa da Imagem em PDF e entrega dos arquivos
+let mapaPronto = null, mapaChave = '';
+const semSinais = n => String(n || '').replace(/[^\p{L}\p{N} ._-]/gu, '').trim();
+function prepararMapa() {
+  const perc = MapaPDF.paraPerc(st.v.tracosPerc), part = MapaPDF.maiores(perc, st.v.percepcoes), d = { nome: st.v.nome, perc, part, capa: MapaPDF.capa(st.v, part) }, chave = JSON.stringify(d);
+  if (mapaPronto && mapaChave === chave) return Promise.resolve(mapaPronto);
+  mapaChave = chave; mapaPronto = null;
+  return MapaPDF.gerar({ ...d, whats: numeroPolly() }).then(r => { const f = new File([r.blob], `Mapa da Imagem - ${semSinais(r.nome) || 'Cliente'}.pdf`, { type: 'application/pdf' }); if (mapaChave === chave) mapaPronto = f; return f; });
+}
+$('mapaBtn').addEventListener('click', async () => {
+  const b = $('mapaBtn'), s = $('mapaStatus');
+  if (!mapaPronto) {
+    b.disabled = true; s.textContent = 'Preparando o seu Mapa…';
+    try { await prepararMapa(); } catch (e) { s.textContent = 'Não consegui preparar o PDF agora. Confira a internet e toque de novo, ou me chame no WhatsApp que eu te envio.'; return; } finally { b.disabled = false; }
+  }
+  st.baixou = true; salvar(); s.dataset.baixou = '1'; s.textContent = await entregar(mapaPronto);
+});
+$('percBtn').addEventListener('click', abrirPercentuais);
+$('percCorrige').addEventListener('click', abrirPercentuais);
+const ehIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const dentroDeApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Bytedance|Pinterest|Snapchat|LinkedInApp|; wv\)/i.test(navigator.userAgent) || (ehIOS && !/Safari\//.test(navigator.userAgent));      // navegador interno de aplicativo: costuma bloquear downloads
+let folhas = [], deOnde = null;
+async function mostrarFolhas(f) {                                                               // onde não dá para salvar o PDF, as páginas aparecem na tela
+  const { paginas } = await lerPDF(f, 12), mapa = f === mapaPronto; if (!paginas.length) throw new Error('vazio');
+  folhas.forEach(u => URL.revokeObjectURL(u)); folhas = paginas; deOnde = document.activeElement;
+  $('folhasPag').innerHTML = paginas.map((u, i) => `<img src="${u}" alt="Página ${i + 1} de ${paginas.length}">`).join('');
+  $('folhasTxt').textContent = 'Este aplicativo não salva arquivos. ' + (mapa ? 'Veja aqui as páginas, e eu te envio o PDF pelo WhatsApp.' : 'Aqui estão as suas respostas.'); $('folhasZap').hidden = !mapa;
+  $('folhasZap').href = 'https://wa.me/' + numeroPolly() + '?text=' + encodeURIComponent(`Oi, Polly!${nome1() ? ` Aqui é a ${nome1()}.` : ''} Não consegui baixar o PDF do meu Mapa da Imagem por aqui. Você me envia?`);
+  $('folhas').hidden = false; $('folhas').scrollTop = 0; document.body.style.overflow = 'hidden'; $('folhasTxt').focus({ preventScroll: true });
+}
+function fecharFolhas() { if ($('folhas').hidden) return; $('folhas').hidden = true; document.body.style.overflow = ''; deOnde?.focus?.({ preventScroll: true }); }
+$('folhasFecha').addEventListener('click', fecharFolhas);
+addEventListener('keydown', e => { if (e.key === 'Escape') fecharFolhas(); });
+async function entregar(f) {                                                                     // no iPhone abre "Salvar em Arquivos"; nos outros, baixa direto
+  if (!desktop() && (ehIOS || dentroDeApp) && navigator.canShare && navigator.canShare({ files: [f] })) {
+    try { await navigator.share({ files: [f] }); return 'Pronto! Você pode salvar ou enviar de novo quando quiser.'; }
+    catch (e) { if (e && e.name === 'AbortError') return 'Toque de novo quando quiser salvar.'; }
+  }
+  if (dentroDeApp) try { await mostrarFolhas(f); return 'Este aplicativo não salva arquivos. Toque de novo para ver as páginas.'; } catch (e) { return 'Este aplicativo não deixa baixar o PDF. Me chame no WhatsApp que eu te envio.'; }
   const url = URL.createObjectURL(f), a = document.createElement('a');
   a.href = url; a.download = f.name; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
+  return desktop() ? 'Pronto! O PDF foi baixado.' : 'Pronto! O PDF está nos downloads do seu celular.';
 }
+function limparTudo() { apagar(); pdfPronto = mapaPronto = null; mapaChave = ''; delete $('mapaStatus').dataset.baixou; $('pdfStatus').textContent = ''; arquivos = []; leitura++; previas.forEach(u => URL.revokeObjectURL(u)); previas = []; st = novo(); }
 $('pdfBtn').addEventListener('click', prepararPDF);
-$('concluir').addEventListener('click', () => { const n = nome1(); apagar(); pdfPronto = null; arquivos = []; st = novo(); st.fase = 'ok'; st.nomeOk = n; render(); });
-$('nova').addEventListener('click', () => { apagar(); pdfPronto = null; arquivos = []; st = novo(); render(); });
+$('concluir').addEventListener('click', () => {
+  const n = nome1(), mapa = temMapa();
+  if (mapa && !st.baixou) { st.baixou = true; $('pdfStatus').textContent = 'Você ainda não baixou o seu Mapa da Imagem. Baixe antes de sair, ou toque de novo em Concluir.'; return; }
+  limparTudo(); st.fase = 'ok'; st.nomeOk = n; st.comMapa = mapa; render();
+});
+$('nova').addEventListener('click', () => { limparTudo(); render(); });
 
 
 window.claude?.hot?.snapshot(() => st);
@@ -752,6 +918,7 @@ const start = d => {
   const s = d && d.v ? d : ler();
   if (s && s.v) st = Object.assign(novo(), s);
   st.i = Math.max(0, TELAS.findIndex(T => chaveDe(T) === st.tela));
+  if (st.enviado && st.fase !== 'ok') { st.fase = 'fim'; st.volta = false; }
   if (st.fase !== 'fim' && st.v.tracos === TRACOS[0]) {   // a página recarregou e o arquivo escolhido se perdeu: volta para a tela dele
     delete st.v.tracos; const j = TELAS.findIndex(T => T.t === 'arquivo'); if (st.i > j) st.i = j;
   }

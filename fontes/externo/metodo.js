@@ -14,7 +14,7 @@ const METODO = {
     "Não transformar os estilos em rótulos fixos.",
     "Não considerar o maior percentual como identidade absoluta.",
     "Não ignorar os estilos secundários.",
-    "Respeitar a regra de participação do Psicopata: entre os 3 maiores, ele conta como estilo; fora deles, só participa a partir de 15%, como modificador.",
+    "Respeitar a regra de participação do Psicopata: entre as maiores pontuações, ele conta como estilo; fora delas, só participa a partir de 15%, como modificador.",
     "Não criar informações que não estejam presentes no gráfico.",
     "Apresentar as interpretações como possibilidades de reflexão.",
     "Transformar a análise em orientações práticas para o vestir.",
@@ -135,13 +135,14 @@ const DIRECOES = {
 };
 
 const REGRAS = [
-  "Os cinco percentuais vêm da análise corporal (o mapa dos traços de caráter que a cliente envia) e precisam somar 100%, aceitando 99% ou 101% por arredondamento. O sistema nunca altera esses números.",
-  "Entram na combinação os 3 estilos com maior pontuação. A Polly pode incluir ou tirar um estilo manualmente. Quando há empate, valem as percepções da cliente; se o empate continuar, o sistema avisa e a Polly escolhe.",
+  "Os cinco percentuais vêm da análise corporal (o mapa dos traços de caráter que a cliente envia) e precisam somar 100%, aceitando 99% ou 101% por arredondamento. No fim do formulário, a cliente confirma os números do arquivo dela, e a Polly confere aqui. O sistema nunca altera esses números.",
+  "Entram na combinação as 2 maiores pontuações. Se a 3ª for igual à 2ª, ela entra também. A Polly pode incluir ou tirar um estilo manualmente. Quando o primeiro lugar empata, as percepções da cliente definem quem vem primeiro.",
   "Entre os estilos que entram, o maior percentual é o predominante e os outros são secundários. O maior percentual não determina sozinho a identidade da mulher.",
-  "O Psicopata pode ser o estilo principal ou um secundário quando está entre os 3 maiores; nesse caso, a direção A ou B ajusta o texto. Fora dos 3 maiores, com 15% ou mais, ele entra só como modificador na direção A ou B.",
+  "O Psicopata pode ser o estilo principal ou um secundário quando está entre as maiores pontuações; nesse caso, a direção A ou B ajusta o texto. Fora delas, com 15% ou mais, ele entra só como modificador na direção A ou B.",
   "A direção sugerida compara Rejeitado + Abandonado com Humilhado + Injustiçado. A Polly confirma ou troca. Quando a diferença é de até 5 pontos, ela escolhe.",
   "As 15 frases de Suas percepções são contadas por estilo: cada uma vale de 0 (nada a ver comigo) a 4 pontos (totalmente eu), até 12 pontos por estilo. A contagem mostra como a cliente se percebe, ao lado do gráfico, e não muda os percentuais.",
   "Quando a cliente ainda não tem o mapa dos traços, a Polly pode usar a contagem das percepções como gráfico inicial.",
   "As dificuldades da Parte 3 são escolhidas pelo peso dos estilos da combinação real. A Polly pode marcar ou desmarcar cada uma.",
-  "O relatório pode ser revisado e editado antes do PDF. Cada versão salva fica em Mapas anteriores."
+  "O relatório pode ser revisado e editado antes do PDF. Cada versão salva fica em Mapas anteriores.",
+  "A cliente que envia o mapa dos traços e confirma os cinco percentuais baixa o Mapa da Imagem em PDF no fim do formulário. Sem o mapa, o PDF não é gerado para ela, e a Polly pode gerar o mesmo arquivo aqui, com o texto da capa revisado e uma foto."
 ];

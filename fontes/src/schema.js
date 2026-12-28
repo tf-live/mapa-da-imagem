@@ -42,7 +42,8 @@
       { k: 'momento', label: 'Momento de vida', q: 'Existe algum momento especial que te motiva a fazer uma mudança no seu estilo?', tipo: 'area' },
       { k: 'extra', label: 'Algo mais', q: 'Tem mais alguma coisa que você gostaria de me contar sobre como você se veste?', tipo: 'area' },
       { k: 'emocoes', label: 'Emoções e vestir', q: 'Você sente que suas emoções influenciam no modo como você se veste?', tipo: 'area' },
-      { k: 'tracos', label: 'Mapa dos traços de caráter', q: 'Você tem o mapa dos seus traços de caráter?', tipo: 'one', ops: ['Enviei o arquivo', 'Tenho e vou enviar depois', 'Ainda não tenho'] }
+      { k: 'tracos', label: 'Mapa dos traços de caráter', q: 'Você tem o mapa dos seus traços de caráter?', tipo: 'one', ops: ['Enviei o arquivo', 'Tenho e vou enviar depois', 'Ainda não tenho'] },
+      { k: 'tracosPerc', label: 'Percentuais do mapa', q: 'Percentuais do mapa dos traços de caráter', tipo: 'perc' }
     ]},
     { id: 'envio', titulo: 'Para finalizar', intro: 'Só falta a sua autorização para a Polly usar as respostas.', campos: [
       { k: 'lgpd', label: 'Consentimento LGPD', tipo: 'check', obrig: true, q: 'Autorizo a Polly Itacaramby a guardar e usar as minhas respostas e o arquivo que eu enviar, inclusive com o apoio de ferramentas digitais e de inteligência artificial, exclusivamente para preparar o meu Mapa da Imagem, de forma confidencial e conforme a LGPD (Lei nº 13.709/2018).' }

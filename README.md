@@ -24,11 +24,22 @@ Só os e-mails da tabela `equipe` do Supabase (hoje: itacarambypolly@gmail.com, 
 - **Dar acesso a outra pessoa:** Supabase → Table Editor → `equipe` → Insert row → digite o e-mail em letras minúsculas. Depois a pessoa faz o Primeiro acesso.
 - **Esqueceu a senha:** Supabase → Authentication → Users → apagar o usuário. Depois a pessoa faz o Primeiro acesso de novo.
 
-## O relatório (Mapa da Imagem)
+## O Mapa da Imagem em PDF (para a cliente)
+
+O PDF no modelo da Polly: capa, gráfico, estilos, mensagem e contato (5 páginas; 6 quando quatro ou cinco estilos empatam).
+
+- **No formulário:** a cliente que envia o mapa dos traços de caráter confirma os cinco percentuais (o site tenta ler sozinho quando o arquivo é um PDF com texto; numa foto, ela digita) e baixa o Mapa na tela final. Sem o arquivo ou sem os percentuais, o Mapa não é gerado.
+- **No painel:** ficha da cliente → aba **Mapa da Imagem** → cartão **Mapa em PDF**. A Polly gera o mesmo arquivo quando quiser, com o texto da capa editável e uma foto opcional na página 4. O cartão avisa se a cliente já pôde baixar o Mapa pelo formulário.
+- **Estilos que entram:** as 2 maiores pontuações. Se a 3ª for igual à 2ª, ela entra também. A mesma regra vale para o relatório completo.
+- **Percentuais da cliente:** chegam dentro das respostas (`resp.tracosPerc`) e viram o gráfico da ficha com o aviso *Percentuais informados pela cliente. Confira com o arquivo dela*. O gráfico lançado pela Polly nunca é trocado por eles.
+- **Textos:** estilos, mensagem e contato estão em `fontes/externo/mapa-pdf.js`, como a Polly escreveu. O texto da capa é montado só com o que a cliente respondeu.
+- **Navegador interno do Instagram, TikTok e outros:** quando ele não deixa salvar arquivos, as páginas aparecem na tela, com um botão para pedir o PDF pelo WhatsApp.
+
+## O relatório completo
 
 Na ficha da cliente, aba **Mapa da Imagem**:
 
-1. **Parte 1 · O gráfico:** lance os cinco percentuais do mapa dos traços de caráter (soma 100%, aceitando 99% ou 101% por arredondamento). Entram na combinação os 3 estilos com maior pontuação; dá para incluir ou tirar um estilo à mão. O Psicopata pode ser o principal ou um secundário quando está entre os 3 maiores; fora deles, com 15% ou mais, entra só como modificador. Nos dois casos, o sistema sugere a direção A ou B e a Polly confirma.
+1. **Parte 1 · O gráfico:** lance os cinco percentuais do mapa dos traços de caráter (soma 100%, aceitando 99% ou 101% por arredondamento). Entram na combinação as 2 maiores pontuações (e a 3ª, se for igual à 2ª); dá para incluir ou tirar um estilo à mão. O Psicopata pode ser o principal ou um secundário quando está entre as maiores; fora delas, com 15% ou mais, entra só como modificador. Nos dois casos, o sistema sugere a direção A ou B e a Polly confirma.
 2. **Montar o rascunho:** pelo método (textos da Polly, na hora) ou pelo ChatGPT (copiar o pedido, colar no ChatGPT e trazer a resposta).
 3. **Revisar:** todas as partes podem ser editadas. As dificuldades da Parte 3 podem ser marcadas ou desmarcadas.
 4. **Salvar versão e baixar o PDF.** As versões ficam em *Mapas anteriores*.
@@ -89,6 +100,8 @@ Netlify e Supabase no plano gratuito. A IA é paga por uso na Anthropic. O plano
 - `supabase/functions/` · as funções `estudo` (IA) e `primeiro-acesso` (criar login)
 - `fontes/externo/formulario.html` e `fontes/externo/painel.html` · as duas páginas do site
 - `fontes/externo/metodo.js` · o método da Polly: estilos, regras, combinações, dificuldades e princípios
+- `fontes/externo/mapa-pdf.js` · o Mapa da Imagem em PDF, usado pelo formulário e pelo painel: textos, regra das maiores pontuações e desenho das páginas
+- `fontes/marca/pdf/` · fontes (Montserrat e Playfair Display, licença livre OFL), a silhueta e a foto de perfil usadas nesse PDF
 - `fontes/externo/montar.py` · gera `publico/` e a função do Netlify
 - `fontes/src/schema.js` e `fontes/src/livro.js` · as perguntas do formulário e o estudo do livro
 - `fontes/marca/` · o logo: `original/` (a arte enviada pela Polly), `gerar.py` (gera todos os arquivos), `kit.html` (a página do kit) e `arquivos/` (os arquivos prontos)

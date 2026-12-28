@@ -212,6 +212,14 @@ details.card summary,.exemplo summary{cursor:pointer;font-weight:500;min-height:
 .arqv:empty{display:none}
 .arqv figure{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#110f0e}
 .arqv img{display:block;width:100%;max-height:420px;object-fit:contain;background:#fff}
+.origem{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.origem span{flex:1 1 220px}
+.origem .btn{color:inherit;border-color:currentColor}
+.mc-capa{min-height:250px}
+.mc-acoes{margin-top:24px}
+.mc-foto{display:flex;gap:16px;align-items:center;margin:20px 0 6px}
+.mc-foto img{width:84px;height:112px;object-fit:cover;border-radius:12px;flex:none}
+.mc-foto p{margin:2px 0 0}
 .arqv figcaption{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:12px 14px}
 .arqv figcaption span{overflow-wrap:anywhere;flex:1 1 140px}
 .arqv figcaption small{display:block;color:var(--mute)}
@@ -270,7 +278,7 @@ details.card summary,.exemplo summary{cursor:pointer;font-weight:500;min-height:
         <p class="parte">Parte 1</p>
         <h2>O gráfico</h2>
         <p class="mute">Lance os percentuais da análise corporal<span id="arqRef" hidden>, que estão no arquivo acima</span>. A soma precisa dar 100%.</p>
-        <p class="aviso" id="percOrigem" hidden>Este gráfico veio da contagem das percepções. Quando o mapa dos traços chegar, lance os percentuais dele aqui.</p>
+        <div class="aviso origem" id="percOrigem" hidden><span id="percOrigemTxt"></span><button type="button" class="btn mini" id="percConferi" hidden>Conferi, está certo</button></div>
         <div id="percs"></div>
         <div class="soma"><span id="soma">Soma: 0%</span><button type="button" class="btn mini" id="ajustar" hidden>Ajustar para 100%</button></div>
         <div id="participa"></div>
@@ -281,10 +289,23 @@ details.card summary,.exemplo summary{cursor:pointer;font-weight:500;min-height:
       </div>
       <div class="col-rel">
         <div class="card"><div id="grafPrev"></div></div>
+        <div class="card" id="mapaCli">
+          <p class="parte">Para a cliente</p>
+          <h2>Mapa em PDF</h2>
+          <p class="mute">O PDF que ela baixa no fim do formulário: capa, gráfico, estilos, mensagem e contato. Entram os estilos marcados no gráfico.</p>
+          <p class="aviso" id="mcSit" role="status"></p>
+          <label class="f" for="mcCapa"><span class="q">Texto da capa</span><textarea id="mcCapa" class="ed mc-capa" maxlength="900"></textarea></label>
+          <p class="mute" id="mcCapaInfo"></p>
+          <button type="button" class="btn mini" id="mcAuto" hidden>Voltar ao texto automático</button>
+          <div class="mc-foto"><img id="mcFotoImg" alt="Foto escolhida para a página da mensagem" hidden><div><b>Foto da página 4</b><p class="mute">Opcional. Sem foto, entra a silhueta dourada do logo.</p><div class="linha"><button type="button" class="btn mini" id="mcFotoBtn">Escolher foto</button><button type="button" class="btn mini" id="mcFotoTira" hidden>Tirar a foto</button></div></div></div>
+          <input type="file" id="mcFotoIn" accept="image/jpeg,image/png,image/webp" hidden aria-label="Escolher a foto da página 4">
+          <div class="linha mc-acoes"><button type="button" class="btn pri" id="mcBaixar">Baixar o Mapa em PDF</button><button type="button" class="btn" id="mcEnviar" hidden>Compartilhar</button><a class="btn" id="mcZap" href="https://wa.me/" target="_blank" rel="noopener" hidden>Conversa com a cliente</a></div>
+          <p class="mute status" id="mcStatus" role="status"></p>
+        </div>
         <div class="card">
-          <h2>Relatório</h2>
-          <p class="mute">Monte o rascunho pelo método ou pelo ChatGPT, revise os textos e salve uma versão.</p>
-          <p class="aviso" id="relDesat" hidden>O gráfico mudou depois que este relatório foi montado. Monte de novo para atualizar.</p>
+          <h2>Relatório completo</h2>
+          <p class="mute">O relatório em 4 partes. Monte o rascunho pelo método ou pelo ChatGPT, revise os textos e salve uma versão.</p>
+          <p class="aviso" id="relDesat" hidden>Os percentuais ou os estilos mudaram depois que este relatório foi montado. Monte de novo para atualizar.</p>
           <p class="mute" id="relAviso" role="status"></p>
           <div class="linha"><button type="button" class="btn pri" id="montar">Montar pelo método</button></div>
           <div class="gpt">
@@ -487,6 +508,7 @@ details.card summary,.exemplo summary{cursor:pointer;font-weight:500;min-height:
 <script>
 {
 const S = __SCHEMA__;
+__MAPA_PDF__
 __CONTEUDO__
 __LIVRO__
 const ORDEM = ['R', 'A', 'T', 'H', 'I'];
@@ -499,9 +521,9 @@ const CAPITULOS = [
   { t: 'Sua imagem', ks: ['satisfacao', 'armario', 'dificuldade', 'percebida', 'estilo'] },
   { t: 'Seu guarda-roupa', ks: ['coresUsa', 'coresEvita', 'maquiagem', 'pecasAma', 'pecasNao', 'valorizar', 'disfarcar', 'comprasOnde', 'compras', 'influencia'] },
   { t: 'Suas percepções', ks: ['percepcoes'] },
-  { t: 'Seus desejos', ks: ['objetivo', 'momento', 'extra', 'emocoes', 'tracos'] }
+  { t: 'Seus desejos', ks: ['objetivo', 'momento', 'extra', 'emocoes', 'tracos', 'tracosPerc'] }
 ];
-const EXEMPLO = { id: 'exemplo', ex: true, nome: 'Ana Ribeiro', criado: '2026-12-18', obs: '', inc: true, notas: 'Primeira conversa: falou rápido, riu de nervoso ao falar do corpo. Usou preto da cabeça aos pés.',
+const EXEMPLO = { id: 'exemplo', ex: true, nome: 'Ana Ribeiro', regras: { origem: 'cliente' }, criado: '2026-12-18', obs: '', inc: true, notas: 'Primeira conversa: falou rápido, riu de nervoso ao falar do corpo. Usou preto da cabeça aos pés.',
   perc: { R: 24, A: 28, T: 16, H: 12, I: 20 },
   resp: { nome: 'Ana Ribeiro', nascimento: '12/03/1988', profissao: 'Analista financeira', cidade: 'Diadema',
     rotina: ['Trabalho fora, ambiente formal'], ambientes: ['Reuniões e escritório', 'Eventos e festas'], tempo: 'De 10 a 30 minutos',
@@ -511,7 +533,7 @@ const EXEMPLO = { id: 'exemplo', ex: true, nome: 'Ana Ribeiro', criado: '2026-12
     coresUsa: 'preto, cinza e bege', coresEvita: 'vermelho e amarelo', pecasAma: 'calça preta de alfaiataria e cardigã', pecasNao: 'vestido justo e estampas grandes',
     maquiagem: 'Só batom, para o trabalho', valorizar: 'olhos e cabelo', disfarcar: 'barriga', comprasOnde: ['Loja online'], compras: ['Por impulso, quando bate vontade'], influencia: ['Amigas'],
     percepcoes: { R1: 4, H1: 2, A1: 5, I1: 3, T1: 2, A2: 5, R2: 4, T2: 3, I2: 3, H2: 3, I3: 2, T3: 4, H3: 2, R3: 5, A3: 4 },
-    objetivo: 'Quero me sentir bonita sem parecer outra pessoa.', momento: 'Assumi uma coordenação no trabalho', emocoes: 'Sim. Quando estou insegura, visto preto.', tracos: 'Enviei o arquivo', lgpd: true } };
+    objetivo: 'Quero me sentir bonita sem parecer outra pessoa.', momento: 'Assumi uma coordenação no trabalho', emocoes: 'Sim. Quando estou insegura, visto preto.', tracos: 'Enviei o arquivo', tracosPerc: { R: 24, A: 28, T: 16, H: 12, I: 20 }, lgpd: true } };
 
 const KEY = 'mapa-polly-clientes-v1', KEY_AN = 'mapa-polly-analises-v1', KEY_ATUAL = 'mapa-polly-atual-v1';
 const CAMPOS = S.etapas.flatMap(e => e.campos);
@@ -551,11 +573,12 @@ function analisar(p, regras, percep) {
   const g = regras || {}, inc = g.inc || {}, pts = contarPercepcoes(percep)?.pontos || {};
   const vals = Object.fromEntries(ORDEM.map(k => [k, Math.max(0, +p?.[k] || 0)]));
   const soma = ORDEM.reduce((s, k) => s + vals[k], 0);
-  const igual = (a, b) => (g.origem === 'percepcoes' || vals[a] === vals[b]) && (pts[a] || 0) === (pts[b] || 0);
+  const empata = (a, b) => g.origem === 'percepcoes' ? (pts[a] || 0) === (pts[b] || 0) : vals[a] === vals[b];
+  const igual = (a, b) => empata(a, b) && (pts[a] || 0) === (pts[b] || 0);
   const ordenar = arr => [...arr].sort((a, b) => vals[b] - vals[a] || (pts[b] || 0) - (pts[a] || 0) || ORDEM.indexOf(a) - ORDEM.indexOf(b));
-  const fila = ordenar(ORDEM.filter(k => vals[k] > 0)), tres = fila.slice(0, 3);
-  const auto = Object.fromEntries(ORDEM.map(k => [k, tres.includes(k)]));
-  const empate = fila.length > 3 && igual(fila[2], fila[3]) && !ORDEM.some(k => typeof inc[k] === 'boolean') ? fila.filter(k => igual(k, fila[2])) : null;
+  const fila = ordenar(ORDEM.filter(k => vals[k] > 0)), topo = fila.filter((k, i) => i < 2 || empata(k, fila[1]));      // as 2 maiores pontuações; quem empata com a 2ª também entra
+  const auto = Object.fromEntries(ORDEM.map(k => [k, topo.includes(k)]));
+  const empate = topo.length > 2 && !ORDEM.some(k => typeof inc[k] === 'boolean') ? topo.filter(k => empata(k, fila[1])) : null;
   let part = ORDEM.filter(k => inc[k] === true || (inc[k] !== false && auto[k])), semBase = false;
   if (!part.length && soma) { part = [fila[0]]; semBase = true; }
   part = ordenar(part);
@@ -588,13 +611,14 @@ function importar(txt) {
     const val = m[2].trim(); achou++;
     if (c.tipo === 'multi') r[c.k] = val.split(';').map(s => s.trim()).filter(Boolean);
     else if (c.tipo === 'escala') { const d = val.match(/[1-5-]/g) || []; const o = {}; S.frases.forEach((f, i) => { const n = +d[i]; if (n >= 1 && n <= 5) o[f.k] = n; }); r.percepcoes = o; }
+    else if (c.tipo === 'perc') { const q = MapaPDF.lerPercTexto(val); if (q) r[c.k] = q; }
     else if (c.tipo === 'check') r[c.k] = /^sim/i.test(val);
     else r[c.k] = val;
   }
   return achou ? r : null;
 }
 const nomeCombo = a => a.part.map(k => E[k].estilo).join(' + ');
-const linhaArmadura = a => !a.tAtiva ? `A Mulher Armadura (${fmt(a.v.T)}) não entra: está fora dos 3 maiores e abaixo de 15%.`
+const linhaArmadura = a => !a.tAtiva ? `A Mulher Armadura (${fmt(a.v.T)}) não entra: está fora das maiores pontuações e abaixo de 15%.`
   : `A Mulher Armadura (${fmt(a.v.T)}) ${a.tEstilo ? `entra como estilo ${a.pred === 'T' ? 'principal' : 'secundário'}` : 'está fora dos estilos da combinação, mas participa como modificador'}. ${a.dir ? DIRECOES[a.dir].titulo + '.' : 'Falta escolher a direção A ou B.'}`;
 function waCliente(c) {
   const v = String(c?.resp?.whats || '').trim(); let d = v.replace(/\D/g, '');
@@ -604,6 +628,7 @@ function waCliente(c) {
 function valorResp(c, k) {
   const campo = campoDe(k), v = (c.resp || {})[k];
   if (campo?.tipo === 'check') return v ? 'Sim' : '';
+  if (campo?.tipo === 'perc') return MapaPDF.percTexto(v);
   return Array.isArray(v) ? v.join('; ') : String(v ?? '').trim();
 }
 
@@ -618,7 +643,13 @@ try { if (configurado && window.supabase) sb = window.supabase.createClient(CFG.
 function modoVisual(txt, nuvem) { $('modoTxt').textContent = txt; $('modo').classList.toggle('nuvem', !!nuvem); }
 function faixa(txt) { $('faixa').hidden = !txt; $('faixa').textContent = txt || ''; }
 function marcaSalvo(txt) { $('salvo').textContent = txt; }
-const normalizar = r => ({ id: r.id, nome: r.nome || '', criado: r.criado, atualizado: r.atualizado, origem: r.origem, visto: r.visto !== false, resp: r.resp || {}, perc: r.perc || null, obs: r.obs || '', inc: r.inc !== false, notas: r.notas || '', regras: r.regras || {}, relatorio: r.relatorio || null });
+const semGrafico = p => !p || !ORDEM.some(k => +p[k] > 0);
+// Gráfico ainda vazio e percentuais confirmados pela cliente no formulário: já entram, marcados para a Polly conferir
+function comPercentuais(c) {
+  if (semGrafico(c.perc) && MapaPDF.percOk(c.resp?.tracosPerc)) { c.perc = MapaPDF.paraPerc(c.resp.tracosPerc); c.regras = { ...c.regras, origem: 'cliente' }; }
+  return c;
+}
+const normalizar = r => comPercentuais({ id: r.id, nome: r.nome || '', criado: r.criado, atualizado: r.atualizado, origem: r.origem, visto: r.visto !== false, resp: r.resp || {}, perc: r.perc || null, obs: r.obs || '', inc: r.inc !== false, notas: r.notas || '', regras: r.regras || {}, relatorio: r.relatorio || null });
 const corpo = c => ({ nome: String(c.nome || '').trim() || 'Sem nome', perc: c.perc || null, obs: c.obs || '', inc: c.inc !== false, notas: c.notas || '', visto: c.visto !== false, regras: c.regras || {}, relatorio: c.relatorio || null });
 
 async function carregarClientes() {
@@ -951,13 +982,13 @@ function graficoHTML(perc, part, tAtiva, dir, grande) {
 function participacaoHTML(a) {
   if (!a.soma) return '';
   const manual = k => typeof a.inc[k] === 'boolean';
-  const nota = k => manual(k) ? 'ajuste manual' : a.auto[k] ? 'entre os 3 maiores' : k === 'T' && a.tMod ? 'fora dos 3 maiores: entra só como modificador' : 'fora dos 3 maiores';
+  const nota = k => manual(k) ? 'ajuste manual' : a.auto[k] ? 'entre as maiores' : k === 'T' && a.tMod ? 'fora das maiores: entra só como modificador' : 'fora das maiores';
   const linhas = ORDEM.map(k => `<label class="pt-l"><input type="checkbox" data-part="${k}" ${a.part.includes(k) ? 'checked' : ''}><i class="dot" style="background:${E[k].cor}"></i><span><b>${E[k].estilo}</b> <span class="mute">${fmt(a.v[k])} · ${nota(k)}</span></span></label>`).join('');
-  return `<h3>Estilos na combinação</h3><p class="mute">Entram os 3 estilos com maior pontuação. Marque ou desmarque para ajustar.</p>${a.empate ? `<p class="aviso">Empate entre ${esc(listaBR(a.empate.map(k => E[k].estilo)))}. Por enquanto entrou ${esc(listaBR(a.empate.filter(k => a.part.includes(k)).map(k => E[k].estilo)))}: troque se preferir.</p>` : ''}${a.empateTopo ? `<p class="aviso">Empate no primeiro lugar entre ${esc(listaBR(a.empateTopo.map(k => E[k].estilo)))}. Ficou como principal: ${esc(E[a.pred].estilo)}. Para trocar, ajuste os percentuais acima.</p>` : ''}${linhas}${ORDEM.some(manual) ? '<button type="button" class="btn mini" id="partAuto">Voltar aos 3 maiores</button>' : ''}${a.semBase ? '<p class="mute">Todos foram desmarcados: o maior ficou sozinho como base.</p>' : ''}`;
+  return `<h3>Estilos na combinação</h3><p class="mute">Entram as 2 maiores pontuações e, se a 3ª for igual à 2ª, ela também. Marque ou desmarque para ajustar.</p>${a.empate ? `<p class="aviso">${esc(listaBR(a.empate.map(k => E[k].estilo)))} têm a mesma pontuação, por isso ${a.empate.length === 2 ? 'as duas' : 'todas'} entraram.</p>` : ''}${a.empateTopo ? `<p class="aviso">Empate no primeiro lugar entre ${esc(listaBR(a.empateTopo.map(k => E[k].estilo)))}. Ficou como principal: ${esc(E[a.pred].estilo)}. Para trocar, ajuste os percentuais acima.</p>` : ''}${linhas}${ORDEM.some(manual) ? '<button type="button" class="btn mini" id="partAuto">Voltar às maiores pontuações</button>' : ''}${a.semBase ? '<p class="mute">Todos foram desmarcados: o maior ficou sozinho como base.</p>' : ''}`;
 }
 function direcaoHTML(a) {
   if (!a.soma) return '';
-  if (!a.tAtiva) return `<p class="mute dir-off">Mulher Armadura (${fmt(a.v.T)}): não entra. Fora dos 3 maiores, ela só participa a partir de 15%.</p>`;
+  if (!a.tAtiva) return `<p class="mute dir-off">Mulher Armadura (${fmt(a.v.T)}): não entra. Fora das maiores pontuações, ela só participa a partir de 15%.</p>`;
   const lados = `Rejeitado + Abandonado = ${fmt(a.v.R + a.v.A)}; Humilhado + Injustiçado = ${fmt(a.v.H + a.v.I)}`;
   const sug = a.sugestao ? `Sugestão do sistema: ${DIRECOES[a.sugestao].titulo} (${lados}).` : `Os dois lados estão próximos (${lados}): escolha a direção.`;
   const estado = a.dirManual ? `Direção confirmada pela Polly${a.sugestao && a.sugestao !== a.dir ? ', diferente da sugestão' : ''}.` : a.dir ? 'Usando a sugestão. Toque numa opção para confirmar ou trocar.' : '';
@@ -993,7 +1024,7 @@ $('percepMapa').addEventListener('click', e => {
 
 // ---- arquivo enviado pela cliente: o mapa dos traços de caráter (área privada; só a equipe abre)
 const BALDE = 'tracos', ARQ_TIPOS = { 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
-let arqsAtuais = [];
+let arqsAtuais = [], arqsDe = null;      // arqsDe: a ficha de quem são os arquivos já carregados
 async function listarArquivos(cid) {
   const { data, error } = await sb.storage.from(BALDE).list(cid, { limit: 50, sortBy: { column: 'created_at', order: 'asc' } });
   if (error) throw error;
@@ -1013,12 +1044,12 @@ function renderArquivos(c) {
   if (w) $('arqPedir').href = w + '?text=' + encodeURIComponent(`Oi${c.nome ? ', ' + String(c.nome).trim().split(/\s+/)[0] : ''}! Aqui é a Polly. Para o seu Mapa da Imagem ficar mais completo, me envia por aqui o arquivo do seu mapa dos traços de caráter?`);
 }
 async function carregarArquivosUI(c) {
-  arqsAtuais = []; $('arqStatus').textContent = ''; $('arqAnexar').disabled = !!c.ex; $('arqAnexar').hidden = !ENVIO_ARQ; renderArquivos(c);
+  arqsAtuais = []; arqsDe = c.ex || !ENVIO_ARQ ? c.id : null; $('arqStatus').textContent = ''; $('arqAnexar').disabled = !!c.ex; $('arqAnexar').hidden = !ENVIO_ARQ; renderArquivos(c); situacaoMapa(c, analisarCliente(c));
   if (c.ex || !ENVIO_ARQ) return;
   $('arqInfo').textContent = 'Procurando o arquivo…';
   let lista; try { lista = await listarArquivos(c.id); } catch (e) { lista = null; }
   if (st.atual !== c.id) return;
-  arqsAtuais = lista || []; renderArquivos(c);
+  arqsAtuais = lista || []; arqsDe = lista ? c.id : null; renderArquivos(c); situacaoMapa(c, analisarCliente(c));
   if (!lista) $('arqInfo').textContent = 'Não consegui abrir os arquivos agora. Confira a internet e abra a ficha de novo.';
 }
 $('arqAnexar').addEventListener('click', () => $('arqEntrada').click());
@@ -1107,17 +1138,18 @@ function montarRelatorio(c, a) {
     perguntas: [METODO.pergunta, ...ativos.map(e => e.pergunta)].map(q => `- ${q}`).join('\n'),
     sintese: `A sua combinação reúne ${listaBR(todos.map(e => 'a ' + e.estilo))}${T ? ', com a Mulher Armadura como modificador' : ''}. Cada estilo traz algo valioso para a sua imagem (${listaBR(ativos.map(e => e.acrescenta))}) e também uma necessidade que pode guiar as suas escolhas sem que você perceba. O caminho não é deixar de ser quem você é, e sim escolher com mais consciência, para que a roupa deixe de ser só proteção e possa ser também expressão. Um bom começo: ${minus(P.foco)}`
   };
-  return { v: 2, origem: 'metodo', editado: false, gerado: new Date().toISOString(), perc: { ...a.v }, base: c.regras?.origem || 'corpo', part: [...a.part], dir: a.dir, tAtiva: a.tAtiva, difs, p2: p2.join('\n'), p3: textoDifs(difs), p4, frase: `Que você possa ${listaBR(ativos.map(e => e.liberdade))}.` };
+  return { v: 2, origem: 'metodo', editado: false, gerado: new Date().toISOString(), perc: { ...a.v }, base: c.regras?.origem === 'percepcoes' ? 'percepcoes' : 'corpo', part: [...a.part], dir: a.dir, tAtiva: a.tAtiva, difs, p2: p2.join('\n'), p3: textoDifs(difs), p4, frase: `Que você possa ${listaBR(ativos.map(e => e.liberdade))}.` };
 }
 const relDesatualizado = (r, a) => JSON.stringify([ORDEM.map(k => +r.perc?.[k] || 0), r.part, r.tAtiva ? r.dir : null]) !== JSON.stringify([ORDEM.map(k => a.v[k]), a.part, a.tAtiva ? a.dir : null]);
 
 // ---- pedido para o ChatGPT (ou para a IA automática) e leitura da resposta
+const naRoupa = k => MapaPDF.ESTILOS[k].partes.map(([t, x]) => `${t}: ${x}`).join(' ');      // textos da Polly no Mapa da cliente
 function pedidoRelatorio(c, a) {
   const t = [`Você vai escrever o rascunho do relatório MAPA DA IMAGEM, método autoral de Polly Itacaramby que une consultoria de imagem, autoconhecimento, comportamento e reflexão sobre a relação entre características emocionais e a maneira como uma mulher se veste. O relatório é para a cliente ${String(c.nome || '').split(' ')[0] || 'cliente'}. Escreva em português do Brasil, falando diretamente com ela (você), com linguagem acolhedora, elegante e sem julgamentos. A Polly vai revisar e editar antes de entregar.`,
     '', 'CONCEITO CENTRAL', METODO.conceito, 'Uma mulher pode usar as roupas como: ' + METODO.funcoes.join('; ') + '.', `Pergunta central do método: “${METODO.pergunta}”`,
     '', 'PRINCÍPIOS OBRIGATÓRIOS', ...METODO.principios.map((p, i) => `${i + 1}. ${p}`), `Use expressões como: ${METODO.linguagem.map(x => `“${x}”`).join(', ')}. Não invente percentuais, não altere os dados recebidos e não faça diagnósticos psicológicos.`,
     '', 'OS CINCO ESTILOS DO MÉTODO (referências interpretativas, não diagnósticos)'];
-  for (const k of ORDEM) { const e = E[k]; t.push(`${e.estilo} · ferida ${e.ferida.toLowerCase()} · traço ${e.traco}`, `Visão central: ${e.visao}`, `Frase que representa o estilo: “${e.frase}”`, `Possíveis expressões no vestir: ${e.expressoes.join(' ')}`, `Principal dificuldade: ${e.dificuldade}`, `Pergunta central: “${e.pergunta}”`, `Caminho de equilíbrio: ${e.foco}`, ''); }
+  for (const k of ORDEM) { const e = E[k]; t.push(`${e.estilo} · ferida ${e.ferida.toLowerCase()} · traço ${e.traco}`, `Visão central: ${e.visao}`, `Frase que representa o estilo: “${e.frase}”`, `Possíveis expressões no vestir: ${e.expressoes.join(' ')}`, `Como aparece na roupa, nas palavras da Polly: ${naRoupa(k)}`, `Principal dificuldade: ${e.dificuldade}`, `Pergunta central: “${e.pergunta}”`, `Caminho de equilíbrio: ${e.foco}`, ''); }
   t.push('REGRAS DE INTERPRETAÇÃO', ...REGRAS.slice(1, 5).map(r => '- ' + r), '- Observe o estilo predominante, os secundários, a proximidade entre os percentuais, como os estilos se complementam, como podem entrar em conflito e como um pode modificar a expressão do outro. Duas mulheres com percentuais parecidos podem ter relações diferentes com o vestir.',
     '', 'REFERÊNCIAS DE COMBINAÇÃO (interprete a combinação desta cliente a partir delas, sem copiar)', ...Object.entries(PARES).map(([kk, p]) => `- ${E[kk[0]].estilo} + ${E[kk[1]].estilo}: ${p.texto}`), ...Object.values(DIRECOES).map(d => `- Psicopata na ${d.titulo}: ${d.texto}`),
     '', 'DIFICULDADES POSSÍVEIS (escolha só as que combinam com esta combinação real; não atribua todas as de um estilo)', ...DIFS.map(d => `- ${d.nome} (ligada a: ${d.estilos.map(k => E[k].estilo).join(', ')})`),
@@ -1125,7 +1157,7 @@ function pedidoRelatorio(c, a) {
     `Estilos que participam da combinação (definidos pela Polly): predominante ${E[a.pred].estilo} (${fmt(a.v[a.pred])})${a.secs.length ? '; secundários: ' + a.secs.map(k => `${E[k].estilo} (${fmt(a.v[k])})`).join(', ') : '; sem estilos secundários'}.`,
     a.tEstilo ? `Psicopata (Mulher Armadura): ${fmt(a.v.T)}. Está entre os estilos da combinação, como ${a.pred === 'T' ? 'predominante' : 'secundário'}, na ${DIRECOES[a.dir].titulo}.`
       : a.tMod ? `Psicopata (Mulher Armadura): ${fmt(a.v.T)}. Está fora dos estilos da combinação e participa só como modificador, na ${DIRECOES[a.dir].titulo}.`
-      : `Psicopata (Mulher Armadura): ${fmt(a.v.T)}. Está fora dos 3 maiores e abaixo de 15%: não participa da combinação.`);
+      : `Psicopata (Mulher Armadura): ${fmt(a.v.T)}. Está fora das maiores pontuações e abaixo de 15%: não participa da combinação.`);
   const cont = c.regras?.origem === 'percepcoes' ? null : contarPercepcoes(c.resp?.percepcoes);
   if (cont && cont.total) t.push('', `COMO A CLIENTE SE PERCEBE (contagem das ${S.frases.length} frases que ela respondeu, de 0 a ${cont.maximo} pontos por estilo; não altera o gráfico)`, ...cont.ordem.map(k => `- ${E[k].estilo}: ${cont.pontos[k]} pontos`), 'Na Parte 2, comente com delicadeza onde a percepção dela acompanha o gráfico e onde é diferente.');
   const fora = ORDEM.filter(k => !a.part.includes(k) && !(k === 'T' && a.tMod));
@@ -1213,6 +1245,7 @@ function renderAbaMapa(c) {
   }).join('');
   if (!$('editor').dataset.ok) montarEditor();
   atualizarMapa(); renderEditor(c); renderPrevia(c); carregarVersoesUI(c); carregarArquivosUI(c);
+  if (analisarCliente(c).ok) MapaPDF.carregar().catch(() => {});      // deixa fontes e imagens prontas para o PDF sair na hora
 }
 function atualizarMapa() {
   const c = atual(); if (!c) return;
@@ -1221,7 +1254,9 @@ function atualizarMapa() {
   $('ajustar').hidden = !a.soma || a.ok;
   $('participa').innerHTML = participacaoHTML(a);
   $('direcao').innerHTML = direcaoHTML(a);
-  $('percOrigem').hidden = c.regras?.origem !== 'percepcoes' || !a.soma;
+  const veio = a.soma ? c.regras?.origem : '';
+  $('percOrigem').hidden = !veio; $('percConferi').hidden = veio !== 'cliente';
+  $('percOrigemTxt').textContent = veio === 'cliente' ? 'Percentuais informados pela cliente. Confira com o arquivo dela.' : veio ? 'Este gráfico veio da contagem das percepções. Quando o mapa dos traços chegar, lance os percentuais dele aqui.' : '';
   renderPercepcoes(c);
   $('grafPrev').innerHTML = a.soma ? graficoHTML(a.v, a.part, a.tAtiva, a.dir) : '<p class="mute">Lance as porcentagens para ver o gráfico.</p>';
   $('previa').innerHTML = a.soma ? `<p class="mute">Combinação</p><p class="pv-c">${esc(nomeCombo(a))}</p><p class="mute">${esc(linhaArmadura(a))}</p>` : '';
@@ -1232,8 +1267,71 @@ function atualizarMapa() {
   $('relDesat').hidden = !(r && pronto && relDesatualizado(r, a));
   $('relAcoes').hidden = !r;
   const w = waCliente(c); $('zapCli').hidden = !w; if (w) $('zapCli').href = w;
-  renderCabecalho();
+  renderMapaCli(c, a); renderCabecalho();
 }
+// ---- Mapa da cliente em PDF: o mesmo arquivo que ela baixa no fim do formulário, feito pela Polly
+let mcFoto = null, mcPronto = null, mcChave = '';      // a foto e o PDF ficam só na memória desta página
+const capaDoMapa = (c, a) => typeof c.regras?.capa === 'string' ? c.regras.capa : MapaPDF.capa(c.resp, a.part);
+const podeCompartilhar = (() => { try { return matchMedia('(pointer: coarse)').matches && !!navigator.canShare && navigator.canShare({ files: [new File(['a'], 'a.pdf', { type: 'application/pdf' })] }); } catch (e) { return false; } })();
+function renderMapaCli(c, a) {
+  const editado = typeof c.regras?.capa === 'string', foto = mcFoto?.id === c.id ? mcFoto.url : '', w = waCliente(c), nome1 = String(c.nome || '').trim().split(/\s+/)[0];
+  if (document.activeElement !== $('mcCapa') || !editado) $('mcCapa').value = capaDoMapa(c, a);
+  $('mcCapaInfo').textContent = editado ? 'Texto editado por você.' : 'Montado com as respostas dela. Edite à vontade.';
+  $('mcAuto').hidden = !editado;
+  $('mcFotoImg').hidden = !foto; if (foto) $('mcFotoImg').src = foto; else $('mcFotoImg').removeAttribute('src');
+  $('mcFotoBtn').textContent = foto ? 'Trocar a foto' : 'Escolher foto'; $('mcFotoTira').hidden = !foto;
+  $('mcBaixar').disabled = $('mcEnviar').disabled = !a.ok; $('mcEnviar').hidden = !podeCompartilhar;
+  $('mcZap').hidden = !w; if (w) $('mcZap').href = w + '?text=' + encodeURIComponent(`Oi${nome1 ? ', ' + nome1 : ''}! Aqui é a Polly. O seu Mapa da Imagem ficou pronto, e eu te envio o PDF por aqui.`);
+  situacaoMapa(c, a);
+}
+// Ela baixa o Mapa no fim do formulário quando o arquivo chegou por lá (nomes 1-, 2- ou 3-) e os cinco percentuais foram confirmados
+function situacaoMapa(c, a) {
+  const q = MapaPDF.percOk(c.resp?.tracosPerc) ? MapaPDF.paraPerc(c.resp.tracosPerc) : null, baixou = q && (c.ex || arqsAtuais.some(f => /\/[1-3]-/.test(f.caminho)));
+  const t = !a.soma ? 'Lance os cinco percentuais no gráfico para gerar o Mapa.' : !a.ok ? `A soma está em ${fmt(a.soma)}: ajuste o gráfico para 100% para gerar o Mapa.`
+    : c.regras?.origem === 'percepcoes' ? 'Este gráfico veio das percepções, e não do mapa dos traços de caráter. Ela não recebeu o Mapa pelo formulário.'
+    : arqsDe !== c.id ? '' : !baixou ? 'Ela não recebeu este Mapa pelo formulário. Baixe aqui e envie para ela.'
+    : ORDEM.some(k => q[k] !== a.v[k]) ? 'Ela já pôde baixar o Mapa no fim do formulário, com os percentuais que informou. Você mudou os números: envie a versão nova.' : 'Ela já pôde baixar o Mapa no fim do formulário.';
+  $('mcSit').textContent = t; $('mcSit').hidden = !t;
+}
+async function lerFoto(f) {
+  const url = URL.createObjectURL(f);
+  try {
+    const im = new Image(); im.src = url; await im.decode();
+    const q = Math.min(1, 1500 / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement('canvas');
+    cv.width = Math.round(im.naturalWidth * q); cv.height = Math.round(im.naturalHeight * q);
+    const cx = cv.getContext('2d'); cx.fillStyle = 'rgb(13,13,10)'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(im, 0, 0, cv.width, cv.height);      // fundo da página, para fotos recortadas
+    return cv.toDataURL('image/jpeg', 0.88);
+  } finally { URL.revokeObjectURL(url); }
+}
+async function gerarMapaCli(c) {
+  const a = analisarCliente(c), d = { nome: c.nome, perc: a.v, part: a.part, capa: capaDoMapa(c, a), foto: mcFoto?.id === c.id ? mcFoto.url : null, whats: String(CFG.whatsPolly || '').replace(/\D/g, '') || undefined }, chave = JSON.stringify(d);
+  if (mcPronto && mcChave === chave) return mcPronto;
+  const r = await MapaPDF.gerar(d);
+  mcChave = chave; return mcPronto = new File([r.blob], `Mapa da Imagem - ${limparNome(r.nome)}.pdf`, { type: 'application/pdf' });
+}
+async function entregarMapaCli(btn, compartilhar) {
+  const c = atual(), s = $('mcStatus'); if (!c) return;
+  btn.disabled = true; s.textContent = 'Gerando o Mapa…'; let f;
+  try { f = await gerarMapaCli(c); }
+  catch (e) { s.textContent = 'Não consegui gerar o PDF agora. Confira a internet e tente de novo.'; return; }
+  finally { btn.disabled = false; }
+  if (!compartilhar) { baixarBlob(f, f.name); s.textContent = 'Mapa baixado.'; return; }
+  try { await navigator.share({ files: [f] }); s.textContent = 'Mapa enviado para o aplicativo que você escolheu.'; }
+  catch (e) { s.textContent = e?.name === 'AbortError' ? '' : 'O Mapa está pronto. Toque de novo em Compartilhar.'; }      // o iPhone só abre a janela logo depois de um toque
+}
+$('mcBaixar').addEventListener('click', () => entregarMapaCli($('mcBaixar'), false));
+$('mcEnviar').addEventListener('click', () => entregarMapaCli($('mcEnviar'), true));
+$('mcCapa').addEventListener('input', () => { const c = atual(); if (!c) return; c.regras = { ...c.regras, capa: $('mcCapa').value }; salvarCliente(c); renderMapaCli(c, analisarCliente(c)); });
+$('mcAuto').addEventListener('click', () => { const c = atual(); if (!c) return; c.regras = { ...c.regras }; delete c.regras.capa; salvarCliente(c); renderMapaCli(c, analisarCliente(c)); });
+$('mcFotoBtn').addEventListener('click', () => $('mcFotoIn').click());
+$('mcFotoIn').addEventListener('change', async e => {
+  const c = atual(), f = e.target.files[0]; e.target.value = ''; if (!c || !f) return;
+  try { mcFoto = { id: c.id, url: await lerFoto(f) }; $('mcStatus').textContent = ''; } catch (er) { $('mcStatus').textContent = 'Não consegui abrir essa foto. Escolha uma em JPG ou PNG.'; }
+  if (st.atual === c.id) renderMapaCli(c, analisarCliente(c));
+});
+$('mcFotoTira').addEventListener('click', () => { const c = atual(); mcFoto = null; if (c) renderMapaCli(c, analisarCliente(c)); });
+$('percConferi').addEventListener('click', () => { const c = atual(); if (!c) return; c.regras = { ...c.regras }; delete c.regras.origem; salvarCliente(c); atualizarMapa(); });
+
 function montarEditor() {
   const campo = (id, rot, cls) => `<label class="f" for="ed-${id}"><span class="q">${rot}</span><textarea id="ed-${id}" data-campo="${id}" class="ed${cls ? ' ' + cls : ''}"></textarea></label>`;
   $('editor').innerHTML = `<h3>Parte 2 · Combinação de estilos</h3>${campo('p2', 'Texto da combinação')}
@@ -1266,7 +1364,7 @@ $('percs').addEventListener('input', e => {
   const c = atual();
   const n = el.value === '' ? '' : Math.min(100, Math.max(0, parseFloat(String(el.value).replace(',', '.')) || 0));
   c.perc = c.perc || {}; c.perc[k] = n === '' ? 0 : n;
-  if (c.regras?.origem) { c.regras = { ...c.regras }; delete c.regras.origem; }      // números lançados à mão: não são mais a contagem
+  if (c.regras?.origem) { c.regras = { ...c.regras }; delete c.regras.origem; }      // números lançados pela Polly
   if (el.type === 'range') $('p-' + k).value = n; else $('r-' + k).value = n || 0;
   salvarCliente(c); atualizarMapa();
 });
@@ -1278,7 +1376,7 @@ $('ajustar').addEventListener('click', () => {
 $('participa').addEventListener('change', e => {
   const k = e.target.dataset.part; if (!k) return;
   const c = atual(), a = analisarCliente(c), inc = { ...(c.regras?.inc || {}) };
-  if (e.target.checked === a.auto[k] && !a.empate) delete inc[k]; else inc[k] = e.target.checked;
+  if (e.target.checked === a.auto[k]) delete inc[k]; else inc[k] = e.target.checked;
   if (!e.target.checked && a.part.length === 1) { e.target.checked = true; return; }
   c.regras = { ...c.regras, inc }; salvarCliente(c); atualizarMapa();
 });
@@ -1336,7 +1434,7 @@ $('relIA').addEventListener('click', async () => {
   } catch (e) { if (e && e.code === 'sem_chave') iaPronta = false; $('stRel').textContent = msgIA(e); }
   finally { iaOcupada = false; iaCtl = null; atualizarIA(); atualizarMapa(); }
 });
-$('pdfRel').addEventListener('click', () => { const c = atual(); if (c?.relatorio) baixarPDF($('papel'), `Mapa da Imagem - ${limparNome(c.nome)}.pdf`, $('pdfRel'), $('stRel')); });
+$('pdfRel').addEventListener('click', () => { const c = atual(); if (c?.relatorio) baixarPDF($('papel'), `Relatório do Mapa da Imagem - ${limparNome(c.nome)}.pdf`, $('pdfRel'), $('stRel')); });
 $('copiarRel').addEventListener('click', () => { const c = atual(); if (c?.relatorio) copiar(relatorioTexto(c, c.relatorio), $('stRel'), $('copiaBox')); });
 $('salvarVersao').addEventListener('click', async () => {
   const c = atual(), r = c?.relatorio; if (!r) return;
@@ -1367,7 +1465,7 @@ $('versoes').addEventListener('click', async e => {
   if (b.dataset.vpdf) {
     const papel = document.createElement('article'); papel.className = 'papel'; papel.style.cssText = 'position:fixed;left:-10000px;top:0';
     papel.innerHTML = relatorioHTML(c, v.dados); document.body.append(papel);
-    await baixarPDF(papel, `Mapa da Imagem - ${limparNome(v.dados?.nome || c.nome)} - ${dataBR(v.criado)}.pdf`.replace(/\//g, '-'), b, $('stRel'));
+    await baixarPDF(papel, `Relatório do Mapa da Imagem - ${limparNome(v.dados?.nome || c.nome)} - ${dataBR(v.criado)}.pdf`.replace(/\//g, '-'), b, $('stRel'));
     papel.remove();
   }
   if (b.dataset.vusar) {
@@ -1456,7 +1554,7 @@ function livroTexto() {
 }
 function metodoTexto() {
   const t = [`Conceito central: ${METODO.conceito}`, `Pergunta do método: ${METODO.pergunta}`, '', 'Os cinco estilos (referências interpretativas da Polly, não diagnósticos):'];
-  for (const k of ORDEM) { const e = E[k]; t.push(`- ${e.estilo} (${e.rotulo}, ${e.traco}): ${e.visao} Frase: “${e.frase}”. No vestir: ${e.expressoes.join(' ')} Principal dificuldade: ${e.dificuldade} Pergunta central: “${e.pergunta}” Equilíbrio: ${e.foco} Cor de equilíbrio (colorterapia): ${e.corEq.nome}, ${e.corEq.sentido}.`); }
+  for (const k of ORDEM) { const e = E[k]; t.push(`- ${e.estilo} (${e.rotulo}, ${e.traco}): ${e.visao} Frase: “${e.frase}”. No vestir: ${e.expressoes.join(' ')} Nas palavras da Polly: ${naRoupa(k)} Principal dificuldade: ${e.dificuldade} Pergunta central: “${e.pergunta}” Equilíbrio: ${e.foco} Cor de equilíbrio (colorterapia): ${e.corEq.nome}, ${e.corEq.sentido}.`); }
   t.push('', 'Regras do Mapa da Imagem:', ...REGRAS.map(r => '- ' + r), '', 'Combinações de referência:', ...Object.entries(PARES).map(([kk, p]) => `- ${E[kk[0]].estilo} + ${E[kk[1]].estilo}: ${p.texto}`), ...Object.values(DIRECOES).map(d => `- Psicopata na ${d.titulo}: ${d.texto}`), '', 'Princípios:', ...METODO.principios.map(p => '- ' + p));
   return t.join('\n');
 }
@@ -1640,15 +1738,15 @@ $('livro').addEventListener('click', e => { const a = e.target.closest('[data-ir
 function renderRegras() {
   if ($('regras').dataset.ok) return;
   const rasc = '<span class="tag rasc">rascunho para revisar</span>';
-  const estilo = e => `<section class="bl"><div class="ce" style="--c:${e.cor};--t:${e.tinta}"><p class="cp">${e.traco} · ferida ${e.art} ${e.ferida.toLowerCase()} · ${e.rotulo}</p><h4>${e.estilo}</h4><p class="frase-e">“${esc(e.frase)}”</p><p><b>Visão central.</b> ${esc(e.visao)}</p><p class="cs">Possíveis expressões no vestir</p><ul>${li(e.expressoes)}</ul><p><b>Principal dificuldade.</b> ${esc(e.dificuldade)}</p><p><b>Pergunta central.</b> “${esc(e.pergunta)}”</p>
+  const estilo = e => `<section class="bl"><div class="ce" style="--c:${e.cor};--t:${e.tinta}"><p class="cp">${e.traco} · ferida ${e.art} ${e.ferida.toLowerCase()} · ${e.rotulo}</p><h4>${e.estilo}</h4><p class="frase-e">“${esc(e.frase)}”</p><p><b>Visão central.</b> ${esc(e.visao)}</p><p class="cs">No Mapa em PDF da cliente</p>${MapaPDF.ESTILOS[e.k].partes.map(([t, x]) => `<p><b>${esc(t)}:</b> ${esc(x)}</p>`).join('')}<p class="cs">Possíveis expressões no vestir</p><ul>${li(e.expressoes)}</ul><p><b>Principal dificuldade.</b> ${esc(e.dificuldade)}</p><p><b>Pergunta central.</b> “${esc(e.pergunta)}”</p>
     <div class="rasc-b"><p class="cs">Textos de apoio ${rasc}</p><p><b>Caminho de equilíbrio:</b> ${esc(e.foco)}</p><p><b>O que pode acrescentar:</b> ${esc(e.acrescenta)}</p><p><b>Orientações práticas:</b></p><ul>${li(e.praticas)}</ul><p><b>Exercícios:</b></p><ul>${li(e.exercicios)}</ul><p><b>Para a frase final:</b> que você possa ${esc(e.liberdade)}.</p><p><b>Cor de equilíbrio:</b> ${e.corEq.nome}, ${esc(e.corEq.sentido)}. ${esc(e.corEq.uso)}</p></div></div></section>`;
-  $('regras').innerHTML = `<section class="bl capa">${ROSA}<p class="pm">Polly Itacaramby</p><p class="pp">Base do Mapa da Imagem</p><h2 class="pt">Textos e regras</h2><p class="pd" style="margin:0">Tudo o que o painel usa para montar os relatórios. Os textos do briefing da Polly aparecem como estão; o resto está marcado como rascunho para revisar.</p></section>
+  $('regras').innerHTML = `<section class="bl capa">${ROSA}<p class="pm">Polly Itacaramby</p><p class="pp">Base do Mapa da Imagem</p><h2 class="pt">Textos e regras</h2><p class="pd" style="margin:0">Tudo o que o painel usa para montar o Mapa da cliente e os relatórios. Os textos do briefing da Polly aparecem como estão; o resto está marcado como rascunho para revisar.</p></section>
   <section class="bl"><h3>O método</h3><p class="lead">${esc(METODO.conceito)}</p><p>${esc(METODO.objetivo)} Público principal: ${esc(METODO.publico.toLowerCase())}</p><p class="cs">Uma mulher pode usar as roupas como:</p><ul>${li(METODO.funcoes)}</ul><p class="cita">“${esc(METODO.pergunta)}”</p></section>
   <section class="bl"><h3>Princípios que a IA respeita</h3><ol class="passos">${METODO.principios.map((r, i) => `<li><b>${i + 1}</b><span>${esc(r)}</span></li>`).join('')}</ol></section>
-  <section class="bl"><h3>Como o sistema monta o relatório</h3><ol class="passos">${REGRAS.map((r, i) => `<li><b>${i + 1}</b><span>${esc(r)}</span></li>`).join('')}</ol></section>
+  <section class="bl"><h3>Como o sistema monta o Mapa e o relatório</h3><ol class="passos">${REGRAS.map((r, i) => `<li><b>${i + 1}</b><span>${esc(r)}</span></li>`).join('')}</ol></section>
   ${ORDEM.map(k => estilo(E[k])).join('')}
   <section class="bl"><h3>Como os estilos interagem</h3><p class="lead">Usado na Parte 2. As duplas sem marca são textos da Polly.</p>${Object.entries(PARES).map(([kk, p]) => `<div class="parb"><h4>${E[kk[0]].estilo} + ${E[kk[1]].estilo} ${p.polly ? '' : rasc}</h4><p>${esc(p.texto)}</p></div>`).join('')}</section>
-  <section class="bl"><h3>Direção da Mulher Armadura</h3><p class="lead">Quando o Psicopata está entre os 3 maiores ou, fora deles, tem 15% ou mais.</p>${Object.values(DIRECOES).map(d => `<div class="parb"><h4>${d.titulo}</h4><p>${esc(d.texto)}</p></div>`).join('')}</section>
+  <section class="bl"><h3>Direção da Mulher Armadura</h3><p class="lead">Quando o Psicopata está entre as maiores pontuações ou, fora delas, tem 15% ou mais.</p>${Object.values(DIRECOES).map(d => `<div class="parb"><h4>${d.titulo}</h4><p>${esc(d.texto)}</p></div>`).join('')}</section>
   <section class="bl"><h3>Dificuldades da Parte 3</h3><p class="lead">Os exemplos do briefing e os estilos a que cada um se liga ${rasc}</p><div class="scroll"><table class="stack"><thead><tr><th>Dificuldade</th><th>Estilos</th><th>Como aparece no relatório</th></tr></thead><tbody>${DIFS.map(d => `<tr><td>${esc(d.nome)}</td><td>${d.estilos.map(k => E[k].curto).join(', ')}</td><td>${esc(d.texto)}</td></tr>`).join('')}</tbody></table></div></section>
   <section class="bl"><h3>Cores</h3><p class="lead">A colorterapia aparece nas cores do gráfico e nas cores de equilíbrio do relatório. No gráfico, cada cor foi ajustada para leitura no fundo escuro e para quem tem daltonismo.</p><div class="cores">${ORDEM.map(k => `<div class="cor"><i style="background:${E[k].corEq.hex}"></i><div><b>${E[k].corEq.nome}</b><span>${E[k].estilo}</span><p>${esc(E[k].corEq.sentido)}</p></div></div>`).join('')}</div></section>`;
   $('regras').dataset.ok = '1';
