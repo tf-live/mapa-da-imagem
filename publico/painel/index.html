@@ -792,7 +792,9 @@ const MapaPDF = (() => {
     ORDEM.forEach((k, i) => {
       const x = gx + i * (larg + vao), h = alto * perc[k] / teto, r = Math.min(9, h / 2);
       if (h > 0.5) { doc.setFillColor(...FERIDA[k].cor); doc.roundedRect(x, base - h, larg, h, r, r, 'F'); const q = Math.min(h / 2, 2 * r); doc.rect(x, base - q, larg, q, 'F'); }
-      escrever((Math.round(perc[k] * 10) / 10).toLocaleString('pt-BR') + '%', x + larg / 2, base - h - 8, 'medio', 12.5, CREME, { alinha: 'c' });
+      const rot = (Math.round(perc[k] * 10) / 10).toLocaleString('pt-BR') + '%', lr = largura(rot, 'medio', 12.5);
+      doc.setFillColor(...FUNDO); doc.rect(x + larg / 2 - lr / 2 - 5, base - h - 20, lr + 10, 15, 'F');      // a linha do gráfico não passa por trás do número
+      escrever(rot, x + larg / 2, base - h - 8, 'medio', 12.5, CREME, { alinha: 'c' });
       escrever(FERIDA[k].nome, x + larg / 2, base + 21, 'texto', 12.5, BRANCO, { alinha: 'c' });
     });
 
