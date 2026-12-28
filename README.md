@@ -111,4 +111,4 @@ Netlify e Supabase no plano gratuito. A IA é paga por uso na Anthropic. O plano
 
 1. Altere os arquivos em `fontes/`.
 2. Rode `python3 fontes/externo/montar.py` (lê o endereço do Supabase, o WhatsApp da Polly, o endereço do site e o modo de envio do mapa dos traços de `fontes/externo/config.json`). Se mexeu no logo, rode antes `python3 fontes/marca/gerar.py`.
-3. Envie para este repositório. O Netlify publica sozinho em cerca de 1 minuto.
+3. Envie para este repositório. O Netlify publica sozinho em cerca de 1 minuto. Para saber se terminou, abra `/config.js` no site: a versão da primeira linha é a mesma que o `montar.py` mostrou.
