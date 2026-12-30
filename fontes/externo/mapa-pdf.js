@@ -67,24 +67,32 @@ const MapaPDF = (() => {
   // ---- texto da capa: só o que a cliente respondeu
   const arruma = s => String(s ?? '').replace(/\s+/g, ' ').trim();
   const semPonto = s => arruma(s).replace(/[.;,\s]+$/, '');
+  // A capa vai direto para a cliente, sem revisão: o que ela responde como "nada", "não sei" ou com palavras duras sobre si fica só na ficha
+  const NEGA = /(^|[^\p{L}])(n[ãa]o|nada|nenhum|nenhuma|nunca|nem|ningu[ée]m|sei l[áa])(?!\p{L})/iu;
+  const EU = /(^|[^\p{L}])(eu|me|acho|gosto|tenho|uso|sou|estou|quero|prefiro|sinto|sei|costumo|tento|procuro|valorizo|adoro|amo|detesto|odeio|evito)(?!\p{L})/iu;
+  const DURA = /(^|[^\p{L}])(deslei[xs]ad|relaxad|largad|descuidad|desarrumad|bagun[çc]ad|fei[ao]|horr[íi]ve|horroros|p[ée]ssim|ruim|rid[íi]cul|cafona|brega|apagad|velh|envelhecid|trist|chat[ao]|perdid|confus|desanimad|estranh|gord|qualquer|mal[ -]?(?:vestid|arrumad)|sem (?:gra[çc]a|sal|estilo|vida|identidade|vontade|personalidade|no[çc][ãa]o))/iu;
   function citar(s, max) {                                                                     // fala da cliente entre aspas; longa demais, para no fim de uma frase
-    let t = arruma(s).replace(/^["“”']+|["“”']+$/g, ''); if (t.length < 4) return '';
+    let t = arruma(s).replace(/^["“”']+|["“”']+$/g, '');
+    const u = t.replace(/^(n[ãa]o sei|sei l[áa])( ao certo| bem| direito| ainda| exatamente| dizer)*[\s,.;:…-]*((mas|s[óo]|por[ée]m)( |$))?/i, '');      // "Não sei, mas que me ajude…" começa em "Que me ajude…"
+    if (u !== t) t = u.length >= 15 ? u : '';
+    if (t.length < 4 || (t.length < 40 && /^(nada|nenhum|nenhuma|n[ãa]o (tenho|espero|sei|h[áa]))(?!\p{L})/iu.test(t))) return '';
     if (t.length > max) { const c = t.slice(0, max + 1), i = Math.max(c.lastIndexOf('. '), c.lastIndexOf('! '), c.lastIndexOf('? ')); if (i < 20) return ''; t = t.slice(0, i + 1); }
-    return `“${t.charAt(0).toUpperCase() + t.slice(1)}”`;
+    return `“${t.charAt(0).toUpperCase() + t.slice(1)}${/[.!?…]$/.test(t) ? '' : '.'}”`;
   }
   function capa(resp, part) {
     const r = resp || {}, p = [], p2 = [];
     const espera = citar(r.objetivo, 170); if (espera) p.push(`O que você espera do seu Mapa: ${espera}`);
     const quer = (Array.isArray(r.percebida) ? r.percebida : []).map(x => arruma(x).toLowerCase()).filter(Boolean);
-    const emo = arruma(r.emocoes), sente = /^(sim|muito|muita|bastante|com certeza|certamente|totalmente|sempre|demais|acho que sim|claro|influencia)/i.test(emo) ? 'sente que as suas emoções influenciam no modo como se veste'
-      : /^([àa]s vezes|um pouco|de certa forma|em partes?|talvez|depende|quase sempre)/i.test(emo) ? 'sente que, de certa forma, as suas emoções influenciam no modo como se veste' : '';
+    const emo = arruma(r.emocoes), meio = /^([àa]s vezes|um pouco|de certa forma|em partes?|talvez|depende|quase sempre|sim,? (e|mas) (n[ãa]o|[àa]s vezes|nem sempre))/i.test(emo);
+    const sente = !meio && /^(sim|muito|muita|bastante|com certeza|com toda|certamente|totalmente|sempre|demais|super|(acho|acredito|creio|penso) que sim|claro|influencia)/i.test(emo) ? 'sente que as suas emoções influenciam no modo como se veste'
+      : meio ? 'sente que, de certa forma, as suas emoções influenciam no modo como se veste' : '';
     if (quer.length) p.push(`Você quer ser percebida como ${lista(quer)}${sente ? `, e ${sente}` : ''}.`); else if (sente) p.push(`Você ${sente}.`);
-    let val = semPonto(r.valorizar);
-    if (val && val.length <= 90 && !/^(n[ãa]o|nada|nenhum|gosto|acho|prefiro|eu|tenho|sei|ainda|quando|sempre|depende|tudo)(\s|,|$)/i.test(val)) {
+    let val = semPonto(r.valorizar).replace(/^(eu )?((gosto|costumo)( muito)?( de)? |adoro |amo )?(valorizar|real[çc]ar|destacar|mostrar) /i, '').replace(/[!?]+$/, '');
+    if (val.length > 1 && val.length <= 90 && !NEGA.test(val) && !EU.test(val) && !DURA.test(val) && !/^(ainda|quando|sempre|depende|tudo|talvez|ultimamente|atualmente|hoje)(?!\p{L})/iu.test(val)) {
       val = (val.charAt(0).toLowerCase() + val.slice(1)).replace(/(^|\s)meus(?=\s)/gi, '$1seus').replace(/(^|\s)minhas(?=\s)/gi, '$1suas').replace(/(^|\s)meu(?=\s)/gi, '$1seu').replace(/(^|\s)minha(?=\s)/gi, '$1sua');
       p2.push(`Gosta de valorizar ${val}.`);
     }
-    const est = semPonto(r.estilo); if (est && est.length <= 90) p2.push(`Descreve o seu modo de vestir hoje como “${est.charAt(0).toLowerCase() + est.slice(1)}”.`);
+    const est = semPonto(r.estilo); if (est.length > 1 && est.length <= 90 && !NEGA.test(est) && !DURA.test(est)) p2.push(`Descreve o seu modo de vestir hoje como “${est.charAt(0).toLowerCase() + est.slice(1)}”.`);
     const n = r.percepcoes || {}, ordem = [...(part || []), ...ORDEM.filter(k => !(part || []).includes(k))];
     const fortes = Object.keys(DITAS).filter(k => +n[k] >= 4).sort((a, b) => ordem.indexOf(a[0]) - ordem.indexOf(b[0]) || n[b] - n[a] || a.localeCompare(b));
     const ditas = []; for (const k of fortes) if (ditas.length < 2 && !ditas.some(x => x[0] === k[0])) ditas.push(k);
